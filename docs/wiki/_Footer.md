@@ -1,1 +1,1 @@
-Independent Codex Tweaks package. Based on Obsidian Prism by RMvdesi. GPL-3.0-only. Documentation screenshots are isolated previews, not live account data.
+Prism 0.7.1 prerelease · Codex Tweaks required · GPL-3.0-only. Prism images use synthetic previews; Tweaks examples are credited upstream screenshots. [Start here](Home) · [Daily use](Daily-Use) · [Help](Troubleshooting)

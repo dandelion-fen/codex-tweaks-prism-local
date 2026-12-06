@@ -1,5 +1,13 @@
 # Third-Party Notices
 
+## Codex Tweaks documentation screenshots
+
+The two Windows manager examples in `docs/images/tweaks-windows-*.png` are
+unmodified public screenshots from codex-tweaks/codex-tweaks v3.5.12,
+commit `6f7d7499685519267e39a331a7849953530c73b8`.
+Copyright (c) 2026 cr-zhichen. MIT licensed; the complete notice and original
+source links are retained in [docs/images/README.md](docs/images/README.md).
+
 ## Lucide 0.468.0
 
 ISC License

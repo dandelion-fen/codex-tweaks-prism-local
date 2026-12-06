@@ -1,5 +1,15 @@
 # Validation Record
 
+## Illustrated onboarding documentation — 2026-12-06
+
+- Reworked README and Windows installation into a ZIP-first path with download choices, six expected-result checkpoints, bilingual labels, and a Git alternative pinned to the prerelease tag.
+- Added Daily Use and FAQ pages; expanded appearance/wallpaper/message-tool recipes, optional CodexBar setup, and symptom-first troubleshooting.
+- Preview build and screenshot generation passed: ten synthetic Prism captures, including a generated local wallpaper, with no real cache requests, external requests, or page errors. The three new captures were visually inspected; the seven existing published captures are retained.
+- Two unmodified public Tweaks screenshots are pinned to its v3.5.12 source commit; byte hashes and the full retained MIT notice were checked.
+- Local documentation validation passed: 18 Markdown files, 102 relative links/anchors, 20 image references, and no credential/private-path pattern findings. The documented CodexBar CLI options were checked against the installed 0.70.0 help.
+
+This is a documentation and capture-tool update. Runtime behavior and package permissions remain those of 0.7.1. The existing release tag and ZIP are preserved; the latest illustrated guides are published on the main branch and Wiki. These checks do not claim a fresh installation or live injection test on another computer.
+
 ## 0.7.1 — Today and cache status (2026-12-06)
 
 | Check | Result |

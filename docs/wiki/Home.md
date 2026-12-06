@@ -1,47 +1,47 @@
-# Prism for Codex Wiki
+# Prism for Codex — Start Here
 
-Prism is a local appearance and workflow package for the **Codex desktop app**. **Codex Tweaks is required**: it establishes a local connection to Codex, compiles the package, manages trust, and loads the renderer and Node backend.
+Prism adds optical themes, glass surfaces, local/random wallpapers, task lighting, loaded-message tools, and optional local usage dashboards to the **Codex desktop app**.
 
-This independent port builds on **Obsidian Prism by RMvdesi** and selected **Agy Powertools** components. It is distributed under GPL-3.0-only and is not an official OpenAI or upstream release.
+**Codex Tweaks is required.** It connects to Codex, builds and loads Prism, and manages the Node backend's authorization. This is a third-party Tweaks package, not a standalone application or a Codex plugin-marketplace extension.
 
-## Start here
+## New user? Follow this route
 
-| Goal | Read |
+1. **[Install on Windows](Installation.md)** — download the correct files, import the ZIP, connect, enable, and authorize. Every stage includes an expected result.
+2. **[Daily Use and Startup](Daily-Use.md)** — reopen Codex with Prism, keep Tweaks in the tray, and make your first theme/wallpaper changes.
+3. **[Using Prism](Usage.md)** — find each button and use themes, images, effects, search/export, and configuration backup.
+4. **[Usage Statistics](Usage-Statistics.md)** — optional CodexBar setup and Today/model filters.
+
+The normal ZIP installation uses Tweaks' interface and does not require terminal commands or Git. Node.js is required; CodexBar is optional. The current UI is mainly Simplified Chinese, so the English guides include the corresponding Chinese labels.
+
+![Prism appearance panel, isolated simulated workspace](../images/settings.png)
+
+## Choose a guide
+
+| You want to… | Open |
 | --- | --- |
-| Install Prism for the first time | [Installation](Installation.md) |
-| Find and use the buttons | [Usage](Usage.md) |
-| Understand all available effects | [Features](Features.md) |
-| Configure token dashboards | [Usage Statistics](Usage-Statistics.md) |
-| Review Node access and stored data | [Privacy and Permissions](Privacy-and-Permissions.md) |
-| Fix missing buttons or data | [Troubleshooting](Troubleshooting.md) |
-| Build, test, and contribute | [Development](Development.md) |
+| Install from ZIP or Git; update/remove Prism | [Installation](Installation.md) |
+| Avoid unnecessary reconnect/rebuild steps | [Daily Use and Startup](Daily-Use.md) |
+| Set a wallpaper or find an action | [Usage and label glossary](Usage.md) |
+| Check features and boundaries | [Features](Features.md) |
+| Read Today usage or fix old/missing totals | [Usage Statistics](Usage-Statistics.md) |
+| Understand Tweaks, standalone support, safety, or speed | [Frequently Asked Questions](FAQ.md) |
+| Review permissions and stored data | [Privacy and Permissions](Privacy-and-Permissions.md) |
+| Fix missing buttons, build errors, or effects | [Troubleshooting](Troubleshooting.md) |
+| Build or contribute | [Development](Development.md) |
 
-## How the pieces fit together
+## What a successful installation looks like
 
-```text
-Codex Tweaks
-  ├─ connects to the local Codex desktop process
-  ├─ compiles/enables ct-prism-local and manages Node trust
-  └─ loads Prism into the Codex page
-       ├─ Renderer: appearance, wallpaper storage, controls, message tools
-       └─ Node: fixed CodexBar cache reads; user-requested Alcy downloads
-```
+Check three separate things: **Tweaks Overview is connected**, **`ct-prism-local` is active and authorized**, and **Prism's controls respond in the actual Codex window**. An active package badge alone is not enough. [The final installation step](Installation.md#6-confirm-it-works-in-codex) shows the controls.
 
-The package manager's activation status and the Codex connection are separate. Always confirm **Connected to Codex** in Tweaks Overview. Then check that the actual Codex window has Prism's palette/chart/shuffle/pause controls.
+## Version and compatibility
 
-## Compatibility and release status
+- Documented package: **0.7.1 prerelease**; stable ID **`ct-prism-local`**; Tweaks API **v3**.
+- Reference setup: Windows, Codex desktop package **26.1201.5006.0**, Tweaks **3.5.12**, Node.js **24.14.0**, optional Win-CodexBar **0.70.0**.
+- Newer host releases may change the interface; cross-version and macOS/Linux support are not assumed. The Windows CodexBar adapter is platform-specific.
+- Screenshots and browser regression checks demonstrate the isolated renderer. They do not certify injection into every Codex version. See the [validation record](https://github.com/dandelion-fen/codex-tweaks-prism-local/blob/main/docs/VALIDATION.md).
 
-- Package version: **0.7.1**; stable package ID: **`ct-prism-local`**; Tweaks API: **v3**.
-- Reference environment: Windows, Codex desktop package 26.1201.5006.0, Codex Tweaks 3.5.12, Node.js 24.14.0, Win-CodexBar 0.70.0.
-- The development preview and regression tests run separately from Codex. They do not certify every live Codex version.
-- The Windows CodexBar cache adapter is platform-specific; macOS usage integration is not implemented or validated.
-- The current control labels are primarily Simplified Chinese. English documentation includes a label glossary.
-- A user-provided Windows screenshot now confirms that the usage dashboard rendered in the live client. Version 0.7.1's Today/cache-status changes have isolated-browser regression coverage; they still require installing the update for a live-client check. This is not a compatibility claim for every host version.
+## Screenshot sources and upstream credits
 
-## Images in this Wiki
+Prism screenshots use a simulated workspace, synthetic usage data, and a generated local picture. No user's real chats, accounts, usage cache, or personal wallpapers appear in them. The two Tweaks manager screenshots are separately attributed public upstream examples; their package rows are not Prism. See [image provenance and licensing](https://github.com/dandelion-fen/codex-tweaks-prism-local/blob/main/docs/images/README.md).
 
-Screenshots are generated from a local **simulated workspace** with synthetic conversation text and sample aggregate data. They illustrate the implemented UI, not a live Codex account or a successful connection to a particular client build. No Windows wallpaper, remote Alcy image, private conversation, or real usage cache is bundled in these images.
-
-![Dark workspace preview](../images/workspace-dark.png)
-
-![New-chat usage preview with synthetic data](../images/home-usage.png)
+This unofficial downstream port builds on **[Obsidian Prism by RMvdesi](https://github.com/RMvdesi/obsidian-prism)** and selected **[Agy Powertools components](https://github.com/WhiteBr1ck/agy-powertools)**. The combined code is **GPL-3.0-only**, with upstream attribution retained. It is not an official release of OpenAI or either upstream project.

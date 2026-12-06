@@ -1,5 +1,26 @@
 # Troubleshooting
 
+## Find your symptom
+
+| What you see | First action |
+| --- | --- |
+| No Prism buttons, although the package is active | Check **Tweaks Overview → Connected** before rebuilding |
+| Codex must be restarted / `Codex 需要重启` | Save work and choose **Restart and connect**, not just **Restart Codex UI** |
+| Node.js missing | Install Node 24.x with npm/PATH, exit/reopen Tweaks, then rescan |
+| Git missing during ZIP installation | Use **Install local package → Choose ZIP file**; Git is optional for that method |
+| ZIP has no package / invalid package directory | Choose the named Prism release ZIP, or the folder containing `package.json` |
+| Package is absent from the list | Clear the search and select **All / 全部**; check the import error |
+| Node authorization required | Review and authorize the current revision through the normal prompt |
+| Build failed or still in progress | Let the current operation finish; inspect its error before retrying |
+| Tomorrow's startup loses Prism | Follow [Daily Use](Daily-Use.md); start through Tweaks or **Open Codex** |
+| Today is `--` or shows yesterday's totals | Check date/model/cache timestamp; refresh CodexBar's local scan first |
+
+## Node.js or Git is not detected
+
+Install Node.js **24.x** using the [official download page](https://nodejs.org/en/download), including npm and PATH integration. After installation, exit Tweaks from its tray menu and reopen it; a running app may still have its old environment. Return to Packages and rescan. Git is needed only for Git installation; the release ZIP method does not require it.
+
+For an optional diagnostic in a **new** terminal, run `node --version`, `npm --version`, and `npx --version`; Git users can also run `git --version`. A command working in a different terminal does not alone prove the already-running Tweaks process sees that installation.
+
 ## Activated in Tweaks, but no Prism buttons
 
 Check the **host connection before rebuilding**:
@@ -10,7 +31,7 @@ Check the **host connection before rebuilding**:
 4. Confirm interface enhancements are enabled, `ct-prism-local` is compiled/enabled, and its current Node revision is authorized.
 5. Return to the actual Codex window and check for the palette/chart/shuffle/pause controls. On narrow new-chat windows, check the bottom of the inline usage panel.
 
-During initial publication preparation, a real user reported this exact symptom: Tweaks showed an activated 0.7.0 build, while the Codex page had no toolbar. Read-only checks found a newly launched desktop process without a remote-debugging port and no local listening connection. The diagnosed next step was to reconnect through Tweaks; a successful live toolbar recovery has not been asserted without a follow-up observation.
+The common cause is an ordinary Codex launch without the connection parameters. An installed/active package can coexist with a disconnected Codex process. Use the connection action before considering a reinstall. A preview in a browser is separate from the actual Codex page.
 
 Compiled source, Node startup, a connected host, and rendered controls are distinct checkpoints. A browser preview demonstrates renderer behavior in a simulated page; it does not prove injection into a particular Codex build.
 
@@ -64,3 +85,5 @@ On Windows, Tweaks' logs are normally under:
 Report Codex/Tweaks/package versions, whether Overview is connected, whether the current Node revision is trusted, the exact action and symptom, and a short relevant error excerpt. Remove keys, private chats, account identifiers, personal paths, and usage details. Use a cropped screenshot if it helps.
 
 Do not delete the Codex data directory or repeatedly force-terminate active work as a repair step. If a new Codex DOM breaks selectors, report the version and isolate the failing package first.
+
+If the question is about Tweaks itself, standalone support, or safety/speed, see the [FAQ](FAQ.md).

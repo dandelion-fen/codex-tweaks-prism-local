@@ -2,6 +2,19 @@
 
 Prism displays **existing local aggregates**. It is not a collector, account quota service, or substitute for CodexBar.
 
+## First setup on Windows
+
+This step is optional. Skip it if you only want themes, wallpapers, and visual effects.
+
+1. Install [Win-CodexBar 0.70.0](https://github.com/nesszer/Win-CodexBar/releases/tag/v0.70.0), the reference version used with this adapter. Choose **`CodexBar-0.70.0-Setup.exe`** for the usual installed setup; the portable app and CLI-only ZIP have different installation paths.
+2. Open CodexBar from the Start menu or tray, and follow its [provider setup guide](https://github.com/nesszer/Win-CodexBar#first-run) for Codex. Its account/quota setup is managed by CodexBar, not Prism. Generate or refresh its **local token/cost history** so the cache below exists. If you need an explicit native scan, see [cache recovery](#missing-stale-or-incomplete-data).
+3. In Codex, open Prism's **bar chart** button. Select **Today / 今天** and **All models** initially, then press refresh to reread the cache.
+4. Check the cache-update timestamp and any incomplete/stale warning before interpreting totals. Token rows can be available even if reference prices are missing.
+
+**Expected result:** Prism shows collected token totals for the selected date/model, or an explicit missing/partial-data state. A missing Today row displays `--`; it is not replaced with a demonstration value or assumed to mean zero.
+
+To check whether the cache exists without opening its contents, paste `%LOCALAPPDATA%\CodexBar\cost-usage` into the Windows File Explorer address bar and look for `codex-v1.json`. Do not upload that file to a public issue.
+
 ## Data source
 
 The production Node adapter targets these fixed Windows files:
@@ -60,7 +73,7 @@ To recover missing current-day data:
 2. On a Windows installation with the bundled CodexBar CLI, an explicit local-only scan can also be run from your terminal:
 
    ```powershell
-   & "$env:LOCALAPPDATA\Programs\CodexBar\codexbar-cli.exe" cost --provider codex --period all
+   & "$env:LOCALAPPDATA\Programs\CodexBar\codexbar-cli.exe" cost --provider codex --period all --provider-native-only
    ```
 
    Adjust the executable path for your installation. This is CodexBar's own scan, not a new Prism backend permission or an API bill query. Large histories can remain marked incomplete; partial totals are not final totals.

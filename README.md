@@ -1,8 +1,10 @@
 # Prism for Codex
 
-Optical themes, glass surfaces, wallpapers, task lighting, and local usage dashboards for the **Codex desktop app**, loaded through **[Codex Tweaks](https://github.com/codex-tweaks/codex-tweaks)**.
+**Optical themes, glass surfaces, wallpapers, task lighting, and optional local usage dashboards for the Codex desktop app**, loaded through **[Codex Tweaks](https://github.com/codex-tweaks/codex-tweaks)**.
 
-This is a Codex Tweaks API v3 package, not a standalone app or an OpenAI plugin-marketplace extension. Codex Tweaks must be running and connected to Codex for Prism to appear.
+This is a **Codex Tweaks API v3 package**. Tweaks must remain running and connected for Prism to appear. Install it in **Tweaks → Packages**; this release has no standalone Prism `.exe` and is not a Codex plugin-marketplace extension.
+
+**[Start the illustrated installation guide](https://github.com/dandelion-fen/codex-tweaks-prism-local/wiki/Installation) · [Download 0.7.1](https://github.com/dandelion-fen/codex-tweaks-prism-local/releases/tag/v0.7.1) · [Daily startup](https://github.com/dandelion-fen/codex-tweaks-prism-local/wiki/Daily-Use) · [Get help](https://github.com/dandelion-fen/codex-tweaks-prism-local/wiki/Troubleshooting)**
 
 An independent, unofficial port built upon [Obsidian Prism](https://github.com/RMvdesi/obsidian-prism) by **RMvdesi**, with selected effects adapted from Agy Powertools. Distributed under **GPL-3.0-only**. It is not an official release of either upstream project and is not affiliated with OpenAI.
 
@@ -24,29 +26,66 @@ An independent, unofficial port built upon [Obsidian Prism](https://github.com/R
 
 See the [feature guide](docs/wiki/Features.md) for scope and limits. The current UI labels are primarily Simplified Chinese; the English [usage guide](docs/wiki/Usage.md) maps the controls.
 
-## Install with Codex Tweaks
+## Before you install
 
-1. Install the [Codex desktop app](https://developers.openai.com/codex/app/) and [Codex Tweaks](https://github.com/codex-tweaks/codex-tweaks/releases). The reference environment is Windows, Codex Tweaks **3.5.12**, and Node.js **24**; Node, npm/npx, and Git must be discoverable by Tweaks.
-2. In **Codex Tweaks → Overview / 概览**, connect to Codex. If it is already running without a local connection, save ongoing work and use **Restart and connect / 重启并连接**. Confirm **Connected to Codex / 已连接 Codex**.
-3. In **Packages / 功能包**, select **Install from Git / 从 Git 安装**, paste `https://github.com/dandelion-fen/codex-tweaks-prism-local.git`, and select a published tag when available. Alternatively, import the source ZIP through **Install local package / 安装本地包**.
-4. Locate the package ID **`ct-prism-local`**. Turn off `ct-custom-background` if installed, then compile and enable Prism. Review the stated Node permissions and approve the **current revision** through Tweaks' normal prompt.
-5. Return to Codex. The **palette** button opens the control center; the **bar chart** opens usage; **shuffle** requests one random wallpaper; **pause/play** toggles visual effects.
+- **Platform:** the illustrated guide targets Windows. Reference setup: Codex desktop **26.1201.5006.0**, Tweaks **3.5.12**, Node.js **24.14.0**. Other Codex builds may need adaptations; macOS/Linux Prism support is not validated.
+- **Required:** Codex desktop, Codex Tweaks, and Node.js **24.x** with npm/npx available. Git is only needed for Git installation.
+- **Optional:** compatible Windows CodexBar for token statistics. Themes, effects, and local wallpaper do not need it.
+- **Release status:** **0.7.1 is a prerelease**. The current Prism UI is mainly Simplified Chinese; the English guide includes matching labels.
 
-**“Activated” in the package list does not prove that a Codex page is connected or that Prism has rendered.** If no buttons appear, check the Overview connection first. The [installation guide](docs/wiki/Installation.md) and [troubleshooting guide](docs/wiki/Troubleshooting.md) cover this case in detail.
+## First installation: ZIP method
+
+This path uses the applications' interfaces; you do not need a terminal or Git. The [full guide](docs/wiki/Installation.md) includes download choices, screenshots, and an expected result at every step.
+
+1. Install the [Codex desktop app](https://learn.chatgpt.com/docs/windows/windows-app), [Codex Tweaks 3.5.12](https://github.com/codex-tweaks/codex-tweaks/releases/tag/v3.5.12), and [Node.js](https://nodejs.org/en/download). Choose Node **24.x** and its Windows `.msi` installer. For most Intel/AMD PCs, the Tweaks installer is **`Codex-Tweaks-v3.5.12-windows-Setup-x86_64.exe`**; choose `Setup-arm64.exe` on Windows ARM.
+2. Open **Tweaks → Packages / 功能包** and check that Node.js is available. If Node was installed while Tweaks was open, exit/reopen Tweaks and rescan. ZIP installation can proceed without Git.
+3. In **Overview / 概览**, turn on interface enhancements. If Codex is closed, Tweaks can launch it; if already running without a connection, save work and use **Restart and connect / 重启并连接**. Wait for green **Connected to Codex / 已连接 Codex** or **Connected to … windows / 已连接 … 个窗口**.
+4. Download **[Prism-for-Codex-0.7.1.zip](https://github.com/dandelion-fen/codex-tweaks-prism-local/releases/download/v0.7.1/Prism-for-Codex-0.7.1.zip)**. In **Packages → Install local package / 安装本地包 → Choose ZIP file / 选择 ZIP 文件**, select that ZIP without extracting it.
+5. Find **`ct-prism-local`**. Disable `ct-custom-background` if present. Let installation finish; use **Build / 编译** if needed, enable Prism, and review/authorize the current Node version through the normal prompt. Wait for **Active / 已激活**.
+6. Return to Codex. Open the **palette** button and choose a theme. The toolbar normally sits near the lower-right corner; on narrow new-chat pages, check below the inline usage panel.
+
+![Prism toolbar: appearance, usage, random wallpaper, pause](docs/images/toolbar.png)
+
+*Left to right: appearance, usage, random wallpaper, pause. This is a crop from the synthetic preview.*
+
+**Success means three things:** Tweaks is connected, Prism is active/authorized, and its controls respond in Codex. **Active alone is not a connection check.** If there are no buttons, start with [Missing buttons](docs/wiki/Troubleshooting.md#activated-in-tweaks-but-no-prism-buttons).
+
+Prefer Git? In **Install from Git**, use `https://github.com/dandelion-fen/codex-tweaks-prism-local.git`, choose **Specific tag**, and enter **`v0.7.1`**. See the [Git alternative](docs/wiki/Installation.md#alternative-install-from-git). A fixed tag stays at that version; it does not automatically follow future tags.
+
+## Open it tomorrow
+
+Open **Codex Tweaks first** when Codex is fully closed. If Tweaks is already running in the tray, use **Overview → Open Codex / 打开 Codex**. Keep Tweaks running; on the reference Windows version you can normally close its window to the tray.
+
+You do not need to reinstall or rebuild each day. **Restart and connect** is for an existing Codex process that lacks the startup connection. The normal Codex icon can launch without those parameters. See [Daily Use and Startup](docs/wiki/Daily-Use.md) for the complete state-by-state instructions.
+
+## Make your first changes
+
+- **Theme:** palette → **Appearance / 外观** → select a preset. Changes save automatically.
+- **Your picture:** palette → **Background / 背景 → Choose image / 选择图片**. Start with Cover, then adjust dimming for readable text.
+- **Effects and tools:** palette → **More / 更多** for task beams, loaded-message search/export, and configuration backup.
+- **Today's tokens:** bar chart → **Date range / 日期范围 → Today / 今天**. Compatible local CodexBar data is required.
+
+![Background tab with a generated sample local image](docs/images/settings-background.png)
+
+*Isolated preview with a generated picture. See [Usage](docs/wiki/Usage.md) for the button glossary and detailed recipes.*
 
 ## Documentation and screenshots
 
 The [Wiki source](docs/wiki/Home.md) is versioned with the code. It covers:
 
 - [Installation and updates](docs/wiki/Installation.md)
+- [Daily use and startup](docs/wiki/Daily-Use.md)
 - [Using the controls](docs/wiki/Usage.md)
 - [Features and limitations](docs/wiki/Features.md)
 - [Usage statistics and CodexBar](docs/wiki/Usage-Statistics.md)
+- [Frequently asked questions](docs/wiki/FAQ.md)
 - [Permissions, data, and licensing](docs/wiki/Privacy-and-Permissions.md)
 - [Troubleshooting](docs/wiki/Troubleshooting.md)
 - [Development and testing](docs/wiki/Development.md)
 
 **Version 0.7.1:** both usage views offer **Today / 今天**, based on the cache timezone. Stale/incomplete caches and missing current-day records are disclosed together. Refresh rereads the cache; refresh CodexBar's local scan first if today's records are missing. See [cache recovery](docs/wiki/Usage-Statistics.md#missing-stale-or-incomplete-data).
+
+Prism captures use a simulated workspace, synthetic usage data, and a generated local picture. The manager screenshots in the installation Wiki are public Tweaks upstream examples, credited separately in [image provenance and licensing](docs/images/README.md).
 
 ![Appearance settings in the isolated preview](docs/images/settings.png)
 

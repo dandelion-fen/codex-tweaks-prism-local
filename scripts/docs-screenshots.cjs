@@ -86,9 +86,33 @@ async function main() {
     const settle = () => page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     await settle();
     await page.screenshot({ path: path.join(output, 'workspace-dark.png') });
+    await page.locator('.pl-dock').screenshot({ path: path.join(output, 'toolbar.png') });
     await page.getByRole('button', { name: 'Prism Local 外观', exact: true }).click();
     await settle();
     await page.screenshot({ path: path.join(output, 'settings.png') });
+    await page.getByRole('tab', { name: '背景', exact: true }).click();
+    const sampleImage = await page.evaluate(() => {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1200; canvas.height = 800;
+      const ctx = canvas.getContext('2d');
+      const gradient = ctx.createLinearGradient(0, 0, 1200, 800);
+      gradient.addColorStop(0, '#162a4a'); gradient.addColorStop(1, '#6c456e');
+      ctx.fillStyle = gradient; ctx.fillRect(0, 0, 1200, 800);
+      ctx.fillStyle = '#ffffff'; ctx.font = '48px system-ui';
+      ctx.fillText('LOCAL DEMO IMAGE', 90, 400);
+      return canvas.toDataURL('image/png').split(',')[1];
+    });
+    await page.getByLabel('选择本地背景图片', { exact: true }).setInputFiles({
+      name: 'synthetic-wallpaper.png', mimeType: 'image/png', buffer: Buffer.from(sampleImage, 'base64'),
+    });
+    await page.waitForFunction(() => document.querySelector('.pl-filename')?.textContent.includes('synthetic-wallpaper'));
+    await settle();
+    await page.screenshot({ path: path.join(output, 'settings-background.png') });
+    await page.getByRole('button', { name: '移除背景图片', exact: true }).click();
+    await page.waitForFunction(() => document.querySelector('.pl-preview')?.style.backgroundImage === 'none');
+    await page.getByRole('tab', { name: '更多', exact: true }).click();
+    await settle();
+    await page.screenshot({ path: path.join(output, 'settings-more.png') });
     await page.getByRole('button', { name: '关闭外观设置', exact: true }).click();
     await page.evaluate(key => {
       window.__prism.stop();
@@ -122,7 +146,7 @@ async function main() {
     await page.screenshot({ path: path.join(output, 'usage-today.png') });
     assert.deepEqual(errors, []);
     assert.deepEqual(external, []);
-    console.log('PASS 7 documentation screenshots: isolated synthetic UI, no real cache reads or external requests');
+    console.log('PASS 10 documentation screenshots: isolated synthetic UI and generated local picture, no real cache reads or external requests');
     await context.close();
   } finally {
     clearTimeout(timer);
