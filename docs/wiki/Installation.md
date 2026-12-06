@@ -24,7 +24,7 @@ Keep the connection local. Do not expose the debugging endpoint through a public
 1. Open **Packages / 功能包**.
 2. Select **Install from Git / 从 Git 安装**.
 3. Paste `https://github.com/dandelion-fen/codex-tweaks-prism-local.git`.
-4. Select the published `v0.7.0` tag when available. A fixed release tag is preferable to a moving development branch.
+4. Select the published `v0.7.1` tag when available. A fixed release tag is preferable to a moving development branch.
 5. Confirm that the detected package ID is **`ct-prism-local`**, API version **3**.
 
 Newly discovered packages remain disabled until reviewed and enabled.

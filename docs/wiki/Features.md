@@ -10,8 +10,8 @@
 | Task beams | Composer perimeter and sidebar sweep/pulse; five palettes | Reads verified visible activity indicators; no guessed invisible state |
 | Local wallpaper | PNG/JPEG/WebP; position, fit, opacity, blur, dimming | Static images only; bounded file/pixel size |
 | Random wallpaper | User-requested Alcy download; six categories, cancel, restore local | Network only on request; third-party availability and rights apply |
-| Inline usage | New-chat overview, six metrics, model/date filters, 364-day heatmap | Requires compatible existing CodexBar aggregate data |
-| Detailed usage | Daily trends, heatmap, model table, cache ratio, reference costs | No request timing, account quota, or provider-bill data |
+| Inline usage | New-chat overview, six metrics, Today/model/date filters, 364-day heatmap | Requires compatible existing CodexBar aggregate data; yearly heatmap remains historical when Today is selected |
+| Detailed usage | Today filter, daily trends, heatmap, model table, cache ratio, reference costs | No request timing, account quota, or provider-bill data; no zero is invented for a missing Today record |
 | Message tools | Literal search, jump, Markdown export | Currently loaded visible user/assistant messages only |
 | Configuration | Local persistence, import/export, defaults, pause | Configuration export does not include wallpaper pixels |
 
@@ -30,5 +30,6 @@ It does not replace Codex's send, attachment, permission, branch, or model-selec
 - **0.5:** authorized Node adapter and detailed CodexBar aggregate dashboard.
 - **0.6:** explicit random wallpaper request/cancellation and local restore copy.
 - **0.7:** inline new-chat statistics and shared aggregation. The publishing source also includes a public window-controls-overlay backing adaptation.
+- **0.7.1:** calendar-day Today filtering in both views, combined stale/incomplete/missing-today notices, visible home cache timestamp, and scan-versus-reread guidance. No new backend access.
 
 For source-by-source attribution and earlier validation notes, see `PORTING.md`, `NOTICE`, and `LOCAL_NOTICES.md` in the main repository. Historical preview tests are separate from live-client acceptance.

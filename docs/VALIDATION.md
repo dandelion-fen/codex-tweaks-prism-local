@@ -1,4 +1,21 @@
-# Publication Validation
+# Validation Record
+
+## 0.7.1 — Today and cache status (2026-12-06)
+
+| Check | Result |
+| --- | --- |
+| Node unit tests | 122 passed, including Shanghai/US UTC boundaries, DST, previous-day/expired/unknown timestamps, combined warnings, missing-day and real-zero cases |
+| Preview build | Passed |
+| `test:usage-today` | Passed: both Today controls, model/date totals, no filter-triggered reads, local-calendar day, stale/incomplete notices, unavailable-versus-zero, narrow home layout, cleanup and no external requests |
+| Existing detailed-usage suite | Passed: fixed read-only API protections, filters, cost limits, desktop/mobile, empty/error/partial states and direct-file import |
+| Existing home component and integration suites | Passed: filtering, focus, model/date ranges, host placement, native input, narrow dock and lifecycle cleanup |
+| Documentation generation | Seven synthetic captures; no real cache reads or external requests; Today and missing-data states visually inspected |
+
+The current update changes renderer filtering/status only. It does not start a CodexBar scan, change Node permissions, or include any user's cache/session data. A provided live-client screenshot establishes that the previous dashboard rendered; the new Today controls still require the user to install 0.7.1 through Tweaks for live validation.
+
+Remote CI for each commit is available from the repository's Actions page. The 0.7.0 runs below passed previously; 0.7.1 must be assessed against its own pushed commit.
+
+## 0.7.0 — Initial publication
 
 Checked on 2026-12-06 in a separate publishing checkout using Node.js 24.14.0, npm, local Chrome, and Playwright 1.62.1.
 

@@ -1,6 +1,6 @@
 {
   "name": "ct-prism-local",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "private": true,
   "description": "Prism for Codex: optical themes, random wallpaper, task beams and inline new-chat usage statistics.",
   "type": "module",
@@ -17,6 +17,7 @@
     "test:browser": "node tests/browser.cjs",
     "test:preview": "node tests/preview-entry.cjs",
     "test:usage": "node tests/usage.cjs",
+    "test:usage-today": "node tests/usage-today.cjs",
     "test:random": "node tests/random-wallpaper.cjs",
     "preview": "node scripts/preview-server.cjs",
     "docs:screenshots": "node scripts/docs-screenshots.cjs",

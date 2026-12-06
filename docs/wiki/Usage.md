@@ -71,3 +71,9 @@ Small configuration changes save automatically to localStorage. Export produces 
 Pause/resume is a quick visual toggle; it is different from disabling the package in Tweaks. Use Tweaks to stop the entire package/backend. After disabling, Prism removes its owned elements, observers, animation work, and reversible style changes.
 
 For token panels, see [Usage Statistics](Usage-Statistics.md).
+
+## See today's usage
+
+In the home overview choose **Today / 今天** in the date buttons. In the detailed dashboard set **Date range / 日期范围 → Today / 今天**. Both retain model filtering and use the cache's timezone, so Today is a local calendar day rather than a rolling 24-hour window. The existing 7-day/home and 30-day/dashboard defaults are unchanged.
+
+The headline becomes **Today tokens / 今日 Token**. A missing day or model record displays `--`, while an actual recorded zero remains `0`. If the panel warns about an old or incomplete cache, refresh CodexBar's local scan before rereading Prism's cache. The separate quota/account refresh is not the local token scan.

@@ -1,7 +1,8 @@
-/* Agy-inspired usage overview for sanitized CodexBar aggregates. */
+/* Agy-inspired usage overview for sanitized CodexBar aggregates.
+ * Modified 2026-12-06: Today filter and honest stale/incomplete-cache guidance. */
 import "./usage-dashboard.css";
 import { createElement, BarChart3, Layers, Database, DollarSign, RefreshCw, Upload, X } from "lucide";
-import { MAX_DAYS, MAX_MODELS, normalizeSnapshot, todayInZone, shiftDay, selectUsageDays, summarize } from "./usage-summary.js";
+import { MAX_DAYS, MAX_MODELS, normalizeSnapshot, todayInZone, shiftDay, selectUsageDays, summarize, describeUsageCache } from "./usage-summary.js";
 
 const MAX_VALUE = Number.MAX_SAFE_INTEGER;
 const SERIES_COLORS = ["#669df6", "#4ec9a5", "#dba65b", "#bf87da", "#e17c8e", "#60bac9"];
@@ -61,11 +62,9 @@ export function createUsageDashboard({ root, loadSnapshot, importSnapshot, onClo
   }
   function reportStatus() {
     if (!message || !snapshot) return;
-    const old = snapshot.scannedAt && Date.now() - Date.parse(snapshot.scannedAt) > 86400000;
-    message.dataset.state = snapshot.status === "error" ? "error" : snapshot.incomplete || old ? "warning" : "normal";
-    message.textContent = loading ? "正在读取本地缓存…" : snapshot.status === "ready"
-      ? snapshot.incomplete ? "缓存扫描尚未完成，以下为已收集的用量。" : old ? "缓存超过 24 小时未更新，以下不是实时用量。" : "CodexBar 本地缓存 · 只读"
-      : snapshot.reason || (snapshot.status === "unavailable" ? "暂时没有可用的统计数据。" : "统计读取失败，请重试。");
+    const status = describeUsageCache(snapshot);
+    message.dataset.state = status.state;
+    message.textContent = loading ? "正在读取本地缓存…" : status.message;
     refreshed.textContent = snapshot.status === "ready" ? `缓存更新 ${formatTime(snapshot.scannedAt)}${snapshot.timezone ? ` · ${snapshot.timezone}` : ""}` : "";
   }
   function updateModelOptions() {
@@ -162,18 +161,24 @@ export function createUsageDashboard({ root, loadSnapshot, importSnapshot, onClo
     const allStart = snapshot.days.find(day => day.date <= end)?.date || end;
     const earliest = shiftDay(end, -(MAX_DAYS - 1));
     const summary = summarize(selectUsageDays(snapshot, range), model);
+    const uncollectedToday = range === "today" && !summary.rows;
     const rate = summary.inputTokens ? `${(summary.cachedInputTokens / summary.inputTokens * 100).toFixed(1)}%` : "--";
     const metrics = element("div", "pl-usage-metrics");
-    metrics.append(metric("累计 Token", compactFormat.format(summary.totalTokens), `输入 ${compactFormat.format(summary.inputTokens)} / 输出 ${compactFormat.format(summary.outputTokens)}`, Layers),
-      metric("缓存输入占比", rate, `缓存输入 ${compactFormat.format(summary.cachedInputTokens)} · 已包含在输入中`, Database),
+    metrics.append(metric(range === "today" ? "今日 Token" : "所选范围 Token", uncollectedToday ? "--" : compactFormat.format(summary.totalTokens),
+      uncollectedToday ? "今日所选模型尚无已收集记录" : `输入 ${compactFormat.format(summary.inputTokens)} / 输出 ${compactFormat.format(summary.outputTokens)}`, Layers),
+      metric("缓存输入占比", rate, uncollectedToday ? "今日缓存输入尚未收集" : `缓存输入 ${compactFormat.format(summary.cachedInputTokens)} · 已包含在输入中`, Database),
       metric("参考费用 · USD", !summary.rows || summary.missingCost ? "--" : moneyFormat.format(summary.costUsd),
         `${summary.missingCost ? "部分模型暂无参考价格。" : ""}${COST_NOTE}`, DollarSign));
     body.append(metrics);
+    if (describeUsageCache(snapshot).state === "warning") body.append(element("p", "pl-usage-range-empty pl-usage-cache-help",
+      "请先在 CodexBar 更新本地用量，再刷新此面板。面板刷新仅重新读取缓存，不会启动扫描。"));
     if (range === "all" && allStart < earliest) body.append(element("p", "pl-usage-range-empty", `历史跨度较长，仅展示最近 ${MAX_DAYS} 天。`));
     if (!summary.rows) {
-      const empty = element("p", "pl-usage-range-empty", "所选日期和模型没有已收集的用量记录。"); body.append(empty);
+      const empty = element("p", "pl-usage-range-empty", uncollectedToday
+        ? "今日所选模型没有已收集的记录，不能据此判断今天用量为零。"
+        : "所选日期和模型没有已收集的用量记录。"); body.append(empty);
     }
-    body.append(renderHistogram(summary), renderHeatmap(summary), renderModels(summary));
+    if (!uncollectedToday) body.append(renderHistogram(summary), renderHeatmap(summary), renderModels(summary));
     const unavailable = section("未提供的指标", "pl-usage-unavailable");
     const values = element("dl");
     for (const label of ["请求次数", "首字时间 TTFT", "输出速度", "账户额度"]) {
@@ -234,10 +239,11 @@ export function createUsageDashboard({ root, loadSnapshot, importSnapshot, onClo
       actions.append(importButton, fileInput);
     }
     refreshButton = iconButton(RefreshCw, "刷新用量统计", () => void refresh());
+    refreshButton.title = "重新读取 CodexBar 本地缓存，不会启动用量扫描";
     const closeButton = iconButton(X, "关闭用量统计", close);
     actions.append(refreshButton, closeButton); header.append(title, actions);
     const filters = element("div", "pl-usage-filters");
-    const rangeControl = select("日期范围", [["7", "最近 7 天"], ["30", "最近 30 天"], ["90", "最近 90 天"], ["all", "全部记录"]], value => { range = value; render(); });
+    const rangeControl = select("日期范围", [["today", "今天"], ["7", "最近 7 天"], ["30", "最近 30 天"], ["90", "最近 90 天"], ["all", "全部记录"]], value => { range = value; render(); });
     const modelControl = select("模型", [["", "全部模型"]], value => { model = value; render(); });
     rangeSelect = rangeControl.control; rangeSelect.value = range; modelSelect = modelControl.control;
     filters.append(rangeControl.wrapper, modelControl.wrapper);

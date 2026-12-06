@@ -18,7 +18,7 @@ An independent, unofficial port built upon [Obsidian Prism](https://github.com/R
 - **Materials and light:** faceted glass, adjustable opacity and blur, optical glyphs, pointer wakes, click ripples, and a spectral composer edge.
 - **Task effects:** composer beams and sidebar sweep/pulse effects driven by visible native activity indicators.
 - **Wallpapers:** local PNG/JPEG/WebP images, placement and dimming controls, plus explicitly requested Alcy random images with a restore-local option.
-- **Usage views:** an inline new-chat overview and a detailed dashboard with token totals, cache ratios, trends, a heatmap, model filters, and reference costs from existing CodexBar caches.
+- **Usage views:** an inline new-chat overview and a detailed dashboard with a **Today** filter, token totals, cache ratios, trends, a heatmap, model filters, and reference costs from existing CodexBar caches. Missing today data is distinguished from a recorded zero.
 - **Conversation tools:** literal search, jump-to-message, and Markdown export of messages already loaded in the page.
 - **Control center:** appearance/background/more tabs, pause/resume, and configuration import/export.
 
@@ -45,6 +45,8 @@ The [Wiki source](docs/wiki/Home.md) is versioned with the code. It covers:
 - [Permissions, data, and licensing](docs/wiki/Privacy-and-Permissions.md)
 - [Troubleshooting](docs/wiki/Troubleshooting.md)
 - [Development and testing](docs/wiki/Development.md)
+
+**Version 0.7.1:** both usage views offer **Today / 今天**, based on the cache timezone. Stale/incomplete caches and missing current-day records are disclosed together. Refresh rereads the cache; refresh CodexBar's local scan first if today's records are missing. See [cache recovery](docs/wiki/Usage-Statistics.md#missing-stale-or-incomplete-data).
 
 ![Appearance settings in the isolated preview](docs/images/settings.png)
 

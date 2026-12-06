@@ -1,4 +1,5 @@
-/* Shared validation and aggregation for local usage views. */
+/* Shared validation and aggregation for local usage views.
+ * Modified 2026-12-06: local-calendar Today range and explicit cache freshness. */
 export const MAX_DAYS = 4000;
 export const MAX_MODELS = 128;
 const MAX_ROWS = 50000;
@@ -45,13 +46,33 @@ export function normalizeSnapshot(input) {
     fetchedAt: text(input.fetchedAt, 40), timezone: text(input.timezone, 80) };
 }
 
-export function todayInZone(zone) {
+export function todayInZone(zone, now = new Date()) {
   try {
     const parts = new Intl.DateTimeFormat("en-CA", { timeZone: zone || undefined,
-      year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
+      year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(now);
     const part = type => parts.find(item => item.type === type)?.value;
     return `${part("year")}-${part("month")}-${part("day")}`;
-  } catch { return new Date().toISOString().slice(0, 10); }
+  } catch { return now.toISOString().slice(0, 10); }
+}
+
+export function describeUsageCache(snapshot, now = new Date()) {
+  if (!snapshot || snapshot.status !== "ready") return {
+    state: snapshot?.status === "error" ? "error" : "normal",
+    message: snapshot?.reason || "暂时没有可用的统计数据。",
+  };
+  const today = todayInZone(snapshot.timezone, now);
+  const timestamp = Date.parse(snapshot.scannedAt);
+  const knownTime = Number.isFinite(timestamp) && timestamp <= now.getTime();
+  const expired = knownTime && now.getTime() - timestamp > 86400000;
+  const scannedToday = knownTime && todayInZone(snapshot.timezone, new Date(timestamp)) === today;
+  const hasToday = snapshot.days.some(day => day.date === today && day.models.length > 0);
+  const notices = [];
+  if (snapshot.incomplete) notices.push("缓存扫描尚未完成，以下为已收集的用量。");
+  if (expired) notices.push("缓存超过 24 小时未更新，以下不是实时用量。");
+  else if (!knownTime) notices.push("缓存更新时间未知。");
+  else if (!scannedToday) notices.push("缓存尚未更新至今天。");
+  if (!hasToday) notices.push("缓存尚无今日用量记录，不代表今天未使用。");
+  return { state: notices.length ? "warning" : "normal", message: notices.join(" ") || "CodexBar 本地缓存 · 只读" };
 }
 
 export function shiftDay(value, amount) {
@@ -60,13 +81,13 @@ export function shiftDay(value, amount) {
   return date.toISOString().slice(0, 10);
 }
 
-export function selectUsageDays(snapshot, range) {
-  const selectedRange = ["7", "30", "90", "all"].includes(range) ? range : "30";
-  const end = todayInZone(snapshot?.timezone);
+export function selectUsageDays(snapshot, range, now = new Date()) {
+  const selectedRange = ["today", "7", "30", "90", "all"].includes(range) ? range : "30";
+  const end = todayInZone(snapshot?.timezone, now);
   const source = Array.isArray(snapshot?.days) ? snapshot.days : [];
   const allStart = source.find(day => day.date <= end)?.date || end;
   const earliest = shiftDay(end, -(MAX_DAYS - 1));
-  const start = selectedRange === "all" ? (allStart < earliest ? earliest : allStart) : shiftDay(end, -(Number(selectedRange) - 1));
+  const start = selectedRange === "today" ? end : selectedRange === "all" ? (allStart < earliest ? earliest : allStart) : shiftDay(end, -(Number(selectedRange) - 1));
   const byDate = new Map(source.filter(day => day.date >= start && day.date <= end).map(day => [day.date, day]));
   const days = [];
   for (let date = start; date <= end && days.length < MAX_DAYS; date = shiftDay(date, 1)) days.push(byDate.get(date) || { date, models: [] });

@@ -31,12 +31,12 @@ The package manager's activation status and the Codex connection are separate. A
 
 ## Compatibility and release status
 
-- Package version: **0.7.0**; stable package ID: **`ct-prism-local`**; Tweaks API: **v3**.
+- Package version: **0.7.1**; stable package ID: **`ct-prism-local`**; Tweaks API: **v3**.
 - Reference environment: Windows, Codex desktop package 26.1201.5006.0, Codex Tweaks 3.5.12, Node.js 24.14.0, Win-CodexBar 0.70.0.
 - The development preview and regression tests run separately from Codex. They do not certify every live Codex version.
 - The Windows CodexBar cache adapter is platform-specific; macOS usage integration is not implemented or validated.
 - The current control labels are primarily Simplified Chinese. English documentation includes a label glossary.
-- At initial publication, the live connection and UI acceptance check remains open after a reported missing-toolbar case. See [Troubleshooting](Troubleshooting.md).
+- A user-provided Windows screenshot now confirms that the usage dashboard rendered in the live client. Version 0.7.1's Today/cache-status changes have isolated-browser regression coverage; they still require installing the update for a live-client check. This is not a compatibility claim for every host version.
 
 ## Images in this Wiki
 

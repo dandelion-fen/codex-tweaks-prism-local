@@ -60,13 +60,14 @@ node tests/random-api.cjs
 node tests/home-component.cjs
 node tests/home-usage-host.cjs
 node tests/home-integration.cjs
+npm run test:usage-today
 ```
 
 The wallpaper browser suites accept `PRISM_SAMPLE_IMAGE` for a user-supplied local test raster. The original default references a Windows sample picture; no such image is redistributed. Test artifacts are generated under `tests/artifacts/` and are ignored by Git.
 
 ## Documentation screenshots
 
-`npm run docs:screenshots` uses an isolated browser context, a synthetic snapshot, and the simulated preview. It blocks external requests and does not read a real CodexBar cache. It records dark/light workspaces, appearance settings, and sample usage views. Screenshots retain the actual UI labels; they are not mockups of a translated application.
+`npm run docs:screenshots` uses an isolated browser context, a synthetic snapshot, and the simulated preview. It blocks external requests and does not read a real CodexBar cache. It records dark/light workspaces, appearance settings, overview/detail usage, and Today views (seven images). Screenshots retain the actual UI labels; they are not mockups of a translated application.
 
 Always inspect rendered screenshots before publishing. Images must be captioned as simulated previews with synthetic data, not evidence of live-client acceptance.
 

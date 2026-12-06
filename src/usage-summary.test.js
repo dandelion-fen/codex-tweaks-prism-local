@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { MAX_DAYS, MAX_MODELS, normalizeSnapshot, todayInZone, shiftDay, selectUsageDays, summarize } from "./usage-summary.js";
+import { MAX_DAYS, MAX_MODELS, normalizeSnapshot, todayInZone, shiftDay, selectUsageDays, summarize, describeUsageCache } from "./usage-summary.js";
 
 const row = (model = "model-a", values = {}) => ({ model, inputTokens: 100, cachedInputTokens: 60,
   outputTokens: 25, costUsd: 0.5, ...values });
@@ -126,4 +126,60 @@ test("date helpers handle leap days, year transitions and invalid timezone fallb
   assert.equal(shiftDay("2024-02-29", 1), "2024-03-01");
   assert.equal(shiftDay("2026-01-01", -1), "2025-12-31");
   assert.equal(todayInZone("not/a-zone"), new Date().toISOString().slice(0, 10));
+});
+
+test("Today uses the cache timezone at UTC midnight and excludes yesterday and tomorrow", () => {
+  const now = new Date("2026-12-05T16:30:00Z");
+  const value = { ...snapshot([
+    { date: "2026-12-05", models: [row("yesterday")] },
+    { date: "2026-12-06", models: [row("today")] },
+    { date: "2026-12-07", models: [row("future")] },
+  ]), timezone: "Asia/Shanghai" };
+  const selected = selectUsageDays(value, "today", now);
+  assert.equal(selected.length, 1);
+  assert.equal(selected[0].date, "2026-12-06");
+  assert.deepEqual(summarize(selected).models.map(item => item.model), ["today"]);
+  assert.equal(selectUsageDays({ ...value, timezone: "America/Los_Angeles" }, "today", now)[0].date, "2026-12-05");
+});
+
+test("Today follows local days across DST rather than a rolling 24-hour interval", () => {
+  const value = { ...snapshot([]), timezone: "America/New_York" };
+  assert.equal(selectUsageDays(value, "today", new Date("2026-03-08T04:30:00Z"))[0].date, "2026-03-07");
+  assert.equal(selectUsageDays(value, "today", new Date("2026-03-08T07:30:00Z"))[0].date, "2026-03-08");
+  assert.equal(selectUsageDays(value, "today", new Date("2026-11-01T06:30:00Z"))[0].date, "2026-11-01");
+});
+
+test("incomplete and expired cache warnings coexist with missing today's data", () => {
+  const now = new Date("2026-12-06T08:00:00Z");
+  const value = { ...snapshot([{ date: "2026-12-05", models: [row()] }]),
+    timezone: "Asia/Shanghai", scannedAt: "2026-12-05T06:42:00Z", incomplete: true };
+  const status = describeUsageCache(value, now);
+  assert.equal(status.state, "warning");
+  assert.match(status.message, /扫描尚未完成/);
+  assert.match(status.message, /超过 24 小时/);
+  assert.match(status.message, /不代表今天未使用/);
+});
+
+test("yesterday's scan is disclosed even before it reaches 24 hours", () => {
+  const value = { ...snapshot([]), timezone: "Asia/Shanghai", scannedAt: "2026-12-05T15:30:00Z" };
+  assert.match(describeUsageCache(value, new Date("2026-12-05T16:30:00Z")).message, /尚未更新至今天/);
+});
+
+test("unknown or future scan timestamps cannot be presented as fresh", () => {
+  const now = new Date("2026-12-06T08:00:00Z");
+  const value = snapshot([{ date: "2026-12-06", models: [row()] }]);
+  for (const scannedAt of ["", "invalid", "2026-12-07T00:00:00Z"]) {
+    const status = describeUsageCache({ ...value, scannedAt }, now);
+    assert.equal(status.state, "warning");
+    assert.match(status.message, /更新时间未知/);
+  }
+});
+
+test("fresh complete cache keeps genuine zero records distinct from an absent day", () => {
+  const now = new Date("2026-12-06T08:00:00Z");
+  const value = { ...snapshot([{ date: "2026-12-06", models: [row("zero", { inputTokens: 0, cachedInputTokens: 0, outputTokens: 0 })] }]), scannedAt: now.toISOString() };
+  assert.equal(describeUsageCache(value, now).state, "normal");
+  assert.equal(summarize(selectUsageDays(value, "today", now)).rows, 1);
+  assert.equal(summarize(selectUsageDays(value, "today", now)).totalTokens, 0);
+  assert.equal(describeUsageCache({ ...value, days: [] }, now).state, "warning");
 });

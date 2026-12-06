@@ -1,7 +1,8 @@
-/* Compact, non-modal usage overview for the new-chat surface. */
+/* Compact, non-modal usage overview for the new-chat surface.
+ * Modified 2026-12-06: Today filter and explicit cache recovery guidance. */
 import "./usage-home.css";
 import { createElement, BarChart3, RefreshCw, Maximize2 } from "lucide";
-import { normalizeSnapshot, todayInZone, shiftDay, summarize, selectUsageDays } from "./usage-summary.js";
+import { normalizeSnapshot, todayInZone, shiftDay, summarize, selectUsageDays, describeUsageCache } from "./usage-summary.js";
 
 const integers = new Intl.NumberFormat("zh-CN");
 const compact = new Intl.NumberFormat("zh-CN", { notation: "compact", maximumFractionDigits: 2 });
@@ -60,6 +61,7 @@ export function createHomeUsage({ loadSnapshot, onOpenDetails, document: doc = g
     node("h2", "", "用量概览"), node("span", "pl-home-usage-brand", "PRISM / POWERTOOLS"));
   const actions = node("div", "pl-home-usage-actions");
   const refreshButton = iconButton(RefreshCw, "刷新首页用量", () => void refresh());
+  refreshButton.title = "重新读取 CodexBar 本地缓存，不会启动用量扫描";
   actions.append(refreshButton);
   if (typeof onOpenDetails === "function") {
     actions.append(iconButton(Maximize2, "打开详细用量统计", () => onOpenDetails()));
@@ -71,13 +73,16 @@ export function createHomeUsage({ loadSnapshot, onOpenDetails, document: doc = g
   const modelSelect = node("select", "pl-home-usage-model-select");
   modelSelect.setAttribute("aria-label", "首页用量模型");
   listen(modelSelect, "change", () => { model = modelSelect.value; render(); });
-  const dates = segmented("首页用量日期范围", [["all", "全部"], ["30", "30 天"], ["7", "7 天"]], range,
+  const dates = segmented("首页用量日期范围", [["all", "全部"], ["30", "30 天"], ["7", "7 天"], ["today", "今天"]], range,
     value => { range = value; render(); });
   filters.append(views, modelSelect, dates);
   const message = node("p", "pl-home-usage-status");
   message.setAttribute("role", "status");
   const body = node("div", "pl-home-usage-body");
-  element.append(header, filters, message, body);
+  const cacheHelp = node("p", "pl-home-usage-note pl-home-usage-cache-help",
+    "请先在 CodexBar 更新本地用量，再刷新此面板。面板刷新只读取缓存，不会启动扫描。");
+  cacheHelp.hidden = true;
+  element.append(header, filters, message, cacheHelp, body);
 
   function updateModels() {
     const names = [...new Set((snapshot?.days || []).flatMap(day => day.models.map(row => row.model)))].sort().slice(0, 128);
@@ -106,14 +111,16 @@ export function createHomeUsage({ loadSnapshot, onOpenDetails, document: doc = g
       : summary.costUsd > 0 && summary.costUsd < 0.01 ? "<$0.01" : money.format(summary.costUsd);
     const costTile = metric("参考费用 · USD", cost, summary.missingCost ? "部分模型缺少价格" : "参考估算 · 非账单");
     costTile.title = COST_NOTE;
-    const tokens = metric("Token 总量", compact.format(summary.totalTokens), "本地缓存");
-    tokens.title = `${integers.format(summary.totalTokens)} Token`;
+    const uncollectedToday = range === "today" && !summary.rows;
+    const tokens = metric(range === "today" ? "今日 Token" : "Token 总量", uncollectedToday ? "--" : compact.format(summary.totalTokens),
+      uncollectedToday ? "今日尚无已收集记录" : "本地缓存");
+    if (!uncollectedToday) tokens.title = `${integers.format(summary.totalTokens)} Token`;
     const topModel = metric("最常用模型", top?.model || "--", "按 Token 总量", "pl-home-usage-metric-model");
     if (top) topModel.querySelector("strong").title = top.model;
     metrics.append(tokens,
-      metric("输入 / 输出", `${compact.format(summary.inputTokens)} / ${compact.format(summary.outputTokens)}`, "Token · 输入含缓存", "pl-home-usage-metric-pair"),
-      metric("活跃天数", integers.format(activeDays), "按有 Token 用量的日期"),
-      metric("缓存输入占比", cache, `缓存 ${compact.format(summary.cachedInputTokens)} Token`),
+      metric("输入 / 输出", uncollectedToday ? "-- / --" : `${compact.format(summary.inputTokens)} / ${compact.format(summary.outputTokens)}`, "Token · 输入含缓存", "pl-home-usage-metric-pair"),
+      metric("活跃天数", uncollectedToday ? "--" : integers.format(activeDays), "按有 Token 用量的日期"),
+      metric("缓存输入占比", cache, uncollectedToday ? "今日缓存输入尚未收集" : `缓存 ${compact.format(summary.cachedInputTokens)} Token`),
       topModel, costTile);
     return metrics;
   }
@@ -179,15 +186,15 @@ export function createHomeUsage({ loadSnapshot, onOpenDetails, document: doc = g
     return section;
   }
   function reportStatus() {
-    const stale = snapshot?.scannedAt && Date.now() - Date.parse(snapshot.scannedAt) > 86400000;
-    message.dataset.state = snapshot?.status === "error" ? "error" : snapshot?.incomplete || stale ? "warning" : "normal";
-    message.textContent = loading ? "正在读取本地缓存…" : !snapshot ? "等待本地统计数据" : snapshot.status !== "ready"
-      ? snapshot.reason || "暂时没有可用的统计数据。"
-      : snapshot.incomplete ? "本地缓存 · 扫描尚未完成" : stale ? "本地缓存 · 超过 24 小时未更新，非实时用量" : "CodexBar 本地缓存 · 只读";
+    const status = describeUsageCache(snapshot);
+    message.dataset.state = status.state;
+    message.textContent = loading ? "正在读取本地缓存…" : !snapshot ? "等待本地统计数据" : status.message;
+    cacheHelp.hidden = loading || snapshot?.status !== "ready" || status.state !== "warning";
     if (snapshot?.scannedAt && Number.isFinite(Date.parse(snapshot.scannedAt))) {
       try {
         message.title = `缓存更新：${new Intl.DateTimeFormat("zh-CN", { timeZone: snapshot.timezone || undefined,
           dateStyle: "medium", timeStyle: "short" }).format(new Date(snapshot.scannedAt))}`;
+        if (!loading && snapshot.status === "ready") message.append(doc.createTextNode(` · ${message.title}`));
       } catch { message.removeAttribute("title"); }
     } else message.removeAttribute("title");
   }
@@ -202,7 +209,9 @@ export function createHomeUsage({ loadSnapshot, onOpenDetails, document: doc = g
     }
     const summary = summarize(selectUsageDays(snapshot, range), model);
     body.append(view === "models" ? renderModels(summary) : renderOverview(summary));
-    if (!summary.rows) body.append(node("p", "pl-home-usage-note", "所选日期和模型没有已收集的用量记录。"));
+    if (!summary.rows) body.append(node("p", "pl-home-usage-note", range === "today"
+      ? "今日所选模型没有已收集的记录，不能据此判断今天用量为零。"
+      : "所选日期和模型没有已收集的用量记录。"));
     body.append(renderHeatmap());
   }
   async function refresh() {

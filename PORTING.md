@@ -289,6 +289,18 @@ Real Codex acceptance still requires the user to compile and enable `ct-prism-lo
 
 ## Distribution
 
+### Today filtering and cache freshness — 0.7.1 (2026-12-06)
+
+Renderer-only update: the home and detail views add a calendar-day Today range
+using the cache timezone, while retaining model filtering and the previous
+default ranges. Missing Today/model rows remain unavailable rather than being
+presented as a measured zero; real zero rows are preserved. Shared status logic
+shows incomplete scans, stale/previous-day timestamps, and missing Today data
+together, with a visible home cache timestamp and scan-versus-reread guidance.
+The package still reads fixed aggregates and does not start a scanner. No Node
+methods, permissions, destinations, or dependencies were added. Tests use fixed
+clock/timezone and synthetic aggregates; private diagnostic caches are excluded.
+
 ### Initial public documentation preparation — 2026-12-06
 
 A separate source-only publishing checkout adds an English README/Wiki, synthetic

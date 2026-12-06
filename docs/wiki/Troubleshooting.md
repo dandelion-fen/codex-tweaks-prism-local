@@ -36,6 +36,14 @@ Confirm a picture is selected, wallpaper display is enabled, opacity/dimming set
 
 Refresh CodexBar's own scan and confirm a compatible Windows schema-6 aggregate cache exists. Prism does not start scans. Missing model prices affect reference costs, not valid token counts. Unsupported request/quota/timing fields deliberately stay unavailable. See [Usage Statistics](Usage-Statistics.md).
 
+## Today's usage is absent or the header looks cumulative
+
+Update Prism to **0.7.1** and select **Today / 今天**, either in the home date buttons or the detailed date selector. In older 0.7.0 there was no dedicated Today filter. The selected date/model, rather than all collected history, determines the headline totals.
+
+Check the cache-update time and status. If the source cache ends at yesterday, Prism cannot discover new sessions by refreshing its own panel. Refresh CodexBar's **local token/cost scan**, then reread the panel. A quota/API error with a relay is a different issue from local history scanning. The [Usage Statistics](Usage-Statistics.md#missing-stale-or-incomplete-data) page includes the optional native CLI command.
+
+An incomplete scan can coexist with a stale cache; 0.7.1 displays both warnings. Today's missing record displays `--`, not a fabricated zero. Large histories may remain partial until CodexBar finishes scanning. A real recorded zero is preserved.
+
 ## Task lighting does not animate
 
 Check the effect setting, pause state, and reduced-motion preference. A current conversation indicator must be recognized and visible; a folded or clipped sidebar row may provide no verified state. Unknown state is handled conservatively rather than borrowing another conversation's activity.

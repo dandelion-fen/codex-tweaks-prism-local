@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.7.1 — Today filtering and cache status
+
+- Add **Today / 今天** to the home overview and detailed usage dashboard, using the cache's local calendar day and retaining model filtering.
+- Distinguish missing Today/model records (`--`) from explicit recorded zeros, and label the selected range clearly.
+- Combine incomplete-scan, expired-cache, and missing-current-day notices; identify a previous-day scan before 24 hours and disclose unknown timestamps.
+- Show the cache timestamp in the home status line and explain that refresh rereads the cache rather than starting a CodexBar scan.
+- Document local token-history scan recovery separately from account quota/API refresh, including relay setups.
+- Add timezone/DST/zero-data regressions and updated synthetic screenshots. No new backend methods, permissions, dependencies, or automatic scans.
+
+Existing 7-day/home and 30-day/detail defaults remain unchanged. This update is provided through source/releases; it does not automatically replace an installed Tweaks package.
+
 ## 0.7.0 — initial public source publication
 
 - Inline new-chat usage overview with date/model filters and a shared sanitized CodexBar aggregation path.

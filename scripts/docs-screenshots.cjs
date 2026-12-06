@@ -110,13 +110,19 @@ async function main() {
     });
     await settle();
     await page.screenshot({ path: path.join(output, 'home-usage.png') });
+    await page.getByRole('group', { name: '首页用量日期范围', exact: true }).getByRole('button', { name: '今天', exact: true }).click();
+    await settle();
+    await page.screenshot({ path: path.join(output, 'home-today.png') });
     await page.getByRole('button', { name: '打开详细用量统计', exact: true }).click();
     await page.waitForSelector('.pl-usage-table tbody tr');
     await settle();
     await page.screenshot({ path: path.join(output, 'usage-dashboard.png') });
+    await page.getByLabel('日期范围', { exact: true }).selectOption('today');
+    await settle();
+    await page.screenshot({ path: path.join(output, 'usage-today.png') });
     assert.deepEqual(errors, []);
     assert.deepEqual(external, []);
-    console.log('PASS 5 documentation screenshots: isolated synthetic UI, no real cache reads or external requests');
+    console.log('PASS 7 documentation screenshots: isolated synthetic UI, no real cache reads or external requests');
     await context.close();
   } finally {
     clearTimeout(timer);
