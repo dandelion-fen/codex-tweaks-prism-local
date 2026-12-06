@@ -2,7 +2,7 @@
 
 ## Owner-provided live Windows captures
 
-These two unmodified screenshots were supplied by the project owner on **2026-12-06** with an explicit request to publish them in the project Wiki:
+These two unmodified screenshots were supplied by the project owner on **2026-12-06** with explicit requests to publish them in the project Wiki and README:
 
 - `windows-live-usage.png`: Codex with a wallpaper, glass surfaces, Prism toolbar, and inline usage overview.
 - `windows-live-wallpaper-history.png`: the expanded Alcy random-wallpaper history, saved thumbnails, current selection, and provider credit alongside the overview.

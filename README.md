@@ -8,9 +8,9 @@ This is a **Codex Tweaks API v3 package**. Tweaks must remain running and connec
 
 An independent, unofficial port built upon [Obsidian Prism](https://github.com/RMvdesi/obsidian-prism) by **RMvdesi**, with selected effects adapted from Agy Powertools. Distributed under **GPL-3.0-only**. It is not an official release of either upstream project and is not affiliated with OpenAI.
 
-![Prism dark workspace in the isolated preview](docs/images/workspace-dark.png)
+![Prism running in Codex on Windows with a wallpaper, glass surfaces, and inline usage](docs/images/windows-live-usage.png)
 
-*This image is an isolated preview with synthetic conversation text. Separately labeled live Windows captures in the Wiki were supplied by the project owner.*
+*Live Windows screenshot supplied by the project owner, showing wallpaper, glass surfaces, and the inline usage overview. **7 days / 7 天** is selected and the cache scan is marked incomplete, so the visible totals are partial and costs are reference estimates. Wallpaper artwork retains its original rights.*
 
 **[Wiki](https://github.com/dandelion-fen/codex-tweaks-prism-local/wiki) · [Releases](https://github.com/dandelion-fen/codex-tweaks-prism-local/releases) · [Issues](https://github.com/dandelion-fen/codex-tweaks-prism-local/issues)**
 
@@ -74,7 +74,9 @@ You do not need to reinstall or rebuild each day. **Restart and connect** is for
 
 Prism integrates **[栗次元 / Alcy](https://t.alcy.cc/)** for six static-image categories. **Click shuffle** to request one new picture; **hover over it or click the adjacent arrow** to expand locally saved records. Select a thumbnail to return to an earlier wallpaper **without downloading it again**. The same records are available in **Background / 背景 → Random records / 随机记录**.
 
-![Expanded wallpaper history with generated demonstration pictures](docs/images/wallpaper-history.png)
+![Live Windows screenshot with expanded Alcy wallpaper history, saved thumbnails, and the current selection](docs/images/windows-live-wallpaper-history.png)
+
+*Live Windows screenshot supplied by the project owner. **随机壁纸记录** shows saved thumbnails, timestamps, the current-image marker, and the **栗次元 · t.alcy.cc** credit. Wallpaper and thumbnail artwork retains its original rights. The adjacent usage overview shows partial seven-day cache totals and reference costs, with an incomplete-scan warning.*
 
 History persists locally and retains up to **30 distinct images / 64 MiB**, evicting the earliest records at the limit. Your original local-image backup is kept separately. Upgrading can retain the old current random image, but overwritten pictures from versions without history cannot be recovered. [Wallpapers, Alcy, and Random History](docs/wiki/Wallpapers.md) covers the controls, storage, categories, and service attribution.
 
@@ -95,7 +97,7 @@ The [Wiki source](docs/wiki/Home.md) is versioned with the code. It covers:
 
 **Version 0.8.1:** both usage views offer **Today / 今天**, based on the cache timezone. Stale/incomplete caches and missing current-day records are disclosed together. Refresh rereads the cache; refresh CodexBar's local scan first if today's records are missing. See [cache recovery](docs/wiki/Usage-Statistics.md#missing-stale-or-incomplete-data).
 
-Screenshots identify their sources: owner-provided live Windows captures in the Wiki, generated isolated previews with synthetic conversations/usage and locally generated pictures, and credited public Tweaks manager examples. The live captures show partial local cache totals and third-party wallpaper whose rights remain separate from the code. See [image provenance and licensing](docs/images/README.md).
+Screenshots identify their sources: owner-provided live Windows captures in this README and the Wiki, generated isolated previews with synthetic conversations/usage and locally generated pictures, and credited public Tweaks manager examples. The live captures show partial local cache totals and third-party wallpaper whose rights remain separate from the code. See [image provenance and licensing](docs/images/README.md).
 
 ![Appearance settings in the isolated preview](docs/images/settings.png)
 
