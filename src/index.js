@@ -1,9 +1,11 @@
 /* Modified 2026-12-06: Prism visual port for Codex; see NOTICE and PORTING.md. */
 import "./style.css";
 import { createElement, Palette, Image as ImageIcon, SlidersHorizontal, X, Upload,
-  Pause, Play, Trash2, RotateCcw, Download, Check, Sparkles, BarChart3, Shuffle } from "lucide";
+  Pause, Play, Trash2, RotateCcw, Download, Check, Sparkles, BarChart3, Shuffle, ChevronDown, History } from "lucide";
 import { DEFAULT_CONFIG, THEMES, normalizeConfig, resolvePalette } from "./config.js";
-import { readWallpaper, saveWallpaper, saveRandomWallpaper, readLocalWallpaper, removeWallpaper, prepareWallpaper } from "./storage.js";
+import { readWallpaper, saveWallpaper, saveRandomWallpaper, readLocalWallpaper, removeWallpaper, prepareWallpaper,
+  readRandomHistory, restoreRandomWallpaper } from "./storage.js";
+import { createWallpaperHistory } from "./wallpaper-history.js";
 import { createOptics } from "./optics.js";
 import { createSurfaceEffects } from "./surface-effects.js";
 import { createConversationTools } from "./conversation-tools.js";
@@ -83,13 +85,19 @@ export function activate({ api, onCleanup, node, usageSource, wallpaperSource } 
   const usageButton = iconButton(BarChart3, "Prism 用量统计", openUsage, "pl-usage-open");
   const pauseButton = iconButton(Pause, "暂停视觉效果", () => update({paused: !state.paused}));
   const randomButton = iconButton(Shuffle, "随机换一张背景", () => void loadRandomWallpaper(), "pl-random-open");
+  const randomTools = element("div", "pl-random-tools");
+  const historyToggle = iconButton(ChevronDown, "展开随机壁纸记录", () => {}, "pl-history-toggle");
+  randomTools.append(randomButton, historyToggle);
   randomButton.dataset.imageOperation = "";
   const cancelRandomButton = iconButton(X, "取消当前随机换图", () => randomRequest?.abort());
   cancelRandomButton.dataset.randomCancel = ""; cancelRandomButton.hidden = true;
   const dockNotice = element("div", "pl-dock-notice");
   dockNotice.setAttribute("role", "status"); dockNotice.hidden = true;
-  dock.append(openButton, usageButton, randomButton, cancelRandomButton, pauseButton, dockNotice);
+  dock.append(openButton, usageButton, randomTools, cancelRandomButton, pauseButton, dockNotice);
   root.append(dock);
+  const wallpaperHistory = createWallpaperHistory({root, anchor: randomTools, trigger: randomButton, toggle: historyToggle,
+    load: () => readRandomHistory({signal: imageOperations.signal}), apply: restoreHistoryWallpaper,
+    currentId: () => wallpaper?.historyId, isBusy: () => busy});
   const loadUsageSnapshot = usageSource?.loadSnapshot || (() => node?.invoke
       ? node.invoke("usage.snapshot")
       : emptyUsageSnapshot("unavailable", "统计后端未连接。请在 Codex Tweaks 中编译本包，并通过正常提示授权本版本的 Node 后端。"));
@@ -266,20 +274,23 @@ export function activate({ api, onCleanup, node, usageSource, wallpaperSource } 
   }
   async function loadRandomWallpaper() {
     if (busy || disposed) return;
+    wallpaperHistory.close();
     busy = true;
     const epoch = ++imageEpoch;
     const controller = new AbortController(); randomRequest = controller;
     setBusy(true); notify("正在下载栗次元背景…");
     try {
+      await readRandomHistory({signal: controller.signal});
       const file = await requestRandomWallpaper({node, source: wallpaperSource, category: state.randomCategory, signal: controller.signal});
       controller.signal.throwIfAborted();
       const record = await prepareWallpaper(file);
       controller.signal.throwIfAborted();
       if (disposed || epoch !== imageEpoch) return;
-      await saveRandomWallpaper(record, {signal: controller.signal});
+      const saved = await saveRandomWallpaper(record, {signal: controller.signal, category: state.randomCategory});
       if (disposed || epoch !== imageEpoch) return;
-      replaceWallpaper({...record, source: "alcy"});
-      if (update({wallpaperEnabled: true})) notify("栗次元背景已更换，本地图片已保留。");
+      replaceWallpaper(saved);
+      void wallpaperHistory.refresh();
+      if (update({wallpaperEnabled: true})) notify("栗次元背景已更换，随机记录和本地图片已保留。");
     } catch (error) {
       if (!disposed) notify(error.name === "AbortError" ? "已取消换图，当前背景已保留。" : `图片未更换：${error.message}`, error.name !== "AbortError");
     } finally {
@@ -287,6 +298,18 @@ export function activate({ api, onCleanup, node, usageSource, wallpaperSource } 
       busy = false;
       if (!disposed) setBusy(false);
     }
+  }
+  async function restoreHistoryWallpaper(id) {
+    if (busy || disposed) return false;
+    busy = true; const epoch = ++imageEpoch; setBusy(true);
+    try {
+      const record = await restoreRandomWallpaper(id, {signal: imageOperations.signal});
+      if (disposed || epoch !== imageEpoch) return false;
+      replaceWallpaper(record);
+      if (update({wallpaperEnabled: true})) notify("已切回这张随机壁纸。");
+      return true;
+    } catch (error) { if (!disposed) notify(`切换失败：${error.message}`, true); return false; }
+    finally { busy = false; if (!disposed) setBusy(false); }
   }
   async function restoreLocalWallpaper() {
     if (busy || disposed) return;
@@ -428,7 +451,7 @@ export function activate({ api, onCleanup, node, usageSource, wallpaperSource } 
       const category = element("select"); category.setAttribute("aria-label", "随机背景分类");
       category.dataset.imageOperation = "";
       for (const [value, text] of [["pc", "二次元横图"], ["fj", "风景"], ["moe", "二次元精选"],
-        ["ys", "原神"], ["miku", "初音未来"], ["mp", "横竖混合"]]) {
+        ["ys", "原神"], ["miku", "初音未来"], ["mp", "手机竖图"]]) {
         const option = element("option", "", text); option.value = value; category.append(option);
       }
       category.addEventListener("change", () => update({randomCategory: category.value}));
@@ -438,8 +461,10 @@ export function activate({ api, onCleanup, node, usageSource, wallpaperSource } 
       randomize.append(element("span", "", "随机换一张")); randomize.dataset.imageOperation = "";
       const restore = iconButton(RotateCcw, "恢复本地图片", () => void restoreLocalWallpaper()); restore.dataset.imageOperation = "";
       const cancel = iconButton(X, "取消随机换图", () => randomRequest?.abort()); cancel.dataset.randomCancel = "";
-      randomActions.append(randomize, restore, cancel);
-      const credit = element("a", "pl-credit", "图片来源：栗次元");
+      const history = iconButton(History, "查看随机壁纸记录", () => wallpaperHistory.open({focus: true, from: history}));
+      history.append(element("span", "", "随机记录"));
+      randomActions.append(randomize, history, restore, cancel);
+      const credit = element("a", "pl-credit", "图片来源：栗次元 · t.alcy.cc");
       credit.href = "https://t.alcy.cc/"; credit.target = "_blank"; credit.rel = "noopener noreferrer";
       random.append(randomCategory, randomActions, credit);
       const layout = section("图片布局");
@@ -488,7 +513,7 @@ export function activate({ api, onCleanup, node, usageSource, wallpaperSource } 
       reset.append(element("span", "", "恢复默认外观"));
       config.append(row, reset);
       const pause = section("运行状态"); pause.append(toggle("paused", "暂停全部视觉效果"));
-      const about = section("Prism for Codex 0.6.0");
+      const about = section("Prism for Codex 0.8.0");
       about.append(element("p", "pl-about", "Unofficial Codex port · GPL-3.0-only"));
       const credit = element("a", "pl-credit", "Obsidian Prism · RMvdesi");
       credit.href = "https://github.com/RMvdesi/obsidian-prism";
@@ -513,6 +538,7 @@ export function activate({ api, onCleanup, node, usageSource, wallpaperSource } 
     usageDashboard.open();
   }
   function openDialog() {
+    wallpaperHistory.close();
     if (dialog || disposed) return;
     dockNotice.hidden = true;
     usageDashboard.close();
@@ -592,6 +618,7 @@ export function activate({ api, onCleanup, node, usageSource, wallpaperSource } 
     entrance = animateEntrance(panel, {enabled: state.motion, level: state.motionLevel});
   }
   function closeDialog() {
+    wallpaperHistory.close();
     const hadDialog = Boolean(dialog), previousFocus = returnFocus;
     entrance?.cancel(); entrance = null;
     conversationTools.unmount();
@@ -617,6 +644,7 @@ export function activate({ api, onCleanup, node, usageSource, wallpaperSource } 
     clearTimeout(noticeTimer);
     imageOperations.abort();
     randomRequest?.abort();
+    wallpaperHistory.dispose();
     observer.disconnect(); motionPreference.removeEventListener("change", scheduleSync); if (frame) cancelAnimationFrame(frame);
     closeDialog(); homeUsage.dispose(); usageDashboard.dispose(); conversationTools.dispose(); surfaceEffects.dispose(); optics.dispose(); captionBacking.dispose(); root.remove(); layer.remove();
     if (objectURL) URL.revokeObjectURL(objectURL);

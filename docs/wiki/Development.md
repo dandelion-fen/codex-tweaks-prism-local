@@ -10,6 +10,7 @@ src/usage-*.js                    Cache parsing, summaries, dashboards
 src/optics.js / wave-field.js     Optical rendering and waves
 src/power-beam.js                 Adapted task-beam renderer
 src/storage.js                   Local images and persistence
+src/wallpaper-history*.js/.css    Bounded local records, thumbnails, hover/keyboard UI
 preview/                         Isolated simulated Codex workspace
 scripts/                         Preview build/server and release tooling
 tests/                           Unit and browser regression suites
@@ -55,6 +56,7 @@ Self-contained integration suites:
 npm run test:preview
 npm run test:usage
 npm run test:random
+npm run test:history
 node tests/random-storage.cjs
 node tests/random-api.cjs
 node tests/home-component.cjs
@@ -67,7 +69,7 @@ The wallpaper browser suites accept `PRISM_SAMPLE_IMAGE` for a user-supplied loc
 
 ## Documentation screenshots
 
-`npm run docs:screenshots` uses an isolated browser context, a synthetic snapshot, and the simulated preview. It blocks external requests and does not read a real CodexBar cache. It records dark/light workspaces, appearance settings, overview/detail usage, and Today views (seven images). Screenshots retain the actual UI labels; they are not mockups of a translated application.
+`npm run docs:screenshots` uses an isolated browser context, a synthetic snapshot, and the simulated preview. It blocks external requests and does not read a real CodexBar cache. It records eleven images: dark/light workspaces, all three settings tabs, the toolbar, generated wallpaper history, and overview/detail usage with Today views. Screenshots retain the actual UI labels; they are not mockups of a translated application.
 
 Always inspect rendered screenshots before publishing. Images must be captioned as simulated previews with synthetic data, not evidence of live-client acceptance.
 

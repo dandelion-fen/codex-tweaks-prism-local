@@ -21,7 +21,7 @@ The Node statistics implementation does not read raw chat logs, credentials, acc
 ## Local storage
 
 - Small settings: localStorage key `codex-tweaks:prism-local:v1`.
-- Current picture and preserved local-restore picture: the app origin's IndexedDB.
+- Current picture, preserved local-restore picture, and bounded random-wallpaper history: the app origin's IndexedDB. History retains up to 30 distinct full pictures plus thumbnails within 64 MiB; current/local-backup slots are separate. Names, categories, save times, and image-byte SHA-256 IDs are local metadata. Oldest history entries are evicted at the limit.
 - Usage snapshots: panel memory; not copied into another cache.
 - Search text and message copies: not persisted by the message tools.
 - Configuration export: settings only; no image bytes.
@@ -38,6 +38,8 @@ https://t.alcy.cc/pic/<category>/<validated-image>
 ```
 
 The service receives the request and IP address. The integration does not send cookies, chat content, account data, or local image uploads. Redirects are checked; remote executable scripts, fonts, styles, and arbitrary caller-supplied URLs are not loaded. Images must pass byte, format, dimension, and timeout limits.
+
+The provider is **[栗次元 / Alcy](https://t.alcy.cc/)**. History browsing uses locally generated thumbnails, and selecting a history record restores its cached bytes; neither action sends an image request to the service. Configuration export excludes the history and pictures. See [Wallpapers and History](Wallpapers.md).
 
 Opening an attribution link is a separate browser navigation initiated by the user. Installing dependencies or checking Git updates also involves the normal package-manager/Git network operations outside the runtime image flow.
 

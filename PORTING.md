@@ -162,7 +162,7 @@ full code execution as the current user, not a resource-limited permission.
 An IndexedDB transaction preserves the preceding local wallpaper when saving a
 random image. Further random replacements leave that local backup intact.
 Restore reinstates it; failures or cancellation retain the current background.
-There is no random-image history, and removing the current image retains the
+Version 0.6.0 did not have random-image history, and removing the current image retains the
 local restore copy. Existing appearance settings and the statistics adapter
 are preserved. Direct-file preview cannot download random images; HTTP preview
 uses a same-origin local endpoint. File-preview, HTTP-preview and live Codex
@@ -313,3 +313,10 @@ upstream attribution are retained. The development source's public caption-overl
 backing adaptation is included. Live connection recovery remains a separate check.
 
 Preserve `LICENSE`, `LICENSE-AGY`, `NOTICE`, `THIRD_PARTY_NOTICES.md`, `LOCAL_NOTICES.md`, this record and complete corresponding source. Never include `.reference`, `.backups`, `.git`, private screenshots, or `node_modules` in the release archive. Keep the original author credit visible in settings.
+
+
+### Random wallpaper history — 0.8.0 (2026-12-06)
+
+The downstream adds an independent local history controller and IndexedDB image/thumbnail index (`wallpaper-history.js`, `wallpaper-history.css`, `wallpaper-history-data.js`, `storage.js`). It is not an Alcy server-side account/history API or an upstream Agy component. Hover/arrow/keyboard/touch opening shows saved records; clicking shuffle still requests one new Alcy static image. Choosing a history item restores cached bytes offline.
+
+History is bounded to 30 distinct processed-image SHA-256 IDs and 64 MiB of history image/thumbnail bytes. Oldest metadata and blobs are evicted together. Current picture and original local-picture backup remain separate. Storage commits, cancellation, quota rollback, old-current-image preservation, and disposal are exercised in real browser IndexedDB tests; prior overwritten random pictures cannot be reconstructed. No new remote hosts, npm dependencies, or CodexBar access are added. See `docs/VALIDATION.md` for checks and `docs/wiki/Wallpapers.md` for provider attribution and use.

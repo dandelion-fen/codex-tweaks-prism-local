@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.8.0 — Alcy wallpaper history
+
+- Expand local random-wallpaper records when hovering over shuffle, using its adjacent arrow, or pressing Arrow Down; clicking shuffle still downloads one picture.
+- Save validated random pictures and local thumbnails, with offline click-to-restore, save times, current-image markers, and keyboard/touch access.
+- Retain up to 30 distinct pictures / 64 MiB of history; deduplicate identical processed image bytes and evict oldest metadata/blobs together. Preserve the original local-image backup separately.
+- Keep storage changes atomic: failed/cancelled writes leave the current image and history intact. Preserve the old current random picture on first history use; previously overwritten pictures cannot be reconstructed.
+- Identify [栗次元 / Alcy](https://t.alcy.cc/) in the README, dedicated wallpaper guide, settings, and history panel; correct `mp` to mobile portrait. No new remote hosts or dependencies.
+- Add history unit/browser regressions, synthetic history documentation capture, and a Linux browser CI job. The package manifest's updated reason/version requires the normal current-revision trust review.
+
 ## 0.7.1 — Today filtering and cache status
 
 - Add **Today / 今天** to the home overview and detailed usage dashboard, using the cache's local calendar day and retaining model filtering.

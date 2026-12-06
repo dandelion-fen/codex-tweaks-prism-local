@@ -1,5 +1,20 @@
 # Validation Record
 
+## 0.8.0 — Alcy wallpaper history (2026-12-06)
+
+| Check | Result |
+| --- | --- |
+| Node unit tests | 125 passed; new hash deduplication, item/byte eviction, and malformed-index tests |
+| Preview build | Passed |
+| `test:history` | Passed: no request on empty/history open, direct-click download, hover transfer, offline restore, separate local backup, keyboard focus/Escape/outside close, reload persistence/current marker, duplicate suppression, quota rollback, abort preservation, real IndexedDB 30-record/blob eviction, narrow/light/new-chat/settings placement, disposal, old-current-image migration, and touch access |
+| Existing random wallpaper browser suite | All eight groups passed, including failures, cancellation, disposal, persistence, mobile restore, and direct-file fallback |
+| Existing random storage suite | Passed: local fallback/backup, remove, mid-transaction cancellation, reload; updated to use a secure loopback test origin and decodable PNG fixtures |
+| Existing home integration suite | Passed: new-chat docking, native input, detailed view, narrow busy/cancel controls, routing and cleanup |
+| Live Alcy service | One explicit scenery request passed metadata/static-image validation: WebP, 989326 bytes; no image bytes or remote artwork included in repository/docs |
+| Documentation captures | Eleven synthetic screenshots generated with zero external requests, real usage-cache reads, or page errors; new history panel inspected |
+
+The history is implemented in the renderer's existing IndexedDB, without new remote hosts, dependencies, or background scans. This revision changes the manifest's version/description and needs the normal Tweaks current-revision authorization review when installed. Publishing the release does not update an installed copy or establish live Codex injection. The original local-image backup is retained separately; records overwritten before history existed cannot be reconstructed.
+
 ## Illustrated onboarding documentation — 2026-12-06
 
 - Reworked README and Windows installation into a ZIP-first path with download choices, six expected-result checkpoints, bilingual labels, and a Git alternative pinned to the prerelease tag.

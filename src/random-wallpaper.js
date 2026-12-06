@@ -4,7 +4,7 @@ const IMAGE_LIMIT = 20 * 1024 * 1024;
 const PIXEL_LIMIT = 60 * 1000 * 1000;
 const MIME_TYPES = new Set(["image/png", "image/jpeg", "image/webp"]);
 const REDIRECTS = new Set([301, 302, 303, 307, 308]);
-const CATEGORY_NAMES = { pc: "二次元横图", fj: "风景", moe: "萌图", ys: "原神", miku: "初音未来", mp: "横竖混合" };
+const CATEGORY_NAMES = { pc: "二次元横图", fj: "风景", moe: "萌图", ys: "原神", miku: "初音未来", mp: "手机竖图" };
 
 class WallpaperError extends Error {}
 const fail = message => { throw new WallpaperError(message); };

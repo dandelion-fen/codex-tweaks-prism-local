@@ -11,6 +11,7 @@ New installation? Start with [Installation](Installation.md). For the next launc
 | Palette — appearance | `Prism Local 外观` | Open the appearance control center |
 | Bar chart — usage | `Prism 用量统计` | Open the detailed token dashboard |
 | Shuffle — wallpaper | `随机换一张背景` | Request one image in the selected category |
+| Arrow beside shuffle | `展开随机壁纸记录` | Open local random-image thumbnails; select one to restore |
 | Pause / play | `暂停视觉效果` / `恢复视觉效果` | Pause or restore visual styling and effects |
 | Appearance tab | `外观` | Themes, materials, light, motion, and accents |
 | Background tab | `背景` | Local picture, random image, positioning, dimming, blur |
@@ -20,7 +21,7 @@ Controls normally float near the lower right. On a narrow **new-chat** screen th
 
 ![Toolbar close-up: palette, chart, shuffle, pause](../images/toolbar.png)
 
-*Left to right: appearance, detailed usage, random wallpaper, pause. Cropped from the synthetic preview; hover a button to read its label.*
+*Left to right: appearance, detailed usage, random wallpaper with its history arrow, pause. Cropped from the synthetic preview.*
 
 ## Choose an appearance
 
@@ -59,7 +60,9 @@ Input is limited to 20 MiB and 60 million pixels; the longest edge is reduced to
 
 ## Request a random wallpaper
 
-Choose a category, then press shuffle or the random-image button. Changing the category alone does not contact the network. There is no startup download or automatic rotation.
+Random wallpapers come from **[栗次元 / Alcy (t.alcy.cc)](https://t.alcy.cc/)**. Choose a category, then click shuffle or the random-image button. Changing the category alone does not contact the network. There is no startup download or automatic rotation.
+
+**Hover over shuffle** to expand your saved random-wallpaper thumbnails, or click its small arrow. **Clicking shuffle itself still downloads one new picture.** In the expanded records, click any thumbnail to return to that saved wallpaper offline. Records also open from **Background → Random records / 随机记录**. See [Wallpapers and History](Wallpapers.md) for keyboard/touch controls, storage limits, and upgrade behavior.
 
 | Category | Meaning |
 | --- | --- |
@@ -68,7 +71,7 @@ Choose a category, then press shuffle or the random-image button. Changing the c
 | `moe` | Moe illustrations |
 | `ys` | Genshin Impact |
 | `miku` | Hatsune Miku |
-| `mp` | Mixed orientations |
+| `mp` | Mobile portrait |
 
 Cancel stops the current request. A failed, cancelled, or invalid image does not replace the current wallpaper. The first random replacement preserves the previous local picture; use **Restore local image / 恢复本地图片** to return to it. More random requests do not overwrite that preserved local copy. Removing the current image also does not erase the separate restore-local copy.
 

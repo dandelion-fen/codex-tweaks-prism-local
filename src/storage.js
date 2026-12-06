@@ -1,7 +1,11 @@
+import { normalizeHistoryIndex, mergeHistoryIndex, validHistoryId } from "./wallpaper-history-data.js";
+
 const DATABASE_NAME = "codex-tweaks-prism-local";
 const STORE_NAME = "images";
 const WALLPAPER_KEY = "wallpaper";
 const LOCAL_WALLPAPER_KEY = "local-wallpaper";
+const HISTORY_KEY = "random-history";
+const historyImageKey = id => `random-history:${id}`;
 const TIMEOUT_MS = 10000;
 const MAX_FILE_BYTES = 20 * 1024 * 1024;
 const MAX_PIXELS = 60 * 1000 * 1000;
@@ -102,6 +106,7 @@ function normalizeRecord(record) {
     width: record.width,
     height: record.height,
     source: record.source === "alcy" ? "alcy" : "local",
+    ...(record.source === "alcy" && validHistoryId(record.historyId) ? {historyId: record.historyId} : {}),
   };
 }
 
@@ -119,22 +124,83 @@ export async function saveWallpaper(record, { signal } = {}) {
   return normalized;
 }
 
-export async function saveRandomWallpaper(record, { signal } = {}) {
+export async function saveRandomWallpaper(record, { signal, category, rememberOnly = false } = {}) {
   const normalized = normalizeRecord({ ...record, source: "alcy" });
+  const hash = await crypto.subtle.digest("SHA-256", await normalized.blob.arrayBuffer());
+  normalized.historyId = [...new Uint8Array(hash)].map(byte => byte.toString(16).padStart(2, "0")).join("");
+  const decoded = await decodeImage(normalized.blob);
+  let thumbnail;
+  try {
+    const scale = Math.min(1, 240 / Math.max(decoded.width, decoded.height));
+    const canvas = Object.assign(document.createElement("canvas"), {
+      width: Math.max(1, Math.round(decoded.width * scale)), height: Math.max(1, Math.round(decoded.height * scale)),
+    });
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("无法创建壁纸缩略图。");
+    context.drawImage(decoded.image, 0, 0, canvas.width, canvas.height);
+    thumbnail = await encodeCanvas(canvas, "image/webp");
+  } finally { decoded.close(); }
+  const entry = normalizeHistoryIndex([{ id: normalized.historyId, name: normalized.name, width: normalized.width,
+    height: normalized.height, bytes: normalized.blob.size, thumbnail, category, savedAt: new Date().toISOString() }])[0];
   await runTransaction("readwrite", (store, { fail }) => {
-    const current = store.get(WALLPAPER_KEY);
-    current.onsuccess = () => {
+    const index = store.get(HISTORY_KEY);
+    index.onsuccess = () => {
       try {
-        // Keep the last local image before the first random replacement.
-        if (current.result != null) {
-          const previous = normalizeRecord(current.result);
-          if (previous.source === "local") store.put(previous, LOCAL_WALLPAPER_KEY);
-        }
-        store.put(normalized, WALLPAPER_KEY);
+        // A first history read can preserve an older version's current random image.
+        // It must not overwrite a newer image or repopulate an existing history.
+        if (rememberOnly && index.result != null) return;
+        const merged = mergeHistoryIndex(normalizeHistoryIndex(index.result), entry);
+        store.put(normalized, historyImageKey(entry.id));
+        store.put(merged.entries, HISTORY_KEY);
+        for (const id of merged.removed) store.delete(historyImageKey(id));
+        if (rememberOnly) return;
+        const current = store.get(WALLPAPER_KEY);
+        current.onsuccess = () => {
+          try {
+            if (current.result != null) {
+              const previous = normalizeRecord(current.result);
+              if (previous.source === "local") store.put(previous, LOCAL_WALLPAPER_KEY);
+            }
+            store.put(normalized, WALLPAPER_KEY);
+          } catch (error) { fail(error); }
+        };
       } catch (error) { fail(error); }
     };
   }, signal);
   return normalized;
+}
+
+export async function readRandomHistory({ signal } = {}) {
+  let index = await runTransaction("readonly", store => store.get(HISTORY_KEY), signal);
+  if (index == null) {
+    const current = await readWallpaper();
+    if (current?.source === "alcy") {
+      await saveRandomWallpaper(current, {signal, rememberOnly: true});
+      index = await runTransaction("readonly", store => store.get(HISTORY_KEY), signal);
+    }
+  }
+  return normalizeHistoryIndex(index);
+}
+
+export async function restoreRandomWallpaper(id, { signal } = {}) {
+  if (!validHistoryId(id)) throw new Error("壁纸记录无效。");
+  return runTransaction("readwrite", (store, {setResult, fail}) => {
+    const index = store.get(HISTORY_KEY);
+    index.onsuccess = () => {
+      try {
+        if (!normalizeHistoryIndex(index.result).some(item => item.id === id)) throw new Error("这张壁纸记录已被移除，请重新展开记录。");
+        const image = store.get(historyImageKey(id));
+        image.onsuccess = () => {
+          try {
+            const record = normalizeRecord(image.result);
+            if (record.source !== "alcy" || record.historyId !== id) throw new Error("壁纸记录无法读取。");
+            store.put(record, WALLPAPER_KEY);
+            setResult(record);
+          } catch (error) { fail(error); }
+        };
+      } catch (error) { fail(error); }
+    };
+  }, signal);
 }
 
 export async function readLocalWallpaper() {

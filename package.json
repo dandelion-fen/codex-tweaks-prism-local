@@ -1,8 +1,8 @@
 {
   "name": "ct-prism-local",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "private": true,
-  "description": "Prism for Codex: optical themes, random wallpaper, task beams and inline new-chat usage statistics.",
+  "description": "Prism for Codex: optical themes, Alcy wallpapers with local history, task beams and local usage dashboards.",
   "type": "module",
   "license": "GPL-3.0-only",
   "keywords": [
@@ -19,6 +19,7 @@
     "test:usage": "node tests/usage.cjs",
     "test:usage-today": "node tests/usage-today.cjs",
     "test:random": "node tests/random-wallpaper.cjs",
+    "test:history": "node tests/wallpaper-history.cjs",
     "preview": "node scripts/preview-server.cjs",
     "docs:screenshots": "node scripts/docs-screenshots.cjs",
     "package:release": "node scripts/package-release.cjs"
@@ -36,7 +37,7 @@
     "packageDependencies": {},
     "permissions": {
       "node": {
-        "reason": "Reads only the fixed CodexBar aggregate and model-price caches under LOCALAPPDATA to return daily/model token totals and reference prices. On a user-requested random wallpaper change, downloads metadata and static images from HTTPS t.alcy.cc; the service sees the request and IP address. No chat, credentials, account data, or local images are uploaded. Pictures are validated and stored locally in IndexedDB, with the preceding local wallpaper retained for restoration. No cache writes or chat-log scans. Node authorization itself grants full code execution as the current user."
+        "reason": "Reads only the fixed CodexBar aggregate and model-price caches under LOCALAPPDATA to return daily/model token totals and reference prices. On a user-requested random wallpaper change, downloads metadata and static images from HTTPS t.alcy.cc; the service sees the request and IP address. No chat, credentials, account data, or local images are uploaded. Validated pictures and thumbnails are stored locally in IndexedDB with bounded random-image history and a separate original-local-image backup; history browsing/restoration is offline. No cache writes or chat-log scans. Node authorization itself grants full code execution as the current user."
       }
     }
   },

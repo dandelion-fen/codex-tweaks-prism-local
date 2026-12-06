@@ -53,6 +53,10 @@ Turn off `ct-custom-background` in Tweaks, then use Prism alone. Prism pauses it
 
 Confirm a picture is selected, wallpaper display is enabled, opacity/dimming settings are reasonable, and Prism is not paused or in conflict. Start with a local raster file. Random downloads additionally need a trusted Node backend, a reachable Alcy service, and a supported category. Cancelling or failing a request intentionally preserves the current image.
 
+## I cannot find earlier random wallpapers
+
+Update the **installed package** to 0.8.0, then hover over shuffle or click its small history arrow. The same records open in **Background → Random records**. A direct shuffle click downloads a new picture; a thumbnail restores its locally saved image. Check [Wallpapers and History](Wallpapers.md) for the limit and upgrade behavior. Versions before 0.8.0 did not save all previous random pictures; only the current old random picture can be retained on upgrade. Cleared browser storage and records evicted by the bounded cache cannot be recovered by refreshing Alcy.
+
 ## Usage shows unavailable or `--`
 
 Refresh CodexBar's own scan and confirm a compatible Windows schema-6 aggregate cache exists. Prism does not start scans. Missing model prices affect reference costs, not valid token counts. Unsupported request/quota/timing fields deliberately stay unavailable. See [Usage Statistics](Usage-Statistics.md).

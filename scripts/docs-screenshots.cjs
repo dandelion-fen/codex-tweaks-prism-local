@@ -114,6 +114,27 @@ async function main() {
     await settle();
     await page.screenshot({ path: path.join(output, 'settings-more.png') });
     await page.getByRole('button', { name: '关闭外观设置', exact: true }).click();
+    await page.evaluate(async () => {
+      for (const [index, colors] of [[0, ['#17395b', '#638ba9']], [1, ['#34325c', '#b984a1']], [2, ['#154e49', '#81ae91']]]) {
+        const canvas = document.createElement('canvas'); canvas.width = 1200; canvas.height = 800;
+        const ctx = canvas.getContext('2d'); const gradient = ctx.createLinearGradient(0, 0, 1200, 800);
+        gradient.addColorStop(0, colors[0]); gradient.addColorStop(1, colors[1]);
+        ctx.fillStyle = gradient; ctx.fillRect(0, 0, 1200, 800);
+        ctx.fillStyle = '#ffffff'; ctx.font = '44px system-ui'; ctx.fillText(`SYNTHETIC WALLPAPER ${index + 1}`, 65, 400);
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        const record = await window.__prism.storage.prepareWallpaper(new File([blob], `Demo wallpaper ${index + 1}.png`, {type: 'image/png'}));
+        await window.__prism.storage.saveRandomWallpaper(record, {category: 'fj'});
+      }
+      window.__prism.start();
+    });
+    await page.getByRole('button', {name:'展开随机壁纸记录', exact:true}).click();
+    await page.locator('.pl-history-item').nth(2).waitFor();
+    await settle();
+    await page.screenshot({path:path.join(output,'wallpaper-history.png')});
+    await page.keyboard.press('Escape');
+    await page.evaluate(async () => {
+      await window.__prism.storage.removeWallpaper();
+    });
     await page.evaluate(key => {
       window.__prism.stop();
       localStorage.setItem(key, JSON.stringify({ version: 1, theme: 'crystal', motion: false }));
@@ -146,7 +167,7 @@ async function main() {
     await page.screenshot({ path: path.join(output, 'usage-today.png') });
     assert.deepEqual(errors, []);
     assert.deepEqual(external, []);
-    console.log('PASS 10 documentation screenshots: isolated synthetic UI and generated local picture, no real cache reads or external requests');
+    console.log('PASS 11 documentation screenshots: isolated synthetic UI and generated local/history pictures, no real cache reads or external requests');
     await context.close();
   } finally {
     clearTimeout(timer);

@@ -4,6 +4,7 @@
 - [Installation](Installation)
 - [Daily Use and Startup](Daily-Use)
 - [Usage](Usage)
+- [Wallpapers and History](Wallpapers)
 - [Features](Features)
 - [Usage Statistics](Usage-Statistics)
 - [Frequently Asked Questions](FAQ)

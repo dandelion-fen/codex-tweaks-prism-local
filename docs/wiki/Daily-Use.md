@@ -23,7 +23,7 @@ Tweaks only performs its initial automatic Codex launch once per backend session
 
 On the reference Windows version, closing the Tweaks window normally leaves it running in the notification area when its tray feature is working. You can reopen it from the tray. **Exit/Quit from Tweaks' tray menu stops the manager**; keep it running while using Prism so it can manage the connection and background services. If tray initialization fails, closing the window can exit the app instead.
 
-This release does not install Windows login startup or a system-wide replacement for the normal Codex shortcut. A desktop shortcut to Tweaks is a convenient entry point; it still starts Tweaks. Prism 0.7.1 has no independent `.exe` or standalone loader.
+This release does not install Windows login startup or a system-wide replacement for the normal Codex shortcut. A desktop shortcut to Tweaks is a convenient entry point; it still starts Tweaks. Prism 0.8.0 has no independent `.exe` or standalone loader.
 
 ## Your first three changes
 
@@ -40,6 +40,8 @@ Open **Background / 背景 → Choose image / 选择图片**, then select a loca
 *Isolated Prism preview with a generated sample image. You supply your own picture in the live app.*
 
 Close and reopen the panel to verify the picture is retained. If the image is hard to see, reduce dimming/conversation opacity gradually. See [Wallpaper troubleshooting](Troubleshooting.md#wallpaper-stays-unchanged).
+
+For a random picture from **[栗次元 / Alcy](https://t.alcy.cc/)**, click the toolbar shuffle. To return to an earlier random image, **hover over shuffle or press its arrow**, then select a thumbnail. Browsing and restoration use the local history without another download. See [Wallpapers and History](Wallpapers.md).
 
 ### 3. Explore the tools
 

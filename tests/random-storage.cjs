@@ -15,11 +15,16 @@ async function main() {
     const page = await browser.newPage();
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
-    await page.route("http://storage.test/**", route => route.fulfill({contentType: "text/html", body: "<!doctype html><title>Storage test</title>"}));
-    await page.goto("http://storage.test/");
+    await page.route("http://127.0.0.1:43991/**", route => route.fulfill({contentType: "text/html", body: "<!doctype html><title>Storage test</title>"}));
+    await page.goto("http://127.0.0.1:43991/");
     await page.addScriptTag({content: bundle.outputFiles[0].text});
     const result = await page.evaluate(async () => {
-      const make = name => ({blob: new Blob([name], {type: "image/png"}), name, width: 1, height: 1});
+      const make = name => {
+        const canvas = document.createElement("canvas"); canvas.width = canvas.height = 1;
+        canvas.getContext("2d").fillRect(0, 0, 1, 1);
+        const bytes = Uint8Array.from(atob(canvas.toDataURL("image/png").split(",")[1]), value => value.charCodeAt(0));
+        return {blob: new Blob([bytes], {type:"image/png"}), name, width:1, height:1};
+      };
       const names = async () => ({current: (await storage.readWallpaper())?.name ?? null,
         backup: (await storage.readLocalWallpaper())?.name ?? null,
         source: (await storage.readWallpaper())?.source ?? null});
