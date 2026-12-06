@@ -23,7 +23,7 @@ Tweaks only performs its initial automatic Codex launch once per backend session
 
 On the reference Windows version, closing the Tweaks window normally leaves it running in the notification area when its tray feature is working. You can reopen it from the tray. **Exit/Quit from Tweaks' tray menu stops the manager**; keep it running while using Prism so it can manage the connection and background services. If tray initialization fails, closing the window can exit the app instead.
 
-This release does not install Windows login startup or a system-wide replacement for the normal Codex shortcut. A desktop shortcut to Tweaks is a convenient entry point; it still starts Tweaks. Prism 0.8.0 has no independent `.exe` or standalone loader.
+This release does not install Windows login startup or a system-wide replacement for the normal Codex shortcut. A desktop shortcut to Tweaks is a convenient entry point; it still starts Tweaks. Prism 0.8.1 has no independent `.exe` or standalone loader.
 
 ## Your first three changes
 

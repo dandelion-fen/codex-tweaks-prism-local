@@ -36,7 +36,7 @@ Check three separate things: **Tweaks Overview is connected**, **`ct-prism-local
 
 ## Version and compatibility
 
-- Documented package: **0.8.0 prerelease**; stable ID **`ct-prism-local`**; Tweaks API **v3**.
+- Documented package: **0.8.1 prerelease**; stable ID **`ct-prism-local`**; Tweaks API **v3**.
 - Reference setup: Windows, Codex desktop package **26.1201.5006.0**, Tweaks **3.5.12**, Node.js **24.14.0**, optional Win-CodexBar **0.70.0**.
 - Newer host releases may change the interface; cross-version and macOS/Linux support are not assumed. The Windows CodexBar adapter is platform-specific.
 - Screenshots and browser regression checks demonstrate the isolated renderer. They do not certify injection into every Codex version. See the [validation record](https://github.com/dandelion-fen/codex-tweaks-prism-local/blob/main/docs/VALIDATION.md).

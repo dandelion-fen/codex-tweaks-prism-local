@@ -2,7 +2,7 @@
 
 Follow this page from top to bottom for your first installation. The recommended **ZIP method needs no terminal commands and no Git**. You still need Node.js because Tweaks builds and runs the package locally.
 
-**Release used in this guide: Prism 0.8.0, currently a prerelease.** The reference host is **Codex Tweaks 3.5.12** on Windows. The Prism controls are primarily Simplified Chinese; English and Chinese labels are paired below. You can change Tweaks' own language under **About & Updates / 关于与更新**.
+**Release used in this guide: Prism 0.8.1, currently a prerelease.** The reference host is **Codex Tweaks 3.5.12** on Windows. The Prism controls are primarily Simplified Chinese; English and Chinese labels are paired below. You can change Tweaks' own language under **About & Updates / 关于与更新**.
 
 Already installed? Go to [Daily Use](Daily-Use.md) or [Updates](#update-an-existing-installation).
 
@@ -13,12 +13,12 @@ Already installed? Go to [Daily Use](Daily-Use.md) or [Updates](#update-an-exist
 | Codex desktop app | [OpenAI's desktop app guide](https://learn.chatgpt.com/docs/windows/windows-app) | Install the Windows app and complete its normal sign-in/setup first |
 | Codex Tweaks | [Tweaks 3.5.12 release](https://github.com/codex-tweaks/codex-tweaks/releases/tag/v3.5.12) | Most Intel/AMD PCs: `Codex-Tweaks-v3.5.12-windows-Setup-x86_64.exe`; Windows on ARM: the `Setup-arm64.exe` file |
 | Node.js | [Official Node.js download page](https://nodejs.org/en/download) | Select **24.x**, Windows, your CPU architecture, and **Windows Installer (.msi)**; keep npm and PATH integration enabled |
-| Prism | [Download Prism-for-Codex-0.8.0.zip](https://github.com/dandelion-fen/codex-tweaks-prism-local/releases/download/v0.8.0/Prism-for-Codex-0.8.0.zip) | Keep the ZIP for Step 4; there is no Prism `.exe` installer in this release |
+| Prism | [Download Prism-for-Codex-0.8.1.zip](https://github.com/dandelion-fen/codex-tweaks-prism-local/releases/download/v0.8.1/Prism-for-Codex-0.8.1.zip) | Keep the ZIP for Step 4; there is no Prism `.exe` installer in this release |
 | Git — optional | [Git for Windows](https://git-scm.com/install/windows) | Only needed for the alternative Git installation below |
 
 You can see your architecture under **Windows Settings → System → About → System type**. In GitHub Releases, expand **Assets** if the downloads are collapsed. Tweaks' `.nupkg`, `.json`, `appcast.xml`, and macOS `.dmg` files are not the Windows Setup installer. The named Prism ZIP above is the prepared package archive; GitHub's automatic **Source code (zip)** is a separate source download.
 
-**Expected result:** Codex works on its own, Tweaks and Node.js are installed, and `Prism-for-Codex-0.8.0.zip` is in your Downloads folder. CodexBar is optional; you do not need it to use themes or wallpapers.
+**Expected result:** Codex works on its own, Tweaks and Node.js are installed, and `Prism-for-Codex-0.8.1.zip` is in your Downloads folder. CodexBar is optional; you do not need it to use themes or wallpapers.
 
 ## 2. Let Tweaks detect Node.js
 
@@ -51,11 +51,11 @@ You can see your architecture under **Windows Settings → System → About → 
 
 1. Go to **Packages / 功能包**.
 2. Select **Install local package / 安装本地包**, then **Choose ZIP file / 选择 ZIP 文件**.
-3. Choose the downloaded **`Prism-for-Codex-0.8.0.zip`**. You can import it directly without extracting it.
+3. Choose the downloaded **`Prism-for-Codex-0.8.1.zip`**. You can import it directly without extracting it.
 4. Wait for validation, dependency download, and build work to finish. Keep an internet connection available for package dependencies. Avoid starting a second installation or build while this one is running.
 5. Find **`ct-prism-local`** in the package list. If needed, clear the search and select the **All / 全部** filter.
 
-**Expected result:** a Prism package card appears with package ID **`ct-prism-local`** and source version **0.8.0**. New packages start disabled. If it shows **Build required / 待编译**, continue to Step 5.
+**Expected result:** a Prism package card appears with package ID **`ct-prism-local`** and source version **0.8.1**. New packages start disabled. If it shows **Build required / 待编译**, continue to Step 5.
 
 If you import an extracted folder instead, choose the package directory that contains **`package.json`**, not its outer Downloads folder. Tweaks copies validated local packages into its managed package area; editing the original download later does not update the installed copy.
 
@@ -100,7 +100,7 @@ Use this method if you already have Git and want Tweaks to track the repository 
    https://github.com/dandelion-fen/codex-tweaks-prism-local.git
    ```
 
-4. Under **Version selection**, choose **Specific tag** and enter **`v0.8.0`**. This pins a known package version. Because 0.8.0 is a prerelease, **Latest GitHub Release** may select an older stable release instead.
+4. Under **Version selection**, choose **Specific tag** and enter **`v0.8.1`**. This pins a known package version. Because 0.8.1 is a prerelease, **Latest GitHub Release** may select an older stable release instead.
 5. Select **Install**, then follow Steps 5–6 above. Tweaks may build during installation but leaves new packages disabled.
 
 ## Update an existing installation
@@ -112,15 +112,15 @@ Use this method if you already have Git and want Tweaks to track the repository 
 1. In Prism **More / 更多**, export configuration and keep original picture files. Back up the entire installed package source before replacing customized code; the host's folder button opens the actual package location.
 2. Download the newer named release ZIP, extract it into a separate temporary folder, and open its inner **`codex-tweaks-prism-local`** folder containing `package.json`.
 3. In **Tweaks → Packages**, use the **folder icon on `ct-prism-local`** to open the installed source directory. Confirm its `package.json` identifies `ct-prism-local` before copying anything.
-4. Copy **`src`**, **`package.json`**, and **`package-lock.json`** from the extracted release into that existing package directory, replacing the old code files. Preserve your backup and unrelated files. Do not copy a new package folder *inside* the old package folder. Do not edit host build records or authorization files.
-5. Return to Tweaks and let it detect the source change, or rescan. It should show **Source v0.8.0** and an **Update to v0.8.0 / 更新到 v0.8.0** or build action. Click that action **once** and wait for the build to finish.
-6. Review the current revision's Node prompt yourself. If you accept it, authorize it, then verify **Active v0.8.0** and the new history arrow in Codex.
+4. Copy **`src`**, **`package.json`**, **`package-lock.json`**, and **`.npmrc`** from the extracted release into that existing package directory, replacing the old code/configuration files. The `.npmrc` supplied in 0.8.1 omits development-only dependencies such as Playwright during the live install. Preserve your backup and unrelated files. Do not copy a new package folder *inside* the old package folder. Do not edit host build records or authorization files.
+5. Return to Tweaks and let it detect the source change, or rescan. It should show **Source v0.8.1** and an **Update to v0.8.1 / 更新到 v0.8.1** or build action. Click that action **once** and wait for the build to finish.
+6. Review the current revision's Node prompt yourself. If you accept it, authorize it, then verify **Active v0.8.1** and the new history arrow in Codex.
 
 This source-copy method uses the host's normal “source changes → build → activate” workflow. It does not alter Codex's installation, local browser storage, or trust database. Do not copy files from a moving development checkout over your installed package unless you intend to use that revision.
 
 ### Existing Git-managed installation
 
-Use Tweaks' normal remote check/update/build actions for the reference you selected. A fixed **`v0.8.0` tag stays at 0.8.0**; it does not follow future tags. If your host offers a reference/version change, choose the newer tag there. If it does not, export configuration and source first, then use the host's normal remove/reinstall flow to select the newer tag. Read its deletion confirmation and keep any original pictures/configuration needed for restoration. Do not manually overwrite Git-managed immutable snapshots.
+Use Tweaks' normal remote check/update/build actions for the reference you selected. A fixed **`v0.8.1` tag stays at 0.8.1**; it does not follow future tags. If your host offers a reference/version change, choose the newer tag there. If it does not, export configuration and source first, then use the host's normal remove/reinstall flow to select the newer tag. Read its deletion confirmation and keep any original pictures/configuration needed for restoration. Do not manually overwrite Git-managed immutable snapshots.
 
 Opening GitHub or pulling a separate development checkout does not update Tweaks' installed copy. Normal source updates retain Prism's settings and stored pictures in the same app storage context; exported settings JSON itself does not contain image bytes. See [Wallpapers and History](Wallpapers.md) for history migration and limits.
 

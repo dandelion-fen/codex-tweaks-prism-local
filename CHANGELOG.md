@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.1 — Runtime dependency installation
+
+- Include package-local `.npmrc` with `omit=dev`, keeping Playwright and preview/test tooling out of Tweaks' live dependency tree. The source archive explicitly preserves this file.
+- Require `npm ci --include=dev --ignore-scripts` for development checkouts and CI; pinned development versions and all 0.8.0 features remain available.
+- Add a clean-runtime integration check for the separate pre-build and Node-start npm installs, pinned npx compiler, missing dev packages, and compiled RPC startup.
+- Document Windows `EPERM` recovery, package-only dependency isolation, and the difference between build success and Node runtime success. No privilege escalation, trust-store edits, or new runtime permissions.
+
 ## 0.8.0 — Alcy wallpaper history
 
 - Expand local random-wallpaper records when hovering over shuffle, using its adjacent arrow, or pressing Arrow Down; clicking shuffle still downloads one picture.

@@ -33,5 +33,6 @@ It does not replace Codex's send, attachment, permission, branch, or model-selec
 - **0.7:** inline new-chat statistics and shared aggregation. The publishing source also includes a public window-controls-overlay backing adaptation.
 - **0.7.1:** calendar-day Today filtering in both views, combined stale/incomplete/missing-today notices, visible home cache timestamp, and scan-versus-reread guidance. No new backend access.
 - **0.8.0:** persistent bounded Alcy image history, hover/arrow/keyboard/touch access, offline restoration, legacy-current-image preservation, and explicit provider documentation.
+- **0.8.1:** omit development-only dependencies from live Tweaks installs; verify separate build/Node-start installation and document Windows `EPERM` recovery.
 
 For source-by-source attribution and earlier validation notes, see `PORTING.md`, `NOTICE`, and `LOCAL_NOTICES.md` in the main repository. Historical preview tests are separate from live-client acceptance.

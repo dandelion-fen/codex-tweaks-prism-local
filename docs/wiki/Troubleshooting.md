@@ -17,7 +17,7 @@
 
 ## Import says the package is already installed
 
-Tweaks 3.5.12 rejects duplicate package imports, including a newer local ZIP with the same ID. For an existing local installation, back up the source, copy the extracted release's `src`, `package.json`, and `package-lock.json` into the existing package directory, then use Tweaks' normal update/build and authorization actions. Follow [Update an existing installation](Installation.md#update-an-existing-installation). Do not delete Codex data or rename the package ID to create a duplicate.
+Tweaks 3.5.12 rejects duplicate package imports, including a newer local ZIP with the same ID. For an existing local installation, back up the source, copy the extracted release's `src`, `package.json`, `package-lock.json`, and `.npmrc` into the existing package directory, then use Tweaks' normal update/build and authorization actions. Follow [Update an existing installation](Installation.md#update-an-existing-installation). Do not delete Codex data or rename the package ID to create a duplicate.
 
 ## Node.js or Git is not detected
 
@@ -47,7 +47,22 @@ A new source/build revision can invalidate trust, and disabling a Node package c
 
 Let the current build finish before starting another. Concurrent dependency installs were observed causing these errors on Windows. Check that Tweaks detects Node/npm/npx, the package root has both `package.json` and its lockfile, and no other install is changing that package's `node_modules`.
 
-Use Tweaks' normal compile action again after the conflict clears. Preserve your source and lockfile; do not mark Lucide external to hide a missing bundle dependency. For a separate development checkout, use `npm ci --ignore-scripts` and rebuild the preview.
+Use Tweaks' normal compile action again after the conflict clears. Preserve your source and lockfile; do not mark Lucide external to hide a missing bundle dependency. For a separate development checkout, use `npm ci --include=dev --ignore-scripts` and rebuild the preview.
+
+## Node dependency install fails with `EPERM ... rmdir ... playwright`
+
+In Tweaks 3.5.12, a successful build and an authorized Node start can execute **separate `npm ci` operations**. Older Prism packages included Playwright and esbuild as development dependencies, which npm also installed into the live package directory. Windows can refuse a directory removal while it is temporarily occupied. The error alone does not prove that you need administrator rights.
+
+Prism **0.8.1 includes a package-local `.npmrc` with `omit=dev`**. Tweaks installs Lucide as the runtime dependency and obtains its pinned compiler through its own npx build command. Playwright and the preview/test toolchain remain available in development checkouts with `--include=dev`.
+
+To recover an older installation:
+
+1. Stop repeatedly pressing Rebuild or Allow while another operation is running. Let it finish and close any preview/test work you started from the **installed package directory**.
+2. Back up the package source and install the 0.8.1 source files **including `.npmrc`**, following [Updates](Installation.md#update-an-existing-installation).
+3. If the existing dependency tree is already damaged or cannot be cleaned, exit Tweaks and move **only that package's `node_modules`** into a private backup folder **outside the package source directory**. This directory is regenerable dependencies, not your wallpaper/history/configuration store. Preserve it until recovery succeeds.
+4. Reopen Tweaks, build the package once, and review the normal authorization prompt for the current revision. A changed revision legitimately needs a new approval. The extra post-authorization install should now omit Playwright.
+
+If Windows refuses even the rename/move, an active file lock still needs to be released; do not broadly terminate all Node processes, change ACLs, disable antivirus, or modify Tweaks' authorization/install markers. Close the application that holds that directory, then retry. No global npm configuration or elevated install is part of this recovery procedure.
 
 ## An old background package is detected
 
@@ -79,7 +94,7 @@ Check the effect setting, pause state, and reduced-motion preference. A current 
 
 ## Direct HTML preview is blank or cannot fetch data
 
-Run `npm ci --ignore-scripts` and `npm run build:preview` before opening `preview/index.html`. Use the HTTP preview for random downloads and automatic local-cache access. The `?sample=1` option is a developer-only local Windows sample path; it is not included in the repository and is not required for Prism.
+Run `npm ci --include=dev --ignore-scripts` and `npm run build:preview` before opening `preview/index.html`. Use the HTTP preview for random downloads and automatic local-cache access. The `?sample=1` option is a developer-only local Windows sample path; it is not included in the repository and is not required for Prism.
 
 ## Logs and a useful bug report
 

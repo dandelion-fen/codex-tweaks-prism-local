@@ -1,6 +1,6 @@
 {
   "name": "ct-prism-local",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "private": true,
   "description": "Prism for Codex: optical themes, Alcy wallpapers with local history, task beams and local usage dashboards.",
   "type": "module",
@@ -20,6 +20,7 @@
     "test:usage-today": "node tests/usage-today.cjs",
     "test:random": "node tests/random-wallpaper.cjs",
     "test:history": "node tests/wallpaper-history.cjs",
+    "test:runtime-install": "node tests/runtime-install.cjs",
     "preview": "node scripts/preview-server.cjs",
     "docs:screenshots": "node scripts/docs-screenshots.cjs",
     "package:release": "node scripts/package-release.cjs"

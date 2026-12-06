@@ -4,7 +4,7 @@
 
 This is a **Codex Tweaks API v3 package**. Tweaks must remain running and connected for Prism to appear. Install it in **Tweaks → Packages**; this release has no standalone Prism `.exe` and is not a Codex plugin-marketplace extension.
 
-**[Start the illustrated installation guide](https://github.com/dandelion-fen/codex-tweaks-prism-local/wiki/Installation) · [Download 0.8.0](https://github.com/dandelion-fen/codex-tweaks-prism-local/releases/tag/v0.8.0) · [Daily startup](https://github.com/dandelion-fen/codex-tweaks-prism-local/wiki/Daily-Use) · [Get help](https://github.com/dandelion-fen/codex-tweaks-prism-local/wiki/Troubleshooting)**
+**[Start the illustrated installation guide](https://github.com/dandelion-fen/codex-tweaks-prism-local/wiki/Installation) · [Download 0.8.1](https://github.com/dandelion-fen/codex-tweaks-prism-local/releases/tag/v0.8.1) · [Daily startup](https://github.com/dandelion-fen/codex-tweaks-prism-local/wiki/Daily-Use) · [Get help](https://github.com/dandelion-fen/codex-tweaks-prism-local/wiki/Troubleshooting)**
 
 An independent, unofficial port built upon [Obsidian Prism](https://github.com/RMvdesi/obsidian-prism) by **RMvdesi**, with selected effects adapted from Agy Powertools. Distributed under **GPL-3.0-only**. It is not an official release of either upstream project and is not affiliated with OpenAI.
 
@@ -30,8 +30,9 @@ See the [feature guide](docs/wiki/Features.md) for scope and limits. The current
 
 - **Platform:** the illustrated guide targets Windows. Reference setup: Codex desktop **26.1201.5006.0**, Tweaks **3.5.12**, Node.js **24.14.0**. Other Codex builds may need adaptations; macOS/Linux Prism support is not validated.
 - **Required:** Codex desktop, Codex Tweaks, and Node.js **24.x** with npm/npx available. Git is only needed for Git installation.
+- **Runtime install:** the included `.npmrc` omits development dependencies, so Tweaks does not install Playwright into the live plugin directory. Developers explicitly use `npm ci --include=dev --ignore-scripts` in a separate checkout.
 - **Optional:** compatible Windows CodexBar for token statistics. Themes, effects, and local wallpaper do not need it.
-- **Release status:** **0.8.0 is a prerelease**. The current Prism UI is mainly Simplified Chinese; the English guide includes matching labels.
+- **Release status:** **0.8.1 is a prerelease**. The current Prism UI is mainly Simplified Chinese; the English guide includes matching labels.
 
 ## First installation: ZIP method
 
@@ -40,7 +41,7 @@ This path uses the applications' interfaces; you do not need a terminal or Git. 
 1. Install the [Codex desktop app](https://learn.chatgpt.com/docs/windows/windows-app), [Codex Tweaks 3.5.12](https://github.com/codex-tweaks/codex-tweaks/releases/tag/v3.5.12), and [Node.js](https://nodejs.org/en/download). Choose Node **24.x** and its Windows `.msi` installer. For most Intel/AMD PCs, the Tweaks installer is **`Codex-Tweaks-v3.5.12-windows-Setup-x86_64.exe`**; choose `Setup-arm64.exe` on Windows ARM.
 2. Open **Tweaks → Packages / 功能包** and check that Node.js is available. If Node was installed while Tweaks was open, exit/reopen Tweaks and rescan. ZIP installation can proceed without Git.
 3. In **Overview / 概览**, turn on interface enhancements. If Codex is closed, Tweaks can launch it; if already running without a connection, save work and use **Restart and connect / 重启并连接**. Wait for green **Connected to Codex / 已连接 Codex** or **Connected to … windows / 已连接 … 个窗口**.
-4. Download **[Prism-for-Codex-0.8.0.zip](https://github.com/dandelion-fen/codex-tweaks-prism-local/releases/download/v0.8.0/Prism-for-Codex-0.8.0.zip)**. In **Packages → Install local package / 安装本地包 → Choose ZIP file / 选择 ZIP 文件**, select that ZIP without extracting it.
+4. Download **[Prism-for-Codex-0.8.1.zip](https://github.com/dandelion-fen/codex-tweaks-prism-local/releases/download/v0.8.1/Prism-for-Codex-0.8.1.zip)**. In **Packages → Install local package / 安装本地包 → Choose ZIP file / 选择 ZIP 文件**, select that ZIP without extracting it.
 5. Find **`ct-prism-local`**. Disable `ct-custom-background` if present. Let installation finish; use **Build / 编译** if needed, enable Prism, and review/authorize the current Node version through the normal prompt. Wait for **Active / 已激活**.
 6. Return to Codex. Open the **palette** button and choose a theme. The toolbar normally sits near the lower-right corner; on narrow new-chat pages, check below the inline usage panel.
 
@@ -50,7 +51,7 @@ This path uses the applications' interfaces; you do not need a terminal or Git. 
 
 **Success means three things:** Tweaks is connected, Prism is active/authorized, and its controls respond in Codex. **Active alone is not a connection check.** If there are no buttons, start with [Missing buttons](docs/wiki/Troubleshooting.md#activated-in-tweaks-but-no-prism-buttons).
 
-Prefer Git? In **Install from Git**, use `https://github.com/dandelion-fen/codex-tweaks-prism-local.git`, choose **Specific tag**, and enter **`v0.8.0`**. See the [Git alternative](docs/wiki/Installation.md#alternative-install-from-git). A fixed tag stays at that version; it does not automatically follow future tags.
+Prefer Git? In **Install from Git**, use `https://github.com/dandelion-fen/codex-tweaks-prism-local.git`, choose **Specific tag**, and enter **`v0.8.1`**. See the [Git alternative](docs/wiki/Installation.md#alternative-install-from-git). A fixed tag stays at that version; it does not automatically follow future tags.
 
 ## Open it tomorrow
 
@@ -92,7 +93,7 @@ The [Wiki source](docs/wiki/Home.md) is versioned with the code. It covers:
 - [Troubleshooting](docs/wiki/Troubleshooting.md)
 - [Development and testing](docs/wiki/Development.md)
 
-**Version 0.8.0:** both usage views offer **Today / 今天**, based on the cache timezone. Stale/incomplete caches and missing current-day records are disclosed together. Refresh rereads the cache; refresh CodexBar's local scan first if today's records are missing. See [cache recovery](docs/wiki/Usage-Statistics.md#missing-stale-or-incomplete-data).
+**Version 0.8.1:** both usage views offer **Today / 今天**, based on the cache timezone. Stale/incomplete caches and missing current-day records are disclosed together. Refresh rereads the cache; refresh CodexBar's local scan first if today's records are missing. See [cache recovery](docs/wiki/Usage-Statistics.md#missing-stale-or-incomplete-data).
 
 Prism captures use a simulated workspace, synthetic usage data, and a generated local picture. The manager screenshots in the installation Wiki are public Tweaks upstream examples, credited separately in [image provenance and licensing](docs/images/README.md).
 
@@ -112,7 +113,7 @@ Prism reads these fixed files through its authorized Node backend. It does not i
 ## Preview and development
 
 ```sh
-npm ci --ignore-scripts
+npm ci --include=dev --ignore-scripts
 npm test
 npm run build:preview
 npm run preview

@@ -4,7 +4,7 @@
 
 Codex is the desktop host. **Tweaks is a third-party loader and package manager. Prism is the appearance/tool package it loads.** Tweaks establishes the local connection, builds the package, manages enablement and Node authorization, and supplies the package runtime. Prism adds the themes, wallpapers, optical effects, and dashboards.
 
-Prism 0.8.0 requires Tweaks to remain running and connected. It is not installed through Codex's plugin marketplace. See [Installation](Installation.md).
+Prism 0.8.1 requires Tweaks to remain running and connected. It is not installed through Codex's plugin marketplace. See [Installation](Installation.md).
 
 ## Can Prism run without Tweaks?
 
@@ -46,7 +46,7 @@ Prism stores settings and pictures in the app's local browser storage. Normal so
 
 ## Where do random wallpapers come from, and can I go back?
 
-They come from **[栗次元 / Alcy](https://t.alcy.cc/)**. In 0.8.0, hover over the toolbar shuffle or click its adjacent arrow to open saved thumbnails; select one to restore locally without another download. Clicking shuffle directly requests a new image. The records retain up to 30 distinct pictures / 64 MiB, with oldest entries removed at the limit. Older overwritten images from a version that did not save history cannot be recovered. See [Wallpapers and History](Wallpapers.md).
+They come from **[栗次元 / Alcy](https://t.alcy.cc/)**. In 0.8.1, hover over the toolbar shuffle or click its adjacent arrow to open saved thumbnails; select one to restore locally without another download. Clicking shuffle directly requests a new image. The records retain up to 30 distinct pictures / 64 MiB, with oldest entries removed at the limit. Older overwritten images from a version that did not save history cannot be recovered. See [Wallpapers and History](Wallpapers.md).
 
 ## Does the message export back up my entire conversation history?
 

@@ -1,5 +1,13 @@
 # Validation Record
 
+## 0.8.1 — Runtime dependency install (2026-12-06)
+
+- The package-local `.npmrc` sets `omit=dev`; development and CI commands explicitly include dev dependencies.
+- A clean temporary runtime install passed the Tweaks-style build/install/start sequence: `npm ci --ignore-scripts`, pinned npx renderer and external-packages Node builds, a second `npm ci` with lifecycle scripts enabled, then compiled Node RPC activation. Lucide was present; Playwright, playwright-core, and the local esbuild dev package were absent.
+- On the reference Windows install, the old dependency tree was moved into a private backup outside the package directory. Two subsequent runtime-only `npm ci` operations succeeded without elevation. The isolated compiled Node module registered all three expected RPC methods.
+- The installed source was updated to 0.8.1 and built through Tweaks' own `initialize` / `buildPackage` / `getState` RPC workflow. It returned `buildDisposition: current` and `node.status: pendingAuthorization`. No authorization, install-marker, or active-build record was manually modified.
+- The cause of the specific transient Windows file lock is not established by `EPERM` alone. This patch removes unnecessary dev-dependency reinstall work; it is not a guarantee against all filesystem locks. Live injection/backend startup after current-revision authorization still requires user confirmation.
+
 ## 0.8.0 — Alcy wallpaper history (2026-12-06)
 
 | Check | Result |

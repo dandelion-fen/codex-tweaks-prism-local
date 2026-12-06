@@ -24,8 +24,10 @@ This repository is a publishable source checkout. A separately installed Tweaks 
 
 Use Node.js 24 and npm:
 
+The root `.npmrc` intentionally sets `omit=dev` for Tweaks installs. Include development dependencies explicitly in your **separate development checkout**; otherwise preview tooling and browser suites will not be installed. Do not run preview/tests from the live Tweaks package directory while the host reinstalls its dependencies.
+
 ```sh
-npm ci --ignore-scripts
+npm ci --include=dev --ignore-scripts
 npm test
 npm run build:preview
 npm run preview
@@ -57,6 +59,7 @@ npm run test:preview
 npm run test:usage
 npm run test:random
 npm run test:history
+npm run test:runtime-install
 node tests/random-storage.cjs
 node tests/random-api.cjs
 node tests/home-component.cjs
@@ -66,6 +69,8 @@ npm run test:usage-today
 ```
 
 The wallpaper browser suites accept `PRISM_SAMPLE_IMAGE` for a user-supplied local test raster. The original default references a Windows sample picture; no such image is redistributed. Test artifacts are generated under `tests/artifacts/` and are ignored by Git.
+
+`test:runtime-install` creates a temporary runtime fixture, runs the host-style pre-build clean install, builds with the pinned external compiler, repeats the separate Node-start clean install, and starts the compiled RPC module. It verifies that Playwright, playwright-core, and the local esbuild development package stay out of that runtime tree. The CI unit/build job runs this check.
 
 ## Documentation screenshots
 
