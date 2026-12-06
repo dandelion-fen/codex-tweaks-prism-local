@@ -15,6 +15,10 @@
 | Tomorrow's startup loses Prism | Follow [Daily Use](Daily-Use.md); start through Tweaks or **Open Codex** |
 | Today is `--` or shows yesterday's totals | Check date/model/cache timestamp; refresh CodexBar's local scan first |
 
+## Import says the package is already installed
+
+Tweaks 3.5.12 rejects duplicate package imports, including a newer local ZIP with the same ID. For an existing local installation, back up the source, copy the extracted release's `src`, `package.json`, and `package-lock.json` into the existing package directory, then use Tweaks' normal update/build and authorization actions. Follow [Update an existing installation](Installation.md#update-an-existing-installation). Do not delete Codex data or rename the package ID to create a duplicate.
+
 ## Node.js or Git is not detected
 
 Install Node.js **24.x** using the [official download page](https://nodejs.org/en/download), including npm and PATH integration. After installation, exit Tweaks from its tray menu and reopen it; a running app may still have its old environment. Return to Packages and rescan. Git is needed only for Git installation; the release ZIP method does not require it.

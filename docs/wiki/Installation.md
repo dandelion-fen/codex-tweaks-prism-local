@@ -105,13 +105,24 @@ Use this method if you already have Git and want Tweaks to track the repository 
 
 ## Update an existing installation
 
-1. In Prism **More / 更多**, export your configuration; keep original wallpaper files separately. Back up any customized source before replacing it.
-2. Check the [Prism releases](https://github.com/dandelion-fen/codex-tweaks-prism-local/releases) for a newer version and read its notes.
-3. For a **Git installation**, use Tweaks' remote update check and update/build action for the selected reference. A fixed `v0.8.0` tag intentionally stays at 0.8.0; it does not automatically follow future version tags. To choose another tag, use a newer-reference action if your host offers one, or import the newer package through its normal replacement confirmation.
-4. For a **local ZIP installation**, download the newer named package ZIP and import it normally. Check the existing package ID and any replacement confirmation; back out if a local customization would be overwritten unintentionally.
-5. Wait for one successful build, review any renewed Node prompt, and verify the **active** version and responding controls.
+**Tweaks 3.5.12 rejects a second import of the same package ID with “package ct-prism-local is already installed.”** Importing another ZIP is not an in-place update in that host version. Use the matching path below.
 
-Opening GitHub or pulling a separate development checkout does not update Tweaks' installed copy. Normal source updates keep Prism's local settings and stored wallpaper in the same app storage context; configuration export itself does not contain image bytes.
+### Existing local ZIP or folder installation
+
+1. In Prism **More / 更多**, export configuration and keep original picture files. Back up the entire installed package source before replacing customized code; the host's folder button opens the actual package location.
+2. Download the newer named release ZIP, extract it into a separate temporary folder, and open its inner **`codex-tweaks-prism-local`** folder containing `package.json`.
+3. In **Tweaks → Packages**, use the **folder icon on `ct-prism-local`** to open the installed source directory. Confirm its `package.json` identifies `ct-prism-local` before copying anything.
+4. Copy **`src`**, **`package.json`**, and **`package-lock.json`** from the extracted release into that existing package directory, replacing the old code files. Preserve your backup and unrelated files. Do not copy a new package folder *inside* the old package folder. Do not edit host build records or authorization files.
+5. Return to Tweaks and let it detect the source change, or rescan. It should show **Source v0.8.0** and an **Update to v0.8.0 / 更新到 v0.8.0** or build action. Click that action **once** and wait for the build to finish.
+6. Review the current revision's Node prompt yourself. If you accept it, authorize it, then verify **Active v0.8.0** and the new history arrow in Codex.
+
+This source-copy method uses the host's normal “source changes → build → activate” workflow. It does not alter Codex's installation, local browser storage, or trust database. Do not copy files from a moving development checkout over your installed package unless you intend to use that revision.
+
+### Existing Git-managed installation
+
+Use Tweaks' normal remote check/update/build actions for the reference you selected. A fixed **`v0.8.0` tag stays at 0.8.0**; it does not follow future tags. If your host offers a reference/version change, choose the newer tag there. If it does not, export configuration and source first, then use the host's normal remove/reinstall flow to select the newer tag. Read its deletion confirmation and keep any original pictures/configuration needed for restoration. Do not manually overwrite Git-managed immutable snapshots.
+
+Opening GitHub or pulling a separate development checkout does not update Tweaks' installed copy. Normal source updates retain Prism's settings and stored pictures in the same app storage context; exported settings JSON itself does not contain image bytes. See [Wallpapers and History](Wallpapers.md) for history migration and limits.
 
 ## Disable or remove Prism
 

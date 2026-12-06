@@ -15,7 +15,9 @@ The image above uses locally generated fixtures, not redistributed Alcy artwork 
 
 ## Install or update
 
-**Codex Tweaks API v3 is required and must remain running/connected.** Import `Prism-for-Codex-0.8.0.zip` in **Tweaks → Packages → Install local package**, or install this repository using **Specific tag → v0.8.0**. Build if required, enable `ct-prism-local`, and review the normal Node authorization prompt for the current revision. Keep `ct-custom-background` disabled while using Prism.
+**Codex Tweaks API v3 is required and must remain running/connected.** For a first installation, import `Prism-for-Codex-0.8.0.zip` in **Tweaks → Packages → Install local package**, or install this repository using **Specific tag → v0.8.0**. Build if required, enable `ct-prism-local`, and review the normal Node authorization prompt for the current revision. Keep `ct-custom-background` disabled while using Prism.
+
+Existing local installation? Tweaks 3.5.12 rejects duplicate ZIP imports. Back up its source, copy the extracted release's `src`, `package.json`, and `package-lock.json` into the existing local package directory, then use Tweaks' normal update/build action and review the current-revision Node prompt. Follow the full [update instructions](https://github.com/dandelion-fen/codex-tweaks-prism-local/wiki/Installation#update-an-existing-installation).
 
 Follow the illustrated [Installation guide](https://github.com/dandelion-fen/codex-tweaks-prism-local/wiki/Installation), [Daily startup guide](https://github.com/dandelion-fen/codex-tweaks-prism-local/wiki/Daily-Use), and [Wallpapers and History guide](https://github.com/dandelion-fen/codex-tweaks-prism-local/wiki/Wallpapers).
 
