@@ -67,6 +67,8 @@ If you import an extracted folder instead, choose the package directory that con
 4. When Tweaks asks for Node authorization, check that the prompt is for Prism and read the access explanation. If you accept it, authorize the **current version** through the normal prompt. The prompt can also appear from a separate authorization button on the package card.
 5. Wait for **Active / 已激活** with no pending build or authorization error.
 
+After authorization, allow Tweaks' separate Node dependency installation to finish. Do not start another build during that operation. Check **Runtime Log / 运行日志** for **`Node 功能包已启动：ct-prism-local`** if you need to distinguish backend startup from a successful compilation. Authorization alone does not require another rebuild. See [installation overlap](Troubleshooting.md#node-dependency-install-fails-with-eperm--rmdir--playwright).
+
 **What you authorize:** Node code execution with your current Windows user permissions. This is not a sandbox restricted to the text in the permission prompt. The current Prism implementation reads fixed CodexBar aggregate/price files and downloads Alcy images only when requested. Read [Privacy and Permissions](Privacy-and-Permissions.md) before approving. Without the required authorization, Tweaks can block the entire package, including its visual controls. No API key needs to be entered into Prism.
 
 **Expected result:** Prism is built, enabled, and authorized. This establishes package readiness; the next step checks the actual Codex interface.

@@ -53,6 +53,10 @@ Use Tweaks' normal compile action again after the conflict clears. Preserve your
 
 In Tweaks 3.5.12, a successful build and an authorized Node start can execute **separate `npm ci` operations**. Older Prism packages included Playwright and esbuild as development dependencies, which npm also installed into the live package directory. Windows can refuse a directory removal while it is temporarily occupied. The error alone does not prove that you need administrator rights.
 
+**Build once → authorize the current version → wait for Node startup.** Authorization can start its own dependency installation. Pressing Rebuild during that installation can start another clean install against the same `node_modules`, causing `ENOTEMPTY` or `EPERM` even when development dependencies are omitted. The 0.8.1 package configuration reduces unnecessary installation work; it does not add a lock between the host's build and Node-start installers.
+
+An observed recovery had two build attempts fail while the authorized Node install was still running; a third build succeeded after that install finished. The useful checkpoint is **`Node 功能包已启动：ct-prism-local`** in Tweaks' runtime log, followed by an active/responding package. Rebuilding is not a required step after successful authorization, and normal daily use does not require recompilation.
+
 Prism **0.8.1 includes a package-local `.npmrc` with `omit=dev`**. Tweaks installs Lucide as the runtime dependency and obtains its pinned compiler through its own npx build command. Playwright and the preview/test toolchain remain available in development checkouts with `--include=dev`.
 
 To recover an older installation:
