@@ -1,0 +1,129 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { MAX_DAYS, MAX_MODELS, normalizeSnapshot, todayInZone, shiftDay, selectUsageDays, summarize } from "./usage-summary.js";
+
+const row = (model = "model-a", values = {}) => ({ model, inputTokens: 100, cachedInputTokens: 60,
+  outputTokens: 25, costUsd: 0.5, ...values });
+const snapshot = days => normalizeSnapshot({ schemaVersion: 1, status: "ready", days, timezone: "UTC" });
+
+test("normalization validates schema, calendar dates and duplicate records", () => {
+  for (const input of [null, {}, { schemaVersion: 2, status: "ready" }, { schemaVersion: 1, status: "other" }]) {
+    assert.equal(normalizeSnapshot(input).status, "error");
+  }
+  const value = snapshot([
+    { date: "2026-02-30", models: [row()] },
+    { date: "2026-12-06", models: [row(), row(), row("model-b")] },
+    { date: "2026-12-06", models: [row("duplicate-date")] },
+    { date: "2026-12-05", models: [row("model-c")] },
+  ]);
+  assert.equal(value.incomplete, true);
+  assert.deepEqual(value.days.map(day => day.date), ["2026-12-05", "2026-12-06"]);
+  assert.deepEqual(value.days[1].models.map(item => item.model), ["model-a", "model-b"]);
+});
+
+test("normalization rejects invalid counts and ignores untrusted total fields", () => {
+  const value = snapshot([{ date: "2026-12-06", models: [
+    row("valid", { totalTokens: 9000000 }),
+    row("negative", { inputTokens: -1 }), row("fraction", { outputTokens: 1.5 }),
+    row("too-much-cache", { cachedInputTokens: 101 }), row("infinity", { outputTokens: Infinity }),
+    row("overflow", { inputTokens: Number.MAX_SAFE_INTEGER, outputTokens: 1 }),
+  ] }]);
+  assert.equal(value.incomplete, true);
+  assert.equal(value.days[0].models.length, 1);
+  assert.equal(value.days[0].models[0].totalTokens, 125);
+});
+
+test("normalization bounds data, strings and model rows", () => {
+  const days = Array.from({ length: MAX_DAYS + 1 }, (_, index) => ({ date: shiftDay("2010-01-01", index), models: [] }));
+  assert.equal(snapshot(days).days.length, MAX_DAYS);
+  assert.equal(snapshot(days).incomplete, true);
+  const value = snapshot([{ date: "2026-12-06", models: Array.from({ length: MAX_MODELS + 1 }, (_, index) => row(`model-${index}`)) }]);
+  assert.equal(value.days[0].models.length, MAX_MODELS);
+  assert.equal(value.incomplete, true);
+  const limited = normalizeSnapshot({ schemaVersion: 1, status: "ready", reason: `line\n${"r".repeat(400)}`,
+    scannedAt: "s".repeat(80), timezone: "z".repeat(100), days: [{ date: "2026-12-06", models: [row("m".repeat(160))] }] });
+  assert.equal(limited.reason.length, 280);
+  assert(!limited.reason.includes("\n"));
+  assert.equal(limited.scannedAt.length, 40);
+  assert.equal(limited.timezone.length, 80);
+  assert.equal(limited.days[0].models[0].model.length, 120);
+});
+
+test("normalization caps aggregate rows before rendering", () => {
+  const days = Array.from({ length: 500 }, (_, index) => ({ date: shiftDay("2020-01-01", index),
+    models: Array.from({ length: MAX_MODELS }, (_, model) => row(`model-${model}`)) }));
+  const value = snapshot(days);
+  assert.equal(value.days.reduce((sum, day) => sum + day.models.length, 0), 50000);
+  assert.equal(value.incomplete, true);
+});
+
+test("ranges pad missing days, preserve current data and exclude future data", () => {
+  const end = todayInZone("UTC");
+  const value = snapshot([{ date: shiftDay(end, -2), models: [row()] },
+    { date: end, models: [row("model-b")] }, { date: shiftDay(end, 1), models: [row("future")] }]);
+  const days = selectUsageDays(value, "7");
+  assert.equal(days.length, 7);
+  assert.equal(days[0].date, shiftDay(end, -6));
+  assert.equal(days.at(-1).date, end);
+  assert.deepEqual(days[0].models, []);
+  assert.equal(summarize(days).totalTokens, 250);
+  assert(!days.some(day => day.models.some(item => item.model === "future")));
+  assert.equal(selectUsageDays(value, "30").length, 30);
+  assert.equal(selectUsageDays(value, "90").length, 90);
+  for (const range of ["0", "100000", "invalid", 7, null, undefined]) assert.equal(selectUsageDays(value, range).length, 30);
+});
+
+test("all range is bounded and empty snapshots remain a valid current day", () => {
+  const end = todayInZone("UTC");
+  const ancient = snapshot([{ date: shiftDay(end, -10000), models: [row()] }, { date: end, models: [row()] }]);
+  const days = selectUsageDays(ancient, "all");
+  assert.equal(days.length, MAX_DAYS);
+  assert.equal(days[0].date, shiftDay(end, -(MAX_DAYS - 1)));
+  assert.equal(summarize(days).totalTokens, 125);
+  const empty = selectUsageDays(snapshot([]), "all");
+  assert.deepEqual(empty, [{ date: end, models: [] }]);
+  assert.equal(selectUsageDays(undefined, "7").length, 7);
+});
+
+test("summary includes cache within input exactly once and filters by model", () => {
+  const value = snapshot([{ date: "2026-12-05", models: [row()] },
+    { date: "2026-12-06", models: [row(), row("model-b", { inputTokens: 200, cachedInputTokens: 80, outputTokens: 50 })] }]);
+  const total = summarize(value.days);
+  assert.equal(total.inputTokens, 400);
+  assert.equal(total.cachedInputTokens, 200);
+  assert.equal(total.outputTokens, 100);
+  assert.equal(total.totalTokens, 500);
+  assert.equal(total.rows, 3);
+  assert.equal(total.costUsd, 1.5);
+  assert.equal(total.missingCost, false);
+  assert.deepEqual(total.days.map(day => day.totalTokens), [125, 375]);
+  const selected = summarize(value.days, "model-a");
+  assert.equal(selected.totalTokens, 250);
+  assert.equal(selected.models.length, 1);
+  assert.equal(summarize(value.days, "missing").rows, 0);
+});
+
+test("missing or invalid costs remain explicitly unavailable", () => {
+  const value = snapshot([{ date: "2026-12-06", models: [row("model-a", { costUsd: null }), row("model-b"),
+    row("model-c", { costUsd: Infinity }), row("model-d", { costUsd: -1 })] }]);
+  assert.equal(summarize(value.days).missingCost, true);
+  assert.equal(summarize(value.days).costUsd, 0.5);
+  assert.equal(summarize(value.days, "model-b").missingCost, false);
+  assert.equal(summarize(value.days, "model-a").models[0].missingCost, true);
+});
+
+test("summary saturates totals at safe integer limits", () => {
+  const value = snapshot([{ date: "2026-12-05", models: [row("model-a", { inputTokens: Number.MAX_SAFE_INTEGER, outputTokens: 0 })] },
+    { date: "2026-12-06", models: [row()] }]);
+  const total = summarize(value.days);
+  assert.equal(total.inputTokens, Number.MAX_SAFE_INTEGER);
+  assert.equal(total.totalTokens, Number.MAX_SAFE_INTEGER);
+  assert.equal(total.models[0].totalTokens, Number.MAX_SAFE_INTEGER);
+});
+
+test("date helpers handle leap days, year transitions and invalid timezone fallback", () => {
+  assert.equal(shiftDay("2024-02-28", 1), "2024-02-29");
+  assert.equal(shiftDay("2024-02-29", 1), "2024-03-01");
+  assert.equal(shiftDay("2026-01-01", -1), "2025-12-31");
+  assert.equal(todayInZone("not/a-zone"), new Date().toISOString().slice(0, 10));
+});

@@ -1,0 +1,58 @@
+# Troubleshooting
+
+## Activated in Tweaks, but no Prism buttons
+
+Check the **host connection before rebuilding**:
+
+1. Open **Codex Tweaks → Overview / 概览**.
+2. Confirm **Connected to Codex / 已连接 Codex**, not only an activated package badge.
+3. If the current Codex process was launched without the local connection parameters, save ongoing work and use **Restart and connect / 重启并连接** in Tweaks.
+4. Confirm interface enhancements are enabled, `ct-prism-local` is compiled/enabled, and its current Node revision is authorized.
+5. Return to the actual Codex window and check for the palette/chart/shuffle/pause controls. On narrow new-chat windows, check the bottom of the inline usage panel.
+
+During initial publication preparation, a real user reported this exact symptom: Tweaks showed an activated 0.7.0 build, while the Codex page had no toolbar. Read-only checks found a newly launched desktop process without a remote-debugging port and no local listening connection. The diagnosed next step was to reconnect through Tweaks; a successful live toolbar recovery has not been asserted without a follow-up observation.
+
+Compiled source, Node startup, a connected host, and rendered controls are distinct checkpoints. A browser preview demonstrates renderer behavior in a simulated page; it does not prove injection into a particular Codex build.
+
+## Node permission prompt returns
+
+A new source/build revision can invalidate trust, and disabling a Node package can revoke it. Review the package ID and reason, then use the normal **Allow current version / 允许当前版本** prompt. Do not edit the trust database. If you cannot accept Node access, leave the package disabled.
+
+## Build fails: `Could not resolve "lucide"`, `EBUSY`, or `ENOTEMPTY`
+
+Let the current build finish before starting another. Concurrent dependency installs were observed causing these errors on Windows. Check that Tweaks detects Node/npm/npx, the package root has both `package.json` and its lockfile, and no other install is changing that package's `node_modules`.
+
+Use Tweaks' normal compile action again after the conflict clears. Preserve your source and lockfile; do not mark Lucide external to hide a missing bundle dependency. For a separate development checkout, use `npm ci --ignore-scripts` and rebuild the preview.
+
+## An old background package is detected
+
+Turn off `ct-custom-background` in Tweaks, then use Prism alone. Prism pauses its own visual effects when it detects the old package's markers; it does not delete old pictures or settings. To switch back, disable Prism first.
+
+## Wallpaper stays unchanged
+
+Confirm a picture is selected, wallpaper display is enabled, opacity/dimming settings are reasonable, and Prism is not paused or in conflict. Start with a local raster file. Random downloads additionally need a trusted Node backend, a reachable Alcy service, and a supported category. Cancelling or failing a request intentionally preserves the current image.
+
+## Usage shows unavailable or `--`
+
+Refresh CodexBar's own scan and confirm a compatible Windows schema-6 aggregate cache exists. Prism does not start scans. Missing model prices affect reference costs, not valid token counts. Unsupported request/quota/timing fields deliberately stay unavailable. See [Usage Statistics](Usage-Statistics.md).
+
+## Task lighting does not animate
+
+Check the effect setting, pause state, and reduced-motion preference. A current conversation indicator must be recognized and visible; a folded or clipped sidebar row may provide no verified state. Unknown state is handled conservatively rather than borrowing another conversation's activity.
+
+## Direct HTML preview is blank or cannot fetch data
+
+Run `npm ci --ignore-scripts` and `npm run build:preview` before opening `preview/index.html`. Use the HTTP preview for random downloads and automatic local-cache access. The `?sample=1` option is a developer-only local Windows sample path; it is not included in the repository and is not required for Prism.
+
+## Logs and a useful bug report
+
+On Windows, Tweaks' logs are normally under:
+
+```text
+%LOCALAPPDATA%\Codex Tweaks\Logs\codex-tweaks.log
+%LOCALAPPDATA%\Codex Tweaks\Logs\windows-frontend.log
+```
+
+Report Codex/Tweaks/package versions, whether Overview is connected, whether the current Node revision is trusted, the exact action and symptom, and a short relevant error excerpt. Remove keys, private chats, account identifiers, personal paths, and usage details. Use a cropped screenshot if it helps.
+
+Do not delete the Codex data directory or repeatedly force-terminate active work as a repair step. If a new Codex DOM breaks selectors, report the version and isolate the failing package first.

@@ -1,0 +1,57 @@
+{
+  "name": "ct-prism-local",
+  "version": "0.7.0",
+  "private": true,
+  "description": "Prism for Codex: optical themes, random wallpaper, task beams and inline new-chat usage statistics.",
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "keywords": [
+    "codex-tweaks-package",
+    "codex-tweaks-theme",
+    "codex-tweaks-workflow",
+    "codex-tweaks-node"
+  ],
+  "scripts": {
+    "test": "node --test src/*.test.js",
+    "build:preview": "node scripts/build-preview.cjs",
+    "test:browser": "node tests/browser.cjs",
+    "test:preview": "node tests/preview-entry.cjs",
+    "test:usage": "node tests/usage.cjs",
+    "test:random": "node tests/random-wallpaper.cjs",
+    "preview": "node scripts/preview-server.cjs",
+    "docs:screenshots": "node scripts/docs-screenshots.cjs",
+    "package:release": "node scripts/package-release.cjs"
+  },
+  "dependencies": {
+    "lucide": "0.468.0"
+  },
+  "codexTweaks": {
+    "apiVersion": 3,
+    "entrypoints": {
+      "renderer": "src/index.js",
+      "node": "src/node.js"
+    },
+    "priority": 110,
+    "packageDependencies": {},
+    "permissions": {
+      "node": {
+        "reason": "Reads only the fixed CodexBar aggregate and model-price caches under LOCALAPPDATA to return daily/model token totals and reference prices. On a user-requested random wallpaper change, downloads metadata and static images from HTTPS t.alcy.cc; the service sees the request and IP address. No chat, credentials, account data, or local images are uploaded. Pictures are validated and stored locally in IndexedDB, with the preceding local wallpaper retained for restoration. No cache writes or chat-log scans. Node authorization itself grants full code execution as the current user."
+      }
+    }
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright": "1.62.1"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dandelion-fen/codex-tweaks-prism-local.git"
+  },
+  "homepage": "https://github.com/dandelion-fen/codex-tweaks-prism-local/wiki",
+  "bugs": {
+    "url": "https://github.com/dandelion-fen/codex-tweaks-prism-local/issues"
+  }
+}

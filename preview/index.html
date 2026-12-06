@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prism Local · Codex 工作区预览</title>
+  <link rel="stylesheet" href="./shell.css">
+  <link rel="stylesheet" href="./dist/preview.css">
+</head>
+<body>
+  <div class="demo-shell" data-app-shell-frame data-app-shell-workspace-tab-chrome data-app-shell-workspace>
+    <aside class="app-shell-left-panel" data-app-shell-left-panel-appearance="default">
+      <div class="demo-brand"><span class="demo-logotype">Codex</span><span class="demo-preview-label">本地预览</span></div>
+      <nav class="demo-nav" aria-label="工作区导航">
+        <a class="sidebar-item demo-new-chat" href="#composer" data-sidebar-destination="new-chat">新建会话<span aria-hidden="true">+</span></a>
+        <div class="demo-nav-label">工作区</div>
+        <a class="sidebar-item demo-project" href="#thread" data-sidebar-destination="project"><span class="demo-project-icon" aria-hidden="true">P</span>prism_codex</a>
+        <div class="demo-nav-label demo-recent-label">最近会话</div>
+        <a class="sidebar-item" href="#thread" aria-current="page" data-sidebar-destination="thread"><span class="demo-thread-dot" aria-hidden="true"></span><span data-thread-title>命令面板键盘导航</span></a>
+        <a class="sidebar-item" href="#review" data-sidebar-destination="review"><span data-thread-title>修复窗口布局</span></a>
+        <a class="sidebar-item" href="#activity" data-sidebar-destination="activity"><span data-thread-title>检查测试结果</span></a>
+        <div class="demo-nav-label demo-recent-label">资源</div>
+        <a class="sidebar-item" href="#changes" data-sidebar-destination="changes">更改<span class="demo-count">3</span></a>
+        <a class="sidebar-item" href="#activity" data-sidebar-destination="terminal">终端</a>
+      </nav>
+      <div class="demo-sidebar-bottom">
+        <button class="demo-host-mode" id="host-theme" type="button">切换原生深浅主题</button>
+        <div class="demo-side-footer"><span class="demo-online-dot" aria-hidden="true"></span>本地工作区<span>Prism Local</span></div>
+      </div>
+    </aside>
+    <div class="demo-main-wrapper" data-app-shell-page-surface="true">
+      <div class="demo-backing" data-app-shell-surface-backing="true" aria-hidden="true"></div>
+      <header class="demo-titlebar" data-app-shell-titlebar>
+        <div class="demo-breadcrumb"><span>prism_codex</span><span aria-hidden="true">/</span><span>命令面板键盘导航</span></div>
+        <div class="demo-branch"><span aria-hidden="true">&#8627;</span> codex/keyboard-navigation</div>
+      </header>
+      <div class="demo-tabs" role="tablist" aria-label="工作区标签" data-app-shell-tabs>
+        <div data-app-shell-tab-controller="main" data-tab-id="thread"><button type="button" role="tab" aria-selected="true" aria-controls="thread">会话</button></div>
+        <div data-app-shell-tab-controller="main" data-tab-id="changes"><button type="button" role="tab" aria-selected="false" aria-controls="changes">更改 <span>3</span></button></div>
+      </div>
+      <main id="thread" class="MainContentSurface" data-app-shell-main-surface="default" data-app-shell-active-page="true" data-app-shell-tab-panel-controller="main" data-tab-id="thread" role="tabpanel">
+        <div class="demo-scroll" data-new-tab-scroll-root>
+          <header class="demo-thread-header"><h1>命令面板键盘导航</h1><span class="demo-thread-meta">本地 · 3 个文件</span></header>
+          <div class="demo-conversation" data-turn-transcript data-turn-key="preview-turn">
+            <div class="demo-message demo-message-user" data-message-author-role="user" data-turn="user" data-message-id="preview-user" data-testid="conversation-turn-preview-user">
+              <div class="demo-user-bubble" data-user-message-bubble="true" data-user-message-has-prompt="true" data-prism-surface="user">为命令面板增加键盘导航，并补上回归测试。保持原有的搜索和快捷键行为。</div>
+            </div>
+            <div class="demo-message demo-message-assistant" data-message-author-role="assistant" data-turn="assistant" data-message-id="preview-assistant" data-testid="conversation-turn-preview-assistant">
+              <div class="demo-response" data-response-body><p>我先检查搜索列表和当前的焦点处理，再补充方向键选择与回车确认。</p></div>
+              <section class="demo-activity" id="activity" data-turn-section="activity">
+                <details class="demo-tool" data-history-section="activity" data-open="true" open>
+                  <summary><span class="demo-state-mark" aria-hidden="true">&#10003;</span><span>已读取 3 个文件</span><span class="demo-tool-duration">1.2s</span></summary>
+                  <div class="demo-tool-files" data-transcript-key="read-files" data-prism-surface="tool"><code>src/CommandMenu.tsx</code><code>src/useKeyboardNavigation.ts</code><code>tests/command-menu.test.ts</code></div>
+                </details>
+              </section>
+              <div class="demo-response" data-local-conversation-final-assistant="true"><p>已补充键盘事件处理，边界处循环选择；输入法组合输入期间不会触发确认。</p></div>
+              <div class="demo-editor" id="changes" data-prism-surface="code">
+                <div class="demo-code-header"><span>useKeyboardNavigation.ts</span><span>TypeScript</span></div>
+                <pre><code><span class="demo-code-keyword">if</span> (event.isComposing) <span class="demo-code-keyword">return</span>;
+<span class="demo-code-keyword">if</span> (event.key === <span class="demo-code-string">"ArrowDown"</span>) {
+  event.preventDefault();
+  setActiveIndex(index =&gt; (index + <span class="demo-code-number">1</span>) % items.length);
+}</code></pre>
+              </div>
+              <div class="demo-test-result" id="review" data-transcript-key="test-results" data-prism-surface="tool"><span class="demo-state-mark" aria-hidden="true">&#10003;</span><code>npm test</code><span>12 passed</span></div>
+              <p class="demo-response-note">搜索过滤、空列表和回车确认的回归测试均通过。</p>
+            </div>
+          </div>
+        </div>
+        <footer class="demo-thread-footer" data-thread-scroll-footer="true">
+          <div class="demo-footer-backing pointer-events-none bg-surface" aria-hidden="true"></div>
+          <div id="composer" class="demo-composer" data-codex-composer-root data-composer-surface-variant="default" data-composer-layout="default">
+            <div data-composer-body><textarea aria-label="预览输入框" placeholder="继续对话，或输入新的任务..."></textarea></div>
+            <div class="demo-composer-toolbar">
+              <div class="demo-composer-leading" data-composer-leading-controls><button class="demo-attach" type="button" aria-label="添加附件" title="添加附件">+</button><button type="button" data-composer-model-picker>Codex <span aria-hidden="true">&#8964;</span></button><span class="demo-effort">高</span></div>
+              <div data-composer-trailing-controls><button class="demo-send" type="submit" aria-label="预览发送" title="发送">&#8593;</button></div>
+            </div>
+          </div>
+          <div class="demo-composer-status"><span>本地</span><span>默认权限</span><span class="demo-status-end">main</span></div>
+        </footer>
+      </main>
+    </div>
+  </div>
+  <template id="demo-home-template">
+    <main class="MainContentSurface demo-home" data-app-shell-main-surface="default" data-app-shell-active-page="true">
+      <div class="demo-home-scroll" data-new-tab-scroll-root>
+        <section class="demo-home-content">
+          <h1>你想让我们在 prism_codex 中构建什么？</h1>
+          <div class="demo-home-composer" data-codex-composer-root data-composer-placement="home" data-composer-utility-bar-variant="home">
+            <div class="demo-home-location" role="toolbar" aria-label="编辑器工具栏">此计算机 · prism_codex</div>
+            <div id="home-composer" class="demo-composer" data-composer-surface-variant="default">
+              <div data-composer-body><textarea aria-label="首页输入框" placeholder="随心输入"></textarea></div>
+              <div class="demo-composer-toolbar">
+                <div class="demo-composer-leading" data-composer-leading-controls><button class="demo-attach" type="button" aria-label="添加附件">+</button><button type="button" data-composer-model-picker>Codex</button></div>
+                <div data-composer-trailing-controls><button class="demo-send" type="button" aria-label="首页预览发送">&#8593;</button></div>
+              </div>
+            </div>
+          </div>
+          <nav class="demo-home-suggestions" aria-label="新聊天建议">
+            <button type="button">检查项目中的测试</button>
+            <button type="button">整理最近的代码变更</button>
+          </nav>
+        </section>
+      </div>
+    </main>
+  </template>
+  <script defer src="./dist/preview.js"></script>
+</body>
+</html>

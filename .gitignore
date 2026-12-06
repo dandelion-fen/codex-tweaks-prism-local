@@ -1,0 +1,17 @@
+node_modules/
+preview/dist/
+tests/artifacts/
+artifacts/
+dist/
+.reference/
+.backups/
+.env
+.env.*
+!.env.example
+*.log
+*.zip
+__pycache__/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

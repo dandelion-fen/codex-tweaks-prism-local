@@ -1,0 +1,34 @@
+# Features and Limits
+
+| Area | Available | Scope / limitation |
+| --- | --- | --- |
+| Palettes | Four upstream-derived palettes plus automatic mode | Native host structure and fonts differ from Antigravity; no pixel-identical claim |
+| Materials | Facets, glass, highlights, graphite controls, configurable opacity/blur | Selectors can require updates after a Codex release |
+| Optical field | Glyph/refraction field, pointer aura, wakes, click ripples | Dedicated local canvas; bounded rendering and 2D fallback |
+| Spectral edge | Composer rim, local glass light, pointer reflection | Main composer only; not every window edge |
+| Motion | Upstream-derived spring curves, pause/idle/visibility behavior | Reduced motion and reduced transparency are respected |
+| Task beams | Composer perimeter and sidebar sweep/pulse; five palettes | Reads verified visible activity indicators; no guessed invisible state |
+| Local wallpaper | PNG/JPEG/WebP; position, fit, opacity, blur, dimming | Static images only; bounded file/pixel size |
+| Random wallpaper | User-requested Alcy download; six categories, cancel, restore local | Network only on request; third-party availability and rights apply |
+| Inline usage | New-chat overview, six metrics, model/date filters, 364-day heatmap | Requires compatible existing CodexBar aggregate data |
+| Detailed usage | Daily trends, heatmap, model table, cache ratio, reference costs | No request timing, account quota, or provider-bill data |
+| Message tools | Literal search, jump, Markdown export | Currently loaded visible user/assistant messages only |
+| Configuration | Local persistence, import/export, defaults, pause | Configuration export does not include wallpaper pixels |
+
+## Deliberately absent capabilities
+
+This release does not add account switching, quota automation, proxy/SSH/WSL management, a context-capacity bottle, model period tables, thought translation, pixel companions, video/GIF wallpapers, remote fonts/scripts, or Antigravity file/browser commands.
+
+It does not replace Codex's send, attachment, permission, branch, or model-selection workflows. It does not provide hidden request-level data or fabricate missing session/message/request counts.
+
+## Version history
+
+- **0.1:** original local appearance package.
+- **0.2:** upstream-derived Prism palettes, materials, optics, and motion under GPL-3.0-only.
+- **0.3:** wave propagation and pointer interaction.
+- **0.4:** spectral composer edge, task beams, and loaded-message tools.
+- **0.5:** authorized Node adapter and detailed CodexBar aggregate dashboard.
+- **0.6:** explicit random wallpaper request/cancellation and local restore copy.
+- **0.7:** inline new-chat statistics and shared aggregation. The publishing source also includes a public window-controls-overlay backing adaptation.
+
+For source-by-source attribution and earlier validation notes, see `PORTING.md`, `NOTICE`, and `LOCAL_NOTICES.md` in the main repository. Historical preview tests are separate from live-client acceptance.

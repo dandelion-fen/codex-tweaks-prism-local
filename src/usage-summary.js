@@ -1,0 +1,97 @@
+/* Shared validation and aggregation for local usage views. */
+export const MAX_DAYS = 4000;
+export const MAX_MODELS = 128;
+const MAX_ROWS = 50000;
+const MAX_VALUE = Number.MAX_SAFE_INTEGER;
+const safeNumber = value => typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= MAX_VALUE ? value : null;
+const safeInteger = value => Number.isSafeInteger(value) && value >= 0 ? value : null;
+const add = (a, b) => Math.min(MAX_VALUE, a + b);
+const text = (value, limit = 180) => typeof value === "string" ? value.replace(/[\u0000-\u001f\u007f]/g, " ").slice(0, limit) : "";
+const isoDate = value => typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+  Number.isFinite(Date.parse(`${value}T00:00:00Z`)) && new Date(`${value}T00:00:00Z`).toISOString().slice(0, 10) === value;
+
+export function normalizeSnapshot(input) {
+  if (!input || input.schemaVersion !== 1 || !["ready", "unavailable", "error"].includes(input.status)) {
+    return { status: "error", reason: "统计数据格式不受支持。", days: [], incomplete: false };
+  }
+  let count = 0;
+  let truncated = Array.isArray(input.days) && input.days.length > MAX_DAYS;
+  const days = [];
+  const knownDates = new Set();
+  for (const day of (Array.isArray(input.days) ? input.days : []).slice(0, MAX_DAYS)) {
+    if (!day || !isoDate(day.date) || knownDates.has(day.date) || !Array.isArray(day.models)) { truncated = true; continue; }
+    knownDates.add(day.date);
+    const models = [];
+    const knownModels = new Set();
+    if (day.models.length > MAX_MODELS) truncated = true;
+    for (const row of day.models.slice(0, MAX_MODELS)) {
+      if (count++ >= MAX_ROWS) { truncated = true; break; }
+      if (!row) { truncated = true; continue; }
+      const model = text(row.model, 120);
+      const inputTokens = safeInteger(row.inputTokens);
+      const cachedInputTokens = safeInteger(row.cachedInputTokens);
+      const outputTokens = safeInteger(row.outputTokens);
+      if (!model || knownModels.has(model) || inputTokens === null || cachedInputTokens === null ||
+          outputTokens === null || cachedInputTokens > inputTokens || inputTokens > MAX_VALUE - outputTokens) { truncated = true; continue; }
+      knownModels.add(model);
+      models.push({ model, inputTokens, cachedInputTokens, outputTokens,
+        totalTokens: inputTokens + outputTokens, costUsd: safeNumber(row.costUsd) });
+    }
+    days.push({ date: day.date, models });
+    if (count >= MAX_ROWS) break;
+  }
+  return { status: input.status, reason: text(input.reason, 280), days: days.sort((a, b) => a.date.localeCompare(b.date)),
+    incomplete: input.incomplete === true || truncated, scannedAt: text(input.scannedAt, 40),
+    fetchedAt: text(input.fetchedAt, 40), timezone: text(input.timezone, 80) };
+}
+
+export function todayInZone(zone) {
+  try {
+    const parts = new Intl.DateTimeFormat("en-CA", { timeZone: zone || undefined,
+      year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
+    const part = type => parts.find(item => item.type === type)?.value;
+    return `${part("year")}-${part("month")}-${part("day")}`;
+  } catch { return new Date().toISOString().slice(0, 10); }
+}
+
+export function shiftDay(value, amount) {
+  const date = new Date(`${value}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + amount);
+  return date.toISOString().slice(0, 10);
+}
+
+export function selectUsageDays(snapshot, range) {
+  const selectedRange = ["7", "30", "90", "all"].includes(range) ? range : "30";
+  const end = todayInZone(snapshot?.timezone);
+  const source = Array.isArray(snapshot?.days) ? snapshot.days : [];
+  const allStart = source.find(day => day.date <= end)?.date || end;
+  const earliest = shiftDay(end, -(MAX_DAYS - 1));
+  const start = selectedRange === "all" ? (allStart < earliest ? earliest : allStart) : shiftDay(end, -(Number(selectedRange) - 1));
+  const byDate = new Map(source.filter(day => day.date >= start && day.date <= end).map(day => [day.date, day]));
+  const days = [];
+  for (let date = start; date <= end && days.length < MAX_DAYS; date = shiftDay(date, 1)) days.push(byDate.get(date) || { date, models: [] });
+  return days;
+}
+
+export function summarize(days, chosenModel) {
+  const models = new Map();
+  const result = { inputTokens: 0, cachedInputTokens: 0, outputTokens: 0, totalTokens: 0, costUsd: 0, missingCost: false, rows: 0 };
+  const totals = [];
+  for (const day of days) {
+    let total = 0;
+    for (const row of day.models) {
+      if (chosenModel && row.model !== chosenModel) continue;
+      const value = models.get(row.model) || { model: row.model, inputTokens: 0, cachedInputTokens: 0, outputTokens: 0,
+        totalTokens: 0, costUsd: 0, missingCost: false };
+      for (const key of ["inputTokens", "cachedInputTokens", "outputTokens", "totalTokens"]) {
+        result[key] = add(result[key], row[key]); value[key] = add(value[key], row[key]);
+      }
+      if (row.costUsd === null) { result.missingCost = true; value.missingCost = true; }
+      else { result.costUsd = add(result.costUsd, row.costUsd); value.costUsd = add(value.costUsd, row.costUsd); }
+      total = add(total, row.totalTokens); result.rows++;
+      models.set(row.model, value);
+    }
+    totals.push({ date: day.date, totalTokens: total });
+  }
+  return { ...result, days: totals, models: [...models.values()].sort((a, b) => b.totalTokens - a.totalTokens) };
+}

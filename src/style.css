@@ -1,0 +1,9 @@
+/*
+ * Prism Local for Codex. Modified 2026-12-06.
+ * Adapted from Obsidian Prism style.css and vendor/prism-dock CSS.
+ * Copyright (C) 2026 RMvdesi. GPL-3.0-only; see LICENSE and NOTICE.
+ * Changes: scoped Codex surfaces, local-image layering, responsive settings.
+ * This is an independent derivative, not an official Obsidian Prism release.
+ */
+@import "./prism-materials.css";
+@import "./power-tools.css";
