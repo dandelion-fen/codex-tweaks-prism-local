@@ -17,9 +17,9 @@ Starting in **Prism 0.8.0**, the toolbar random button has two interactions:
 
 Hover opens a compact expansion panel near the button. The floating toolbar is usually near the bottom edge, so the panel opens above it when there is space. Move into the panel to inspect the thumbnails. You can also open **Appearance → Background / 背景 → Random records / 随机记录**.
 
-![Expanded random-wallpaper records with generated synthetic pictures](../images/wallpaper-history.png)
+![Live Windows Codex screenshot with expanded Alcy wallpaper history and a selected thumbnail](../images/windows-live-wallpaper-history.png)
 
-*Documentation fixture only: these three pictures were generated locally. They illustrate the history controls without redistributing Alcy artwork.*
+*Owner-provided live Windows screenshot: **随机壁纸记录** shows saved thumbnails, timestamps, the current-image marker, and the **栗次元 · t.alcy.cc** credit. The artwork shown in the wallpaper and thumbnails retains its original rights. The adjacent usage overview has **7 days** selected and an incomplete-cache warning; its values are partial cache totals, with reference costs.*
 
 The panel shows a thumbnail, name, saved time, and current-image marker. The newest successful random result is first. Repeated identical image bytes are deduplicated. Selecting a record changes the wallpaper; it does not download a new random result or replace your saved original local picture.
 

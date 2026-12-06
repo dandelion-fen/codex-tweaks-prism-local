@@ -1,1 +1,1 @@
-Prism 0.8.1 prerelease · Codex Tweaks required · GPL-3.0-only. Prism images use synthetic previews; Tweaks examples are credited upstream screenshots. [Start here](Home) · [Daily use](Daily-Use) · [Help](Troubleshooting)
+Prism 0.8.1 prerelease · Codex Tweaks required · GPL-3.0-only. Images distinguish owner-provided live captures, synthetic previews, and credited Tweaks examples; wallpaper rights remain separate. [Start here](Home) · [Daily use](Daily-Use) · [Help](Troubleshooting)

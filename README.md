@@ -10,7 +10,7 @@ An independent, unofficial port built upon [Obsidian Prism](https://github.com/R
 
 ![Prism dark workspace in the isolated preview](docs/images/workspace-dark.png)
 
-*Isolated preview with synthetic conversation text. Documentation images do not show a real user's chats, account, or usage.*
+*This image is an isolated preview with synthetic conversation text. Separately labeled live Windows captures in the Wiki were supplied by the project owner.*
 
 **[Wiki](https://github.com/dandelion-fen/codex-tweaks-prism-local/wiki) · [Releases](https://github.com/dandelion-fen/codex-tweaks-prism-local/releases) · [Issues](https://github.com/dandelion-fen/codex-tweaks-prism-local/issues)**
 
@@ -95,7 +95,7 @@ The [Wiki source](docs/wiki/Home.md) is versioned with the code. It covers:
 
 **Version 0.8.1:** both usage views offer **Today / 今天**, based on the cache timezone. Stale/incomplete caches and missing current-day records are disclosed together. Refresh rereads the cache; refresh CodexBar's local scan first if today's records are missing. See [cache recovery](docs/wiki/Usage-Statistics.md#missing-stale-or-incomplete-data).
 
-Prism captures use a simulated workspace, synthetic usage data, and a generated local picture. The manager screenshots in the installation Wiki are public Tweaks upstream examples, credited separately in [image provenance and licensing](docs/images/README.md).
+Screenshots identify their sources: owner-provided live Windows captures in the Wiki, generated isolated previews with synthetic conversations/usage and locally generated pictures, and credited public Tweaks manager examples. The live captures show partial local cache totals and third-party wallpaper whose rights remain separate from the code. See [image provenance and licensing](docs/images/README.md).
 
 ![Appearance settings in the isolated preview](docs/images/settings.png)
 

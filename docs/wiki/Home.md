@@ -4,6 +4,10 @@ Prism adds optical themes, glass surfaces, local/random wallpapers, task lightin
 
 **Codex Tweaks is required.** It connects to Codex, builds and loads Prism, and manages the Node backend's authorization. This is a third-party Tweaks package, not a standalone application or a Codex plugin-marketplace extension.
 
+![Prism running in Codex on Windows with a wallpaper, glass surfaces, and inline usage](../images/windows-live-usage.png)
+
+*Owner-provided live Windows screenshot. The overview has **7 days / 7 天** selected and reports an incomplete cache scan, so its collected totals are partial. Costs are reference estimates. Wallpaper artwork retains its original rights.*
+
 ## New user? Follow this route
 
 1. **[Install on Windows](Installation.md)** — download the correct files, import the ZIP, connect, enable, and authorize. Every stage includes an expected result.
@@ -39,10 +43,10 @@ Check three separate things: **Tweaks Overview is connected**, **`ct-prism-local
 - Documented package: **0.8.1 prerelease**; stable ID **`ct-prism-local`**; Tweaks API **v3**.
 - Reference setup: Windows, Codex desktop package **26.1201.5006.0**, Tweaks **3.5.12**, Node.js **24.14.0**, optional Win-CodexBar **0.70.0**.
 - Newer host releases may change the interface; cross-version and macOS/Linux support are not assumed. The Windows CodexBar adapter is platform-specific.
-- Screenshots and browser regression checks demonstrate the isolated renderer. They do not certify injection into every Codex version. See the [validation record](https://github.com/dandelion-fen/codex-tweaks-prism-local/blob/main/docs/VALIDATION.md).
+- Owner-provided live screenshots show one Windows installation. The separately labeled synthetic previews and browser regression checks demonstrate the isolated renderer. Neither establishes compatibility with every Codex version. See the [validation record](https://github.com/dandelion-fen/codex-tweaks-prism-local/blob/main/docs/VALIDATION.md).
 
 ## Screenshot sources and upstream credits
 
-Prism screenshots use a simulated workspace, synthetic usage data, and a generated local picture. No user's real chats, accounts, usage cache, or personal wallpapers appear in them. The two Tweaks manager screenshots are separately attributed public upstream examples; their package rows are not Prism. See [image provenance and licensing](https://github.com/dandelion-fen/codex-tweaks-prism-local/blob/main/docs/images/README.md).
+Screenshots are labeled by source. The two owner-provided live Windows captures show the installed interface, third-party wallpaper, and the local cache totals visible in that window; the screenshots were supplied for publication, while source cache files are not included. The generated isolated previews use simulated conversations, synthetic usage data, and locally generated pictures. The two Tweaks manager screenshots are credited public upstream examples; their package rows are not Prism. See [image provenance and licensing](https://github.com/dandelion-fen/codex-tweaks-prism-local/blob/main/docs/images/README.md).
 
 This unofficial downstream port builds on **[Obsidian Prism by RMvdesi](https://github.com/RMvdesi/obsidian-prism)** and selected **[Agy Powertools components](https://github.com/WhiteBr1ck/agy-powertools)**. The combined code is **GPL-3.0-only**, with upstream attribution retained. It is not an official release of OpenAI or either upstream project.

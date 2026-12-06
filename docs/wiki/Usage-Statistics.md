@@ -34,9 +34,11 @@ Entering a recognized new-chat welcome page mounts the overview above the native
 
 The six headline measures cover total tokens, input/output, active days, cached-input share, the most used model, and reference cost. Entering an existing conversation removes the inline panel; the separate detailed-dashboard button remains available.
 
-![Inline overview with synthetic sample aggregates](../images/home-usage.png)
+![Live Windows inline usage overview showing a seven-day range and incomplete cache warning](../images/windows-live-usage.png)
 
-*The example numbers in this documentation screenshot are synthetic fixtures. The live package never fills missing user data with those fixtures.*
+*Owner-provided live Windows screenshot. **7 days / 7 天** is selected, rather than **Today / 今天**. The orange **缓存扫描尚未完成** notice means the displayed totals cover collected data only; the refresh timestamp does not make an incomplete scan complete. Refresh the local scan in CodexBar first, then reread it in Prism. The shown cost is a reference estimate. Wallpaper artwork retains its original rights.*
+
+The detailed-dashboard and Today images below are separately labeled synthetic previews. The live package never fills missing user data with demonstration values.
 
 ## Detailed dashboard
 
