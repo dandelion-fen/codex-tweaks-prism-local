@@ -2,9 +2,11 @@
 
 The project owner supplied these three Windows captures on **2026-12-08**. They show **Prism alpha.4**, while the current download and installation guide use **alpha.5**. The images preserve the original labels, version and values; they have not been retouched to resemble a newer build.
 
+The workspace and wallpaper-history images use lightweight previews. **Click either image to open its unchanged, full-resolution PNG.**
+
 ## Workspace and local usage overview
 
-![Prism workspace with wallpaper and seven-day usage](../images/windows-live-prism-overview.png)
+[![Prism workspace with wallpaper and seven-day usage](../images/windows-live-prism-overview-preview.webp)](../images/windows-live-prism-overview.png)
 
 The live Codex workspace shows the wallpaper, glass surfaces, floating Prism controls and inline new-chat usage overview. **7 天** selects seven days. The visible token totals are real collected usage; **已知参考费用** excludes unpriced usage. The incomplete-history notice means some earlier cumulative baselines are unavailable.
 
@@ -12,7 +14,7 @@ These are reference estimates, not an invoice, balance or claim of complete hist
 
 ## Saved wallpaper records
 
-![Prism wallpaper records and current-picture marker](../images/windows-live-prism-wallpaper-history.png)
+[![Prism wallpaper records and current-picture marker](../images/windows-live-prism-wallpaper-history-preview.webp)](../images/windows-live-prism-wallpaper-history.png)
 
 The history panel shows saved thumbnails, timestamps, the current-picture marker and the **栗次元 / Alcy** source credit. It reports **29 saved pictures** at capture time. Click shuffle to request a new picture; hover over it or use its arrow to open records, then choose a thumbnail to restore a saved picture. See [Wallpapers](Wallpapers.md).
 

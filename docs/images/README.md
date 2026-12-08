@@ -10,6 +10,19 @@ The project owner supplied these three screenshots as documentation material on 
 
 These are live alpha.4 captures, not alpha.5 screenshots or synthetic fixtures. Earlier panel labels can differ from the current release. The overview's seven-day statistics and native window's Today value cover different selections; they must not be presented as the same period. Visible costs are known reference estimates with unpriced usage excluded. The incomplete-history warning remains visible and must not be described as a complete account history or invoice.
 
+### Lightweight web previews
+
+README and Wiki pages display these smaller derivatives, with each image linking to its full-resolution PNG above:
+
+| Preview | Dimensions | File size | Original PNG |
+| --- | --- | --- | --- |
+| `windows-live-prism-overview-preview.webp` | 1600 × 969 | 72,614 bytes | 2,683,765 bytes |
+| `windows-live-prism-wallpaper-history-preview.webp` | 1600 × 676 | 74,360 bytes | 1,812,079 bytes |
+
+The two previews total 146,974 bytes instead of 4,495,844 bytes, reducing inline transfer by about **97%**. They preserve the full composition and use proportional resizing plus lossy WebP encoding; fine details are available in the linked originals. No labels, values, controls or wallpaper content were added, removed or replaced. Original PNG files remain byte-for-byte unchanged.
+
+Encoding recipe: Sharp **0.35.5** / libwebp **1.6.0**, `resize({ width: 1600, withoutEnlargement: true })`, then `webp({ quality: 86, effort: 6, smartSubsample: true })`. This documentation operation uses a local image utility and adds no application runtime dependency.
+
 The screenshots contain the owner's chosen visible project label and real usage amounts. No separate cache, log, account configuration or API-key file is included. Wallpaper and thumbnail artwork retain their respective owners' rights; the code license does not relicense that artwork. These files are UI documentation, not a wallpaper collection.
 
 ## Current Prism control window and historical costs

@@ -8,7 +8,9 @@
 
 Prism includes its own loader, tray application, Node runtime and native local token collector. **Install Codex, then extract the Prism portable folder and open Prism.exe. Its runtime is included.** Codex keeps its existing sign-in/API configuration.
 
-![Prism running in the Windows Codex workspace](docs/images/windows-live-prism-overview.png)
+*Click the workspace or wallpaper-history image to view the full-resolution original.*
+
+[![Prism running in the Windows Codex workspace](docs/images/windows-live-prism-overview-preview.webp)](docs/images/windows-live-prism-overview.png)
 
 *Owner-supplied live capture from Prism alpha.4, provided on 2026-12-08. It shows a wallpaper, glass surfaces and the seven-day usage overview. The visible amounts are real, partial local statistics and known reference-cost estimates, not a bill. Current installation instructions use alpha.5; earlier panel labels in this capture may differ. Wallpaper artwork retains its original rights.*
 
@@ -50,7 +52,7 @@ Prism includes its own loader, tray application, Node runtime and native local t
 
 Wallpaper history retains up to **30 distinct pictures / 64 MiB**, with the original local image backed up separately. Requesting a new Alcy wallpaper contacts its service; browsing/restoring saved history is offline. See [Wallpapers](docs/wiki/Wallpapers.md). The current UI is mainly Simplified Chinese; the English [control glossary](docs/wiki/Usage.md) maps the labels.
 
-![Prism saved-wallpaper history in actual use](docs/images/windows-live-prism-wallpaper-history.png)
+[![Prism saved-wallpaper history in actual use](docs/images/windows-live-prism-wallpaper-history-preview.webp)](docs/images/windows-live-prism-wallpaper-history.png)
 
 *Owner-supplied alpha.4 capture: saved thumbnails, the current-picture marker and the Alcy source credit. The panel reports 29 saved pictures at capture time. The adjacent overview uses a seven-day range and explicitly incomplete historical data. Screenshot inclusion does not relicense the wallpaper or thumbnail artwork.*
 

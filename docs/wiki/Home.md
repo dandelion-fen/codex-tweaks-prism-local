@@ -6,7 +6,7 @@
 
 Prism combines themes, glass, wallpapers/history, conversation tools and local usage statistics in one independent application. **The runtime is bundled: extract the folder and open Prism.exe.** Install and sign in to Codex normally, then extract the full Prism portable ZIP and open **Prism.exe**.
 
-![Prism in the actual Windows Codex workspace](../images/windows-live-prism-overview.png)
+[![Prism in the actual Windows Codex workspace](../images/windows-live-prism-overview-preview.webp)](../images/windows-live-prism-overview.png)
 
 *Owner-supplied alpha.4 capture, provided on 2026-12-08. The seven-day overview contains real partial usage and known reference-cost estimates. Current guides/downloads use alpha.5, so some earlier labels differ. Wallpaper rights remain with their owners. See the [live screenshot gallery](Screenshots.md) for all three captures.*
 
