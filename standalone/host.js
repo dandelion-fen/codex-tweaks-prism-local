@@ -5,6 +5,7 @@ import { createInterface } from 'node:readline';
 import { createNativeUsage, defaultDataDir } from './native-usage.js';
 import { allowedTarget, attachRenderer } from './injector.js';
 import { importExistingPrices } from './pricing.js';
+import { OFFICIAL_PRICE_DATE } from './official-prices.js';
 
 const root = path.dirname(process.argv[1]);
 const usage = createNativeUsage();
@@ -98,6 +99,7 @@ async function main() {
     if (await importExistingPrices({dataDir:defaultDataDir(),onlyIfEmpty:true})) status('prices','已迁移已有本地参考价，后续由 Prism 自己保存。');
   } catch { /* Optional migration never blocks token collection. */ }
   if (process.argv.includes('--scan')) { await scan(); return; }
+  status('prices', `已内置官方标准参考价（${OFFICIAL_PRICE_DATE} 核对），历史用量同步估算。`);
   assets = { javascript: await readFile(path.join(root, 'renderer.js'), 'utf8'), css: await readFile(path.join(root, 'renderer.css'), 'utf8') };
   status('starting', 'Prism 独立版启动；本地采集不依赖 CodexBar。');
   const pollTimer = setInterval(() => void poll(), 2500);

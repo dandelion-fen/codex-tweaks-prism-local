@@ -4,6 +4,7 @@ import { lstat, open, realpath, readdir, mkdir, readFile, writeFile, rename } fr
 import path from 'node:path';
 import os from 'node:os';
 import { createHash, randomUUID } from 'node:crypto';
+import { resolveReferencePrice, OFFICIAL_PRICE_DATE, OFFICIAL_PRICE_SOURCE } from './official-prices.js';
 
 const MAX_LINE = 2 * 1024 * 1024;
 const MAX_EVENTS = 200000;
@@ -151,14 +152,15 @@ export function createNativeUsage({ home = process.env.CODEX_HOME || path.join(o
     }
     const packedDays = [...days].sort(([a],[b]) => a.localeCompare(b)).map(([date, models]) => ({ date,
       models: [...models].map(([model, usage]) => {
-        const price = prices?.models?.[model];
-        const valid = price && [price.input, price.output, price.cache_read].every(rate => typeof rate === 'number' && Number.isFinite(rate) && rate >= 0);
-        const costUsd = valid ? ((usage[0] - usage[1]) * price.input + usage[1] * price.cache_read + usage[2] * price.output) / 1e6 : null;
-        return { model, inputTokens: usage[0], cachedInputTokens: usage[1], outputTokens: usage[2], totalTokens: usage[0] + usage[2], reasoningTokens: usage[3], costUsd, requests: null };
+        const price = resolveReferencePrice(model, prices);
+        const costUsd = price ? ((usage[0] - usage[1]) * price.input + usage[1] * price.cache_read + usage[2] * price.output) / 1e6 : null;
+        return { model, inputTokens: usage[0], cachedInputTokens: usage[1], outputTokens: usage[2], totalTokens: usage[0] + usage[2], reasoningTokens: usage[3], costUsd,
+          priceBasis: price?.basis || 'unavailable', requests: null };
       }) }));
     return { schemaVersion: 1, status: 'ready', source: 'Prism native logs', collectedBy: 'prism-native',
       scannedAt: state.scannedAt, fetchedAt: now().toISOString(), timezone, incomplete, reason,
-      days: packedDays, coverage, capabilities: { requests: false, ttft: false, speed: false, quota: false } };
+      days: packedDays, coverage, officialPricing: { verifiedAt: OFFICIAL_PRICE_DATE, sourceUrl: OFFICIAL_PRICE_SOURCE },
+      capabilities: { requests: false, ttft: false, speed: false, quota: false } };
   }
   async function scan({ signal } = {}) {
     await load(); signal?.throwIfAborted();

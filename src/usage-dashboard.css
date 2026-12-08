@@ -66,6 +66,8 @@
 .pl-usage-history-pages button { border:1px solid var(--pl-border,#ffffff21); border-radius:6px; padding:6px 12px; background:var(--pl-card,#141418); color:var(--pl-text,#f2f2f5); font:inherit; cursor:pointer; }
 .pl-usage-history-pages button:disabled { opacity:.4; cursor:default; }
 .pl-usage-history-pages button:focus-visible { outline:2px solid var(--pl-accent,#669df6); outline-offset:2px; }
+.pl-usage-pricing a { color:var(--pl-accent,#669df6); margin:0 4px; }
+.pl-usage-build { color:var(--pl-muted,#8a8a98); font-size:10px; white-space:nowrap; }
 @media(max-width:760px) {
   .pl-usage-overlay { padding:12px; }
   .pl-usage-panel { max-height:calc(100dvh - 24px); }

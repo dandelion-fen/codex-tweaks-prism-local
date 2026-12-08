@@ -10,6 +10,7 @@ const row = (model, costUsd) => ({ model, inputTokens: 100, cachedInputTokens: 4
 const snapshot = {
   schemaVersion: 1, status: 'ready', collectedBy: 'prism-native', timezone: 'Asia/Shanghai',
   scannedAt: '2026-12-08T04:00:00Z', incomplete: false,
+  officialPricing: { verifiedAt: '2026-12-08' },
   days: [
     { date: '2026-12-03', models: [row('free-model', 0)] },
     { date: '2026-12-04', models: [row('priced-model', 1.25), row('unpriced-model', null)] },
@@ -57,6 +58,9 @@ async function main() {
     const detailCost = page.locator('.pl-usage-metric-value').nth(2);
     assert.equal(await detailCost.innerText(), '$3.25');
     assert.match(await page.locator('.pl-usage-metric-label').nth(2).innerText(), /已知参考费用/);
+    assert.match(await page.locator('.pl-usage-pricing').innerText(), /2026-12-08/);
+    assert.match(await page.locator('.pl-usage-pricing').innerText(), /未计价模型：unpriced-model/);
+    assert.equal(await page.locator('.pl-usage-pricing a').getAttribute('href'), 'https://developers.openai.com/api/docs/pricing');
     assert.deepEqual(await page.locator('.pl-usage-daily tbody th').allTextContents(), ['2026-12-08', '2026-12-05', '2026-12-04', '2026-12-03']);
     assert.equal(await page.locator('[data-usage-date="2026-12-04"] td').last().innerText(), '$1.25（已知部分）');
     assert.equal(await page.locator('[data-usage-date="2026-12-05"] td').last().innerText(), '--');

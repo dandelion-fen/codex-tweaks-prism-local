@@ -112,7 +112,7 @@ export function createHomeUsage({ loadSnapshot, onOpenDetails, document: doc = g
     const partialCost = summary.pricedRows > 0 && summary.missingCost;
     const costTile = metric(partialCost ? "已知参考费用 · USD" : "参考费用 · USD", cost,
       partialCost ? "已知部分 · 缺价用量未计入" : summary.missingCost ? "所选模型缺少价格" : "参考估算 · 非账单");
-    costTile.title = COST_NOTE;
+    costTile.title = COST_NOTE + (snapshot.officialPriceDate ? ` 官方 Standard 参考价核对于 ${snapshot.officialPriceDate}，详情见用量统计。` : '');
     const uncollectedToday = range === "today" && !summary.rows;
     const tokens = metric(range === "today" ? "今日 Token" : "Token 总量", uncollectedToday ? "--" : compact.format(summary.totalTokens),
       uncollectedToday ? "今日尚无已收集记录" : "本地缓存");

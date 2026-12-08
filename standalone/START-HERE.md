@@ -1,6 +1,6 @@
 # Prism for Codex — Standalone Windows Preview
 
-Version **0.9.0-alpha.3**, Windows x64. This local build fixes hidden historical reference costs and adds a daily cost table. It retains the redesigned alpha.2 window/icon and independent loader/collector from alpha.1. The legacy 0.8.1 Tweaks package remains available separately.
+Version **0.9.0-alpha.4**, Windows x64. This local build adds verified official Standard reference prices without requiring an imported catalog. It retains the alpha.3 daily historical costs, redesigned alpha.2 window/icon and independent loader/collector from alpha.1. The legacy 0.8.1 Tweaks package remains available separately.
 
 ## Redesigned control window
 
@@ -32,7 +32,11 @@ Open the chart icon **Prism 用量统计** inside Codex (or **打开详细用量
 
 Token statistics work without a price table. If some rows lack a price, the card displays **已知参考费用** and explicitly excludes unpriced usage; individual partial day/model sums are marked **已知部分**. A fully unpriced selection displays `--`, whereas a known zero cost displays `$0.00`. Missing prices no longer hide other known costs in the same historical range. The current local catalog is applied to collected historical tokens; historical price changes and actual invoices are not reconstructed.
 
-On the first run with an empty Prism price table, Prism tries to migrate an existing local reference catalog once. You can also click **导入参考价** in Prism, or run `Import-Existing-Prices.ps1`. This copies only model IDs and numeric rates from an existing local CodexBar price file into Prism's own `pricing.json`; it does not start or require CodexBar afterward.
+Prism embeds a manually verified **2026-12-08** price snapshot for `gpt-6.2-astra`, `gpt-6.2-sol`, `gpt-6-astra`, `gpt-6.1-sol`, `gpt-5.6-sol` and `gpt-5.5`. These exact IDs use the official **Standard / short-context** input, cached-input and output rates before any existing local rates. The detailed usage page shows the verification date and a link to [OpenAI pricing](https://developers.openai.com/api/docs/pricing). Model-page sources for GPT-5.5 and GPT-5.6 Sol are recorded in `standalone/official-prices.js`.
+
+No live price fetch, API key or CodexBar installation is needed for those models. Historical usage is recalculated from existing collected tokens. This estimate does not infer actual speed tiers, long-context requests, cache writes, tools, regional processing or historical tariff changes from daily token aggregates. `codex-auto-review` has no verified public standalone price in this snapshot; it remains unpriced and does not hide known costs.
+
+Other exact model IDs may use existing local reference rates. On the first run with an empty Prism price table, Prism tries to migrate an existing local reference catalog once. You can also click **导入参考价** in Prism, or run `Import-Existing-Prices.ps1`. This optional operation copies model IDs and numeric rates into Prism's own `pricing.json`; it does not start or require CodexBar afterward. Existing price files are preserved by the built-in official-price resolver.
 
 For new installations, open **数据目录** and edit `pricing.json`:
 
@@ -40,7 +44,9 @@ For new installations, open **数据目录** and edit `pricing.json`:
 {"version":1,"models":{"YOUR-MODEL":{"input":2,"cache_read":0.2,"output":10}}}
 ```
 
-Values are **example USD rates per million tokens**, not a price claim. Enter rates for your exact models. Cached input is included in input; reasoning is included in output. Local reference estimates are not provider invoices and can differ with historical, relay, tier or long-context pricing. There is no automatic pricing download in this preview.
+Values are **example USD rates per million tokens**, not a price claim. Enter rates for other exact model IDs; the six verified models above always use the bundled official reference rates in this build. Cached input is included in input; reasoning is included in output. Local reference estimates are not provider invoices and can differ with historical, relay, tier or long-context pricing. There is no automatic pricing download in this preview.
+
+When upgrading, exit the running Prism via **退出 Prism** before opening the new EXE. The window X only hides it in the tray. Check the version in the control window and usage dialog. Older Start-menu/pinned shortcuts may still launch an older folder even if a desktop shortcut was updated; point them at the new EXE. A desktop `Codex + Prism` shortcut from the old Tweaks setup can be retargeted to the standalone EXE after backing it up.
 
 ## Connection and permissions
 

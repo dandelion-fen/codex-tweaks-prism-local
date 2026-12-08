@@ -43,15 +43,16 @@ async function main() {
       document.body.append(notice);
     });
     const errors=[];page.on('pageerror',error=>errors.push(error.message));
-    const javascript=await fs.readFile(path.join(root,'dist/Prism-Standalone-0.9.0-alpha.3-win-x64/app/renderer.js'),'utf8');
-    const css=await fs.readFile(path.join(root,'dist/Prism-Standalone-0.9.0-alpha.3-win-x64/app/renderer.css'),'utf8');
+    const javascript=await fs.readFile(path.join(root,'dist/Prism-Standalone-0.9.0-alpha.4-win-x64/app/renderer.js'),'utf8');
+    const css=await fs.readFile(path.join(root,'dist/Prism-Standalone-0.9.0-alpha.4-win-x64/app/renderer.css'),'utf8');
     assert.equal(allowedTarget({type:'page',url:'https://example.com/'}),false);
     assert.equal(allowedTarget({type:'page',url:'app://-/index.html?initialRoute=/avatar-overlay'}),false);
     assert.equal(allowedTarget({type:'page',url:'app://-/index.html'}),true);
     const calls=[];
     const now=new Date().toISOString();
     const mock={schemaVersion:1,status:'ready',source:'Prism native logs',collectedBy:'prism-native',timezone:'Asia/Shanghai',scannedAt:now,incomplete:false,
-      days:[{date:new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(new Date()),models:[{model:'fixture-model',inputTokens:100,cachedInputTokens:50,outputTokens:20,costUsd:null}]}]};
+      officialPricing:{verifiedAt:'2026-12-08'},
+      days:[{date:new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(new Date()),models:[{model:'fixture-model',inputTokens:100,cachedInputTokens:50,outputTokens:20,costUsd:2.05}]}]};
     session=await attachRenderer({target:targets.find(t=>t.url.startsWith(origin)),endpoint:'http://127.0.0.1:'+debugPort,javascript,css,testOrigin:origin,usage:{async loadSnapshot(){calls.push('snapshot');return mock;}}});
     await page.waitForSelector('[data-codex-tweaks-prism-root]',{state:'attached'});
     await page.getByRole('button',{name:'Prism Local 外观',exact:true}).click();
@@ -60,6 +61,10 @@ async function main() {
     await page.getByRole('button',{name:'Prism 用量统计',exact:true}).click();
     await page.waitForFunction(()=>document.querySelector('.pl-usage-message')?.textContent.includes('Prism 内置采集'));
     assert.ok(calls.length>=1);
+    assert.equal(await page.locator('.pl-usage-build').innerText(),'0.9.0-alpha.4');
+    assert.match(await page.locator('.pl-usage-pricing').innerText(),/官方 Standard/);
+    assert.equal(await page.locator('.pl-usage-metric-value').nth(2).innerText(),'$2.05');
+    assert.equal(await page.locator('.pl-usage-daily tbody tr').count(),1);
     assert.equal(await page.getByRole('button',{name:'刷新用量统计',exact:true}).getAttribute('title'),'立即扫描本机 Codex 日志并更新统计');
     await page.getByRole('button',{name:'关闭用量统计',exact:true}).click();
     await page.evaluate(()=>document.querySelector('main').replaceWith(document.querySelector('#demo-home-template').content.firstElementChild.cloneNode(true)));

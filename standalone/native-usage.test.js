@@ -76,6 +76,25 @@ test('local prices are optional; cached input is included once and costs use per
   await writeFile(path.join(f.dataDir,'pricing.json'),JSON.stringify({version:1,models:{'model-a':{input:2,cache_read:0.2,output:10}}}));
   assert.equal((await f.scanner.loadSnapshot()).days[0].models[0].costUsd,2.1);
 });
+
+test('official prices estimate every historical day without a local catalog and keep unknown models separate', async t => {
+  const f = await fixture(t);
+  await writeFile(path.join(f.folder, 'official.jsonl'), lines([meta('official'), context('gpt-6.1-sol'),
+    event('2026-12-04T00:00:00Z', usage(1000000, 500000, 100000)),
+    event('2026-12-08T00:00:00Z', usage(2000000, 1000000, 200000), usage(1000000, 500000, 100000))]));
+  await writeFile(path.join(f.folder, 'unknown.jsonl'), lines([meta('unknown'), context('codex-auto-review'),
+    event('2026-12-04T00:00:00Z', usage(100, 0, 20))]));
+  const value = await f.scanner.loadSnapshot();
+  assert.equal(value.officialPricing.verifiedAt, '2026-12-08');
+  assert.deepEqual(value.days.map(day => day.date), ['2026-12-04', '2026-12-08']);
+  for (const day of value.days) {
+    const priced = day.models.find(row => row.model === 'gpt-6.1-sol');
+    assert.equal(priced.costUsd, 2.05); assert.equal(priced.priceBasis, 'official-standard');
+  }
+  assert.equal(value.days[0].models.find(row => row.model === 'codex-auto-review').costUsd, null);
+  await writeFile(path.join(f.dataDir, 'pricing.json'), JSON.stringify({ version: 1, models: { 'gpt-6.1-sol': { input: 999, cache_read: 999, output: 999 } } }));
+  assert.equal((await createNativeUsage(f.config).loadSnapshot()).days[1].models[0].costUsd, 2.05);
+});
 test('invalid count fields never become negative/false totals', async t => {
   const f=await fixture(t);
   await writeFile(path.join(f.folder,'a.jsonl'),lines([meta('a'),context('model-a'),event('2026-12-08T00:00:00Z',usage(10,20,2)),event('2026-12-08T00:00:01Z',usage(-1,0,2))]));

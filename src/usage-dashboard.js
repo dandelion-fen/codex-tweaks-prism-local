@@ -183,6 +183,16 @@ export function createUsageDashboard({ root, loadSnapshot, importSnapshot, onClo
     node.append(element("p", "pl-usage-note", "按所选日期范围和模型汇总，最近日期在前。已知部分不含缺价用量；-- 表示费用未知。"));
     return node;
   }
+  function renderPricing(summary) {
+    const node = element('p', 'pl-usage-note pl-usage-pricing');
+    node.append(doc.createTextNode(`官方 Standard 标准上下文参考价 · 核对 ${snapshot.officialPriceDate}。`));
+    const link = element('a', '', '查看官方价格');
+    link.href = 'https://developers.openai.com/api/docs/pricing'; link.target = '_blank'; link.rel = 'noopener noreferrer';
+    node.append(link);
+    if (summary.models.some(row => row.missingCost)) node.append(doc.createTextNode(' 未计价模型：' + summary.models.filter(row => row.missingCost).map(row => row.model).join('、') + '。'));
+    node.append(doc.createTextNode(' 未列入内置表的模型沿用本地参考价；历史用量按当前参考价估算。'));
+    return node;
+  }
   function render() {
     if (!overlay) return;
     reportStatus();
@@ -210,6 +220,7 @@ export function createUsageDashboard({ root, loadSnapshot, importSnapshot, onClo
       metric(summary.pricedRows && summary.missingCost ? "已知参考费用 · USD" : "参考费用 · USD", !summary.pricedRows ? "--" : moneyFormat.format(summary.costUsd),
         `${summary.missingCost ? summary.pricedRows ? "仅含已知部分，缺价用量未计入。" : "所选用量缺少参考价格。" : ""}${COST_NOTE}`, DollarSign));
     body.append(metrics);
+    if (snapshot.officialPriceDate) body.append(renderPricing(summary));
     refreshButton.title = snapshot.collectedBy === "prism-native" ? "立即扫描本机 Codex 日志并更新统计" : "重新读取 CodexBar 本地缓存，不会启动用量扫描";
     if (describeUsageCache(snapshot).state === "warning") body.append(element("p", "pl-usage-range-empty pl-usage-cache-help",
       snapshot.collectedBy === "prism-native" ? "Prism 会自动继续扫描本地用量；刷新可立即重试，无需启动其他统计软件。"
@@ -269,6 +280,7 @@ export function createUsageDashboard({ root, loadSnapshot, importSnapshot, onClo
     const header = element("header", "pl-usage-header");
     const title = element("div", "pl-usage-title");
     title.append(createElement(BarChart3, { width: 22, height: 22, "aria-hidden": "true" }), element("h2", "", "用量统计"), element("span", "pl-usage-brand", "PRISM / POWERTOOLS"));
+    if (globalThis.__prismStandalone?.version) title.append(element('span', 'pl-usage-build', globalThis.__prismStandalone.version));
     const actions = element("div", "pl-usage-actions");
     if (typeof importSnapshot === "function") {
       fileInput = element("input"); fileInput.type = "file"; fileInput.accept = ".json,application/json";

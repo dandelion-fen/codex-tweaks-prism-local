@@ -36,7 +36,8 @@ export function normalizeSnapshot(input) {
           outputTokens === null || cachedInputTokens > inputTokens || inputTokens > MAX_VALUE - outputTokens) { truncated = true; continue; }
       knownModels.add(model);
       models.push({ model, inputTokens, cachedInputTokens, outputTokens,
-        totalTokens: inputTokens + outputTokens, costUsd: safeNumber(row.costUsd) });
+        totalTokens: inputTokens + outputTokens, costUsd: safeNumber(row.costUsd),
+        priceBasis: ['official-standard', 'local-reference'].includes(row.priceBasis) ? row.priceBasis : 'unavailable' });
     }
     days.push({ date: day.date, models });
     if (count >= MAX_ROWS) break;
@@ -44,7 +45,8 @@ export function normalizeSnapshot(input) {
   return { status: input.status, reason: text(input.reason, 280), days: days.sort((a, b) => a.date.localeCompare(b.date)),
     collectedBy: input.collectedBy === "prism-native" ? "prism-native" : "codexbar",
     incomplete: input.incomplete === true || truncated, scannedAt: text(input.scannedAt, 40),
-    fetchedAt: text(input.fetchedAt, 40), timezone: text(input.timezone, 80) };
+    fetchedAt: text(input.fetchedAt, 40), timezone: text(input.timezone, 80),
+    officialPriceDate: input.collectedBy === 'prism-native' && isoDate(input.officialPricing?.verifiedAt) ? input.officialPricing.verifiedAt : null };
 }
 
 export function todayInZone(zone, now = new Date()) {
