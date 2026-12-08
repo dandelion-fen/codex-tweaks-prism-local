@@ -50,6 +50,10 @@ Confirm **0.9.0-alpha.5**, **已连接 Codex**, and working palette/chart/shuffl
 
 The title bar supports drag, resize, maximize and minimize. X hides the app to its tray; double-click the tray icon to reopen. Price notifications do not replace the connection status.
 
+![Prism connected window and expanded activity in actual use](../images/windows-live-prism-control-center.png)
+
+*Owner-supplied crop of the alpha.4 window, provided on 2026-12-08. It shows a connected state, Today tokens and expanded activity with an incomplete-history warning. These are real captured values. For this installation, check alpha.5; the synthetic full-window image above shows the current build.*
+
 ## Native usage and reference prices
 
 Prism scans token-count/model metadata under **CODEX_HOME/sessions** and **archived_sessions**, or **~/.codex**. Scans run at startup, on refresh and every **30 seconds**. Large histories resume in bounded passes, with recent logs first. Repeated cumulative records and copied fork history are deduplicated.

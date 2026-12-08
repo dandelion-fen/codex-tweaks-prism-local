@@ -2,7 +2,7 @@
 
 Prism integrates **[栗次元 / Alcy](https://t.alcy.cc/)** for user-requested random static wallpapers. You can also use your own local image. Alcy is a separate third-party image service; it is not an OpenAI or Prism account service, and it requires no API key in Prism.
 
-Prism saves successful random downloads locally so you can browse and restore previous pictures. The image below shows the current Prism history controls using generated sample pictures.
+Prism saves successful random downloads locally so you can browse and restore previous pictures. The live image below shows saved thumbnails and the current-picture marker in actual use.
 
 ## Randomize or browse previous images
 
@@ -19,9 +19,9 @@ Starting in **Prism 0.8.0**, the toolbar random button has two interactions:
 
 Hover opens a compact expansion panel near the button. The floating toolbar is usually near the bottom edge, so the panel opens above it when there is space. Move into the panel to inspect the thumbnails. You can also open **Appearance → Background / 背景 → Random records / 随机记录**.
 
-![Prism wallpaper history with generated example pictures](../images/wallpaper-history.png)
+![Prism saved-wallpaper history in the actual Windows workspace](../images/windows-live-prism-wallpaper-history.png)
 
-*Isolated Prism preview with generated pictures and synthetic usage. Saved thumbnails can restore previous pictures offline.*
+*Owner-supplied alpha.4 capture, provided on 2026-12-08. It shows 29 saved records at capture time, the current-picture marker and the Alcy source credit. The current guide uses alpha.5. The adjacent seven-day statistics are real partial values; wallpaper and thumbnail artwork retain their original rights.*
 
 The panel shows a thumbnail, name, saved time, and current-image marker. The newest successful random result is first. Repeated identical image bytes are deduplicated. Selecting a record changes the wallpaper; it does not download a new random result or replace your saved original local picture.
 

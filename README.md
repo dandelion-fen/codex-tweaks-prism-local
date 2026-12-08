@@ -8,9 +8,9 @@
 
 Prism includes its own loader, tray application, Node runtime and native local token collector. **Install Codex, then extract the Prism portable folder and open Prism.exe. Its runtime is included.** Codex keeps its existing sign-in/API configuration.
 
-![Prism control window](docs/images/standalone-control-center.png)
+![Prism running in the Windows Codex workspace](docs/images/windows-live-prism-overview.png)
 
-*The real native window rendered with synthetic example counts. The blue-purple Prism icon is shared by the EXE, tray and shortcuts. No private usage or conversation is shown.*
+*Owner-supplied live capture from Prism alpha.4, provided on 2026-12-08. It shows a wallpaper, glass surfaces and the seven-day usage overview. The visible amounts are real, partial local statistics and known reference-cost estimates, not a bill. Current installation instructions use alpha.5; earlier panel labels in this capture may differ. Wallpaper artwork retains its original rights.*
 
 ## Install in five steps
 
@@ -50,6 +50,10 @@ Prism includes its own loader, tray application, Node runtime and native local t
 
 Wallpaper history retains up to **30 distinct pictures / 64 MiB**, with the original local image backed up separately. Requesting a new Alcy wallpaper contacts its service; browsing/restoring saved history is offline. See [Wallpapers](docs/wiki/Wallpapers.md). The current UI is mainly Simplified Chinese; the English [control glossary](docs/wiki/Usage.md) maps the labels.
 
+![Prism saved-wallpaper history in actual use](docs/images/windows-live-prism-wallpaper-history.png)
+
+*Owner-supplied alpha.4 capture: saved thumbnails, the current-picture marker and the Alcy source credit. The panel reports 29 saved pictures at capture time. The adjacent overview uses a seven-day range and explicitly incomplete historical data. Screenshot inclusion does not relicense the wallpaper or thumbnail artwork.*
+
 ## Usage and official reference costs
 
 Prism scans token-count events and model metadata in **CODEX_HOME/sessions** and **archived_sessions**, defaulting to **~/.codex**. It scans on startup, refresh and every **30 seconds**. Large histories resume in bounded passes; repeated cumulative snapshots and forked copied history are deduplicated.
@@ -84,9 +88,14 @@ The private numeric index is **%LOCALAPPDATA%/Prism for Codex/Standalone/usage-v
 
 Closing the window keeps Prism in the tray. Existing Codex settings and wallpaper storage are reused; do not clear Codex site data to update.
 
+![Prism native control window with activity expanded](docs/images/windows-live-prism-control-center.png)
+
+*Owner-supplied crop of the alpha.4 native window, showing its connected state, Today tokens, collection warning and expanded activity. These are real captured values; the warning means historical collection is incomplete. The current download remains alpha.5.*
+
 ## Guides and validation
 
 - [Standalone setup, upgrade and recovery](docs/wiki/Standalone.md)
+- [Live screenshot gallery](docs/wiki/Screenshots.md)
 - [Daily use](docs/wiki/Daily-Use.md), [controls](docs/wiki/Usage.md), [statistics and prices](docs/wiki/Usage-Statistics.md)
 - [Troubleshooting](docs/wiki/Troubleshooting.md), [FAQ](docs/wiki/FAQ.md), [privacy](docs/wiki/Privacy-and-Permissions.md)
 - [Release notes](docs/RELEASE_NOTES-0.9.0-alpha.5.md), [changelog](CHANGELOG.md), [validation](docs/STANDALONE-VALIDATION.md)

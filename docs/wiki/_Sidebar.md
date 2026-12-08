@@ -5,6 +5,7 @@
 - [Daily Use and Updates](Daily-Use)
 - [Usage and Controls](Usage)
 - [Usage Statistics and Prices](Usage-Statistics)
+- [Live Screenshots](Screenshots)
 - [Wallpapers and History](Wallpapers)
 - [Features](Features)
 - [FAQ](FAQ)
