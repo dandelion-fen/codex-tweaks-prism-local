@@ -43,8 +43,8 @@ async function main() {
       document.body.append(notice);
     });
     const errors=[];page.on('pageerror',error=>errors.push(error.message));
-    const javascript=await fs.readFile(path.join(root,'dist/Prism-Standalone-0.9.0-alpha.2-win-x64/app/renderer.js'),'utf8');
-    const css=await fs.readFile(path.join(root,'dist/Prism-Standalone-0.9.0-alpha.2-win-x64/app/renderer.css'),'utf8');
+    const javascript=await fs.readFile(path.join(root,'dist/Prism-Standalone-0.9.0-alpha.3-win-x64/app/renderer.js'),'utf8');
+    const css=await fs.readFile(path.join(root,'dist/Prism-Standalone-0.9.0-alpha.3-win-x64/app/renderer.css'),'utf8');
     assert.equal(allowedTarget({type:'page',url:'https://example.com/'}),false);
     assert.equal(allowedTarget({type:'page',url:'app://-/index.html?initialRoute=/avatar-overlay'}),false);
     assert.equal(allowedTarget({type:'page',url:'app://-/index.html'}),true);

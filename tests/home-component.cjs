@@ -82,7 +82,9 @@ async function main() {
       window.data.incomplete = true;
     });
     await page.evaluate(() => window.home.refresh());
-    assert.equal(await page.locator(".pl-home-usage-metric-value").nth(5).innerText(), "--");
+    assert.equal(await page.locator(".pl-home-usage-metric-value").nth(5).innerText(), "$0.23");
+    assert.equal(await page.locator(".pl-home-usage-metric-label").nth(5).innerText(), "已知参考费用 · USD");
+    assert.match(await page.locator(".pl-home-usage-metric-detail").nth(5).innerText(), /缺价用量未计入/);
     assert.match(await page.locator(".pl-home-usage-status").innerText(), /扫描尚未完成/);
     assert(await page.locator(".pl-home-usage").evaluate(el => el.scrollWidth <= el.clientWidth + 1));
     await page.screenshot({ path: path.join(artifacts, "component-mobile-long-model.png") });

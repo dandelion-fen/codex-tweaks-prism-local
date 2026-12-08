@@ -102,10 +102,10 @@ async function main() {
     assert.equal(await page.locator(".pl-usage-metric-value").nth(1).innerText(), "28.6%");
     assert.equal(await page.locator(".pl-usage-metric-value").nth(2).innerText(), "$0.33");
     assert.equal(await page.locator(".pl-usage-unavailable dd").allTextContents().then(values => values.join(",")), "--,--,--,--");
-    assert.match(await page.locator(".pl-usage-note").innerText(), /标准上下文参考估算，非账单/);
+    assert.match(await page.locator(".pl-usage-models .pl-usage-note").innerText(), /标准上下文参考估算，非账单/);
     assert.equal(await page.locator(".pl-usage-bar").count(), 30);
     await page.getByLabel("模型", {exact: true}).selectOption("test-model-b");
-    assert.equal(await page.locator(".pl-usage-table tbody tr").count(), 1);
+    assert.equal(await page.locator(".pl-usage-models .pl-usage-table tbody tr").count(), 1);
     assert.equal(await page.locator(".pl-usage-metric-value").nth(0).innerText(), "400");
     await page.getByLabel("模型", {exact: true}).selectOption("");
     await page.getByLabel("日期范围", {exact: true}).selectOption("7");
@@ -152,7 +152,7 @@ async function main() {
     mode = "incomplete"; await refresh();
     await page.waitForFunction(() => document.querySelector(".pl-usage-message")?.textContent.includes("扫描尚未完成"));
     mode = "empty"; await refresh();
-    await page.waitForSelector(".pl-usage-range-empty");
+    await page.getByText("所选日期和模型没有已收集的用量记录。", {exact: true}).waitFor();
     assert.equal(await page.locator(".pl-usage-metric-value").nth(0).innerText(), "0");
     assert.equal(await page.locator(".pl-usage-metric-value").nth(2).innerText(), "--");
     mode = "failure"; await refresh();

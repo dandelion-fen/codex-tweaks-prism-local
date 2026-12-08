@@ -99,23 +99,24 @@ export function selectUsageDays(snapshot, range, now = new Date()) {
 
 export function summarize(days, chosenModel) {
   const models = new Map();
-  const result = { inputTokens: 0, cachedInputTokens: 0, outputTokens: 0, totalTokens: 0, costUsd: 0, missingCost: false, rows: 0 };
+  const empty = () => ({ inputTokens: 0, cachedInputTokens: 0, outputTokens: 0, totalTokens: 0,
+    costUsd: 0, missingCost: false, rows: 0, pricedRows: 0 });
+  const result = empty();
   const totals = [];
   for (const day of days) {
-    let total = 0;
+    const daily = { date: day.date, ...empty() };
     for (const row of day.models) {
       if (chosenModel && row.model !== chosenModel) continue;
-      const value = models.get(row.model) || { model: row.model, inputTokens: 0, cachedInputTokens: 0, outputTokens: 0,
-        totalTokens: 0, costUsd: 0, missingCost: false };
-      for (const key of ["inputTokens", "cachedInputTokens", "outputTokens", "totalTokens"]) {
-        result[key] = add(result[key], row[key]); value[key] = add(value[key], row[key]);
+      const value = models.get(row.model) || { model: row.model, ...empty() };
+      for (const target of [result, daily, value]) {
+        for (const key of ["inputTokens", "cachedInputTokens", "outputTokens", "totalTokens"]) target[key] = add(target[key], row[key]);
+        if (row.costUsd === null) target.missingCost = true;
+        else { target.costUsd = add(target.costUsd, row.costUsd); target.pricedRows++; }
+        target.rows++;
       }
-      if (row.costUsd === null) { result.missingCost = true; value.missingCost = true; }
-      else { result.costUsd = add(result.costUsd, row.costUsd); value.costUsd = add(value.costUsd, row.costUsd); }
-      total = add(total, row.totalTokens); result.rows++;
       models.set(row.model, value);
     }
-    totals.push({ date: day.date, totalTokens: total });
+    totals.push(daily);
   }
   return { ...result, days: totals, models: [...models.values()].sort((a, b) => b.totalTokens - a.totalTokens) };
 }

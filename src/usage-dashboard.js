@@ -18,6 +18,7 @@ export function createUsageDashboard({ root, loadSnapshot, importSnapshot, onClo
   let overlay = null, panel = null, body = null, message = null, refreshed = null, refreshButton = null;
   let rangeSelect = null, modelSelect = null, priorFocus = null, importButton = null, fileInput = null;
   let snapshot = null, range = "30", model = "", loading = false, disposed = false, epoch = 0;
+  let historyPage = 0;
   let requestController = null;
 
   function element(tag, className, value) {
@@ -137,10 +138,49 @@ export function createUsageDashboard({ root, loadSnapshot, importSnapshot, onClo
       title.append(dot, doc.createTextNode(row.model)); line.append(title);
       const rate = row.inputTokens ? `${(row.cachedInputTokens / row.inputTokens * 100).toFixed(1)}%` : "--";
       for (const value of [row.totalTokens, row.inputTokens, row.cachedInputTokens, row.outputTokens]) line.append(element("td", "", integerFormat.format(value)));
-      line.append(element("td", "", rate), element("td", "", row.missingCost ? "--" : moneyFormat.format(row.costUsd)));
+      line.append(element("td", "", rate), element("td", "", formatCost(row)));
       bodyNode.append(line);
     }
     table.append(bodyNode); scroll.append(table); node.append(scroll, element("p", "pl-usage-note", COST_NOTE));
+    return node;
+  }
+  function formatCost(value) {
+    return !value.pricedRows ? "--" : moneyFormat.format(value.costUsd) + (value.missingCost ? "（已知部分）" : "");
+  }
+  function renderDailyCosts(summary) {
+    const node = section("每日用量与参考费用", "pl-usage-daily");
+    const days = summary.days.filter(day => day.rows > 0).slice().reverse();
+    const pageSize = 30, pages = Math.max(1, Math.ceil(days.length / pageSize));
+    historyPage = Math.min(historyPage, pages - 1);
+    if (!days.length) { node.append(element("p", "pl-usage-note", "所选范围暂无已收集的每日记录。")); return node; }
+    const scroll = element("div", "pl-usage-table-scroll");
+    scroll.tabIndex = 0; scroll.setAttribute("role", "region"); scroll.setAttribute("aria-label", "每日参考费用表格");
+    const table = element("table", "pl-usage-table");
+    const head = element("thead"), header = element("tr");
+    for (const label of ["日期", "Token", "输入", "输出", "参考费用 (USD)"]) {
+      const cell = element("th", "", label); cell.scope = "col"; header.append(cell);
+    }
+    head.append(header); table.append(head);
+    const rows = element("tbody");
+    for (const day of days.slice(historyPage * pageSize, (historyPage + 1) * pageSize)) {
+      const row = element("tr"); row.dataset.usageDate = day.date;
+      const date = element("th", "", day.date); date.scope = "row"; row.append(date);
+      for (const count of [day.totalTokens, day.inputTokens, day.outputTokens]) row.append(element("td", "", integerFormat.format(count)));
+      const cost = element("td", "", formatCost(day));
+      cost.title = !day.pricedRows ? "缺少参考价，费用未知" : day.missingCost ? "仅含已知费用；缺价用量未计入" : COST_NOTE;
+      row.append(cost); rows.append(row);
+    }
+    table.append(rows); scroll.append(table); node.append(scroll);
+    if (pages > 1) {
+      const controls = element("div", "pl-usage-history-pages");
+      for (const [label, delta, disabled] of [["较新记录", -1, historyPage === 0], ["较早记录", 1, historyPage === pages - 1]]) {
+        const button = element("button", "", label); button.type = "button"; button.disabled = disabled;
+        button.addEventListener("click", () => { historyPage += delta; render(); body.querySelector(".pl-usage-daily")?.scrollIntoView({ block: "nearest" }); });
+        controls.append(button);
+      }
+      controls.append(element("span", "", `第 ${historyPage + 1} / ${pages} 页 · 共 ${days.length} 个有记录的日期`)); node.append(controls);
+    }
+    node.append(element("p", "pl-usage-note", "按所选日期范围和模型汇总，最近日期在前。已知部分不含缺价用量；-- 表示费用未知。"));
     return node;
   }
   function render() {
@@ -167,8 +207,8 @@ export function createUsageDashboard({ root, loadSnapshot, importSnapshot, onClo
     metrics.append(metric(range === "today" ? "今日 Token" : "所选范围 Token", uncollectedToday ? "--" : compactFormat.format(summary.totalTokens),
       uncollectedToday ? "今日所选模型尚无已收集记录" : `输入 ${compactFormat.format(summary.inputTokens)} / 输出 ${compactFormat.format(summary.outputTokens)}`, Layers),
       metric("缓存输入占比", rate, uncollectedToday ? "今日缓存输入尚未收集" : `缓存输入 ${compactFormat.format(summary.cachedInputTokens)} · 已包含在输入中`, Database),
-      metric("参考费用 · USD", !summary.rows || summary.missingCost ? "--" : moneyFormat.format(summary.costUsd),
-        `${summary.missingCost ? "部分模型暂无参考价格。" : ""}${COST_NOTE}`, DollarSign));
+      metric(summary.pricedRows && summary.missingCost ? "已知参考费用 · USD" : "参考费用 · USD", !summary.pricedRows ? "--" : moneyFormat.format(summary.costUsd),
+        `${summary.missingCost ? summary.pricedRows ? "仅含已知部分，缺价用量未计入。" : "所选用量缺少参考价格。" : ""}${COST_NOTE}`, DollarSign));
     body.append(metrics);
     refreshButton.title = snapshot.collectedBy === "prism-native" ? "立即扫描本机 Codex 日志并更新统计" : "重新读取 CodexBar 本地缓存，不会启动用量扫描";
     if (describeUsageCache(snapshot).state === "warning") body.append(element("p", "pl-usage-range-empty pl-usage-cache-help",
@@ -180,7 +220,7 @@ export function createUsageDashboard({ root, loadSnapshot, importSnapshot, onClo
         ? "今日所选模型没有已收集的记录，不能据此判断今天用量为零。"
         : "所选日期和模型没有已收集的用量记录。"); body.append(empty);
     }
-    if (!uncollectedToday) body.append(renderHistogram(summary), renderHeatmap(summary), renderModels(summary));
+    if (!uncollectedToday) body.append(renderDailyCosts(summary), renderHistogram(summary), renderHeatmap(summary), renderModels(summary));
     const unavailable = section("未提供的指标", "pl-usage-unavailable");
     const values = element("dl");
     for (const label of ["请求次数", "首字时间 TTFT", "输出速度", "账户额度"]) {
@@ -245,8 +285,8 @@ export function createUsageDashboard({ root, loadSnapshot, importSnapshot, onClo
     const closeButton = iconButton(X, "关闭用量统计", close);
     actions.append(refreshButton, closeButton); header.append(title, actions);
     const filters = element("div", "pl-usage-filters");
-    const rangeControl = select("日期范围", [["today", "今天"], ["7", "最近 7 天"], ["30", "最近 30 天"], ["90", "最近 90 天"], ["all", "全部记录"]], value => { range = value; render(); });
-    const modelControl = select("模型", [["", "全部模型"]], value => { model = value; render(); });
+    const rangeControl = select("日期范围", [["today", "今天"], ["7", "最近 7 天"], ["30", "最近 30 天"], ["90", "最近 90 天"], ["all", "全部记录"]], value => { range = value; historyPage = 0; render(); });
+    const modelControl = select("模型", [["", "全部模型"]], value => { model = value; historyPage = 0; render(); });
     rangeSelect = rangeControl.control; rangeSelect.value = range; modelSelect = modelControl.control;
     filters.append(rangeControl.wrapper, modelControl.wrapper);
     const status = element("div", "pl-usage-status");

@@ -112,6 +112,27 @@ test("missing or invalid costs remain explicitly unavailable", () => {
   assert.equal(summarize(value.days, "model-a").models[0].missingCost, true);
 });
 
+test("historical known costs survive missing prices and remain distinct from all-unknown or zero costs", () => {
+  const value = snapshot([
+    { date: "2026-12-03", models: [row("free", { costUsd: 0 })] },
+    { date: "2026-12-04", models: [row("model-a", { costUsd: 1.25 }), row("unpriced", { costUsd: null })] },
+    { date: "2026-12-05", models: [row("unpriced", { costUsd: null })] },
+    { date: "2026-12-06", models: [row("model-a", { costUsd: 2 })] },
+  ]);
+  const result = summarize(value.days);
+  assert.equal(result.costUsd, 3.25);
+  assert.equal(result.pricedRows, 3);
+  assert.equal(result.missingCost, true);
+  assert.deepEqual(result.days.map(day => [day.costUsd, day.pricedRows, day.missingCost]),
+    [[0, 1, false], [1.25, 1, true], [0, 0, true], [2, 1, false]]);
+  assert.deepEqual(result.days.map(day => day.inputTokens), [100, 200, 100, 100]);
+  const priced = summarize(value.days, "model-a");
+  assert.equal(priced.costUsd, 3.25); assert.equal(priced.missingCost, false);
+  assert.equal(priced.days[0].rows, 0); assert.equal(priced.days[0].pricedRows, 0);
+  const unknown = summarize(value.days, "unpriced");
+  assert.equal(unknown.pricedRows, 0); assert.equal(unknown.models[0].pricedRows, 0);
+});
+
 test("summary saturates totals at safe integer limits", () => {
   const value = snapshot([{ date: "2026-12-05", models: [row("model-a", { inputTokens: Number.MAX_SAFE_INTEGER, outputTokens: 0 })] },
     { date: "2026-12-06", models: [row()] }]);

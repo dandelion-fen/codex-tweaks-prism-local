@@ -107,9 +107,11 @@ export function createHomeUsage({ loadSnapshot, onOpenDetails, document: doc = g
     const cache = summary.inputTokens ? `${(summary.cachedInputTokens / summary.inputTokens * 100).toFixed(1)}%` : "--";
     const activeDays = summary.days.filter(day => day.totalTokens > 0).length;
     const top = summary.models.find(row => row.totalTokens > 0);
-    const cost = !summary.rows || summary.missingCost ? "--"
+    const cost = !summary.pricedRows ? "--"
       : summary.costUsd > 0 && summary.costUsd < 0.01 ? "<$0.01" : money.format(summary.costUsd);
-    const costTile = metric("参考费用 · USD", cost, summary.missingCost ? "部分模型缺少价格" : "参考估算 · 非账单");
+    const partialCost = summary.pricedRows > 0 && summary.missingCost;
+    const costTile = metric(partialCost ? "已知参考费用 · USD" : "参考费用 · USD", cost,
+      partialCost ? "已知部分 · 缺价用量未计入" : summary.missingCost ? "所选模型缺少价格" : "参考估算 · 非账单");
     costTile.title = COST_NOTE;
     const uncollectedToday = range === "today" && !summary.rows;
     const tokens = metric(range === "today" ? "今日 Token" : "Token 总量", uncollectedToday ? "--" : compact.format(summary.totalTokens),

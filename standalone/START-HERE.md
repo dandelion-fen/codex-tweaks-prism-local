@@ -1,6 +1,6 @@
 # Prism for Codex — Standalone Windows Preview
 
-Version **0.9.0-alpha.2**, Windows x64. This local build adds the redesigned control window and Prism application icon. It retains the independent loader/collector from alpha.1 and does not replace the legacy 0.8.1 Tweaks package.
+Version **0.9.0-alpha.3**, Windows x64. This local build fixes hidden historical reference costs and adds a daily cost table. It retains the redesigned alpha.2 window/icon and independent loader/collector from alpha.1. The legacy 0.8.1 Tweaks package remains available separately.
 
 ## Redesigned control window
 
@@ -28,7 +28,11 @@ Prism keeps a private incremental index under `%LOCALAPPDATA%/Prism for Codex/St
 
 ## Reference prices / 参考费用
 
-Token statistics work without a price table. Unknown prices display `--`. On the first run with an empty Prism price table, Prism tries to migrate an existing local reference catalog once. You can also click **导入参考价** in Prism, or run `Import-Existing-Prices.ps1`. This copies only model IDs and numeric rates from an existing local CodexBar price file into Prism's own `pricing.json`; it does not start or require CodexBar afterward.
+Open the chart icon **Prism 用量统计** inside Codex (or **打开详细用量统计** on the new-chat overview). Set **日期范围** to **最近 7 天 / 最近 30 天 / 最近 90 天 / 全部记录**. **每日用量与参考费用** lists recorded dates newest first, with totals and per-day reference costs. More than 30 recorded dates are paginated; **较早记录** opens earlier dates. The model filter applies to both the range total and daily rows. The compact homepage overview also supports **7 天 / 30 天 / 全部**.
+
+Token statistics work without a price table. If some rows lack a price, the card displays **已知参考费用** and explicitly excludes unpriced usage; individual partial day/model sums are marked **已知部分**. A fully unpriced selection displays `--`, whereas a known zero cost displays `$0.00`. Missing prices no longer hide other known costs in the same historical range. The current local catalog is applied to collected historical tokens; historical price changes and actual invoices are not reconstructed.
+
+On the first run with an empty Prism price table, Prism tries to migrate an existing local reference catalog once. You can also click **导入参考价** in Prism, or run `Import-Existing-Prices.ps1`. This copies only model IDs and numeric rates from an existing local CodexBar price file into Prism's own `pricing.json`; it does not start or require CodexBar afterward.
 
 For new installations, open **数据目录** and edit `pricing.json`:
 
