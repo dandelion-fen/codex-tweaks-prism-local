@@ -1,10 +1,10 @@
 # Usage Statistics and Official Reference Costs
 
-**Current version: 0.9.0-alpha.4 standalone. No CodexBar or API key is needed in Prism.**
+**Current version: 0.9.0-alpha.5 standalone. Reference costs are calculated locally.**
 
 ## Open the correct version
 
-Open the chart icon **Prism 用量统计** or the homepage **打开详细用量统计** button. Confirm **0.9.0-alpha.4** in the dialog title area. If it shows an older version, exit old Prism and correct all shortcuts before reopening.
+Open the chart icon **Prism 用量统计** or the homepage **打开详细用量统计** button. Confirm **0.9.0-alpha.5** in the dialog title area. If it shows an older version, exit old Prism and correct all shortcuts before reopening.
 
 ## Choose a range and model
 
@@ -33,7 +33,7 @@ Prism embeds a manually verified **2026-12-08**, **Standard / short-context** sn
 
 Units: **USD per million text tokens**. Sources and verification record: [official reference prices](https://github.com/dandelion-fen/codex-tweaks-prism-local/blob/main/docs/OFFICIAL-REFERENCE-PRICES.md), [OpenAI pricing](https://developers.openai.com/api/docs/pricing).
 
-These entries take priority over old imported values. They work with no local catalog, network price fetch or account API. Other model IDs can use optional local rates from **数据目录 → pricing.json**. **导入参考价** can supplement these from a compatible existing catalog; it does not start CodexBar. Built-in resolution preserves existing local files.
+These entries take priority over old imported values. They work with no local catalog, network price fetch or account API. Other model IDs can use optional local rates from **数据目录 → pricing.json**. **导入参考价** can supplement these from a compatible existing catalog. Built-in resolution preserves existing local files.
 
 Calculation: **((input − cached input) × input rate + cached input × cached rate + output × output rate) / 1,000,000**. Cached input is counted once; reasoning is already included in output.
 
@@ -60,7 +60,3 @@ Today is the local calendar day in the collector's timezone. Usage appears after
 The index **%LOCALAPPDATA%/Prism for Codex/Standalone/usage-v1.json** retains numeric counters, model names, offsets and hashed identifiers. Raw log bytes are read locally for relevant metadata; chat text, prompts, tool arguments, API keys and raw paths are not retained or sent to statistics. Source-log deletion removes its contribution on a later scan. Do not upload private indexes or raw logs.
 
 Request counts, TTFT, output speed and account quota remain **--** because the collector does not provide those metrics. [Standalone](Standalone.md), [privacy](Privacy-and-Permissions.md) and [validation](https://github.com/dandelion-fen/codex-tweaks-prism-local/blob/main/docs/STANDALONE-VALIDATION.md) explain the scope.
-
-## Legacy archive
-
-The old **0.8.1 Tweaks package** reads an existing schema-6 CodexBar cache instead of scanning logs. Its fixed-tag documentation remains in the [0.8.1 source](https://github.com/dandelion-fen/codex-tweaks-prism-local/blob/v0.8.1/docs/wiki/Usage-Statistics.md). Use that archived setup only if intentionally rolling back; it is not the current installation route.

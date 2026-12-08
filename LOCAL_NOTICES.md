@@ -11,13 +11,11 @@ brand logo or copied artwork. The 10 ICO sizes span 16–256 px.
 ## Standalone Windows development build (2026-12-08)
 
 `standalone/` adds a Prism-owned loopback CDP loader and incremental numeric
-usage scanner. These components do not embed or execute Codex Tweaks or
-CodexBar code. They reuse the existing Prism renderer under this project's
+usage scanner. These components reuse the existing Prism renderer under this project's
 GPL-3.0-only terms and retain its upstream notices.
 
 The Windows packaged-app activation interface uses standard Windows COM
-identifiers. The earlier local Prism launcher and the Codex Tweaks startup
-behavior informed compatibility checks; no Tweaks binaries are bundled.
+identifiers and Prism-specific connection ownership checks.
 
 The portable Windows x64 artifact bundles the official Node.js v24.14.0
 runtime, with SHA256 checked against the Node release manifest. Its complete
@@ -25,13 +23,31 @@ license, including third-party dependency notices, is retained in
 `standalone/NODE-LICENSE.txt` and `runtime/LICENSE.txt` in the portable folder.
 The source build script records the runtime checksum in `BUILD-INFO.json`.
 
-## Codex Tweaks documentation screenshots
+## Historical documentation image copyright
 
-The two Windows manager examples in `docs/images/tweaks-windows-*.png` are
-unmodified public screenshots from codex-tweaks/codex-tweaks v3.5.12,
-commit `6f7d7499685519267e39a331a7849953530c73b8`.
-Copyright (c) 2026 cr-zhichen. MIT licensed; the complete notice and original
-source links are retained in [docs/images/README.md](docs/images/README.md).
+Earlier documentation included images from https://github.com/codex-tweaks/codex-tweaks at commit 6f7d7499685519267e39a331a7849953530c73b8. Those images are removed from the current product guides. Their original copyright notice is retained here for attribution history:
+
+MIT License
+
+Copyright (c) 2026 cr-zhichen
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
 ## Lucide 0.468.0
 
@@ -81,13 +97,13 @@ The original MIT notice is preserved in [LICENSE-AGY](./LICENSE-AGY) and
 Version 0.5 adds an independently implemented Agy-inspired statistics overview
 in `src/usage-dashboard.js` and `.css`, informed by `lib/native-panels.js`.
 It does not copy the Antigravity telemetry backend. The fixed read-only
-CodexBar adapter parses existing schema-6 data and uses the user's existing
-local price cache; no CodexBar source code or data is redistributed.
+local aggregate adapter parses existing schema-6 data and uses the user's existing
+local price cache; no external aggregate-source code or private data is redistributed.
 
 ## New-Chat Usage Overview
 
 Version 0.7 independently implements an inline new-chat usage overview inspired
-by the upstream welcome panel. It shares the existing sanitized CodexBar
+by the upstream welcome panel. It shares the existing sanitized local
 aggregation logic, does not copy an Antigravity telemetry backend, and does not
 invent missing session, message or quota metrics. No new dependencies or
 network destinations are introduced.

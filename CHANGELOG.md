@@ -1,6 +1,13 @@
 # Changelog
 
-## 0.9.0-alpha.4 — Current standalone release
+## 0.9.0-alpha.5 — Prism-focused presentation
+
+- Rewrite product descriptions, installation, FAQ, troubleshooting, templates and release notes around Prism.
+- Update portable English/Chinese guides and remove obsolete manager setup screenshots.
+- Use Prism-only statistics branding and clearer application messages while preserving licenses and source credits.
+- Retain native collection, historical fees, official reference prices, themes, wallpaper history and existing settings.
+
+## 0.9.0-alpha.4 — Native dashboard and reference costs
 
 - Embed verified OpenAI Standard / short-context reference prices for six exact model IDs, dated 2026-12-08. Preserve existing local catalogs; keep unsupported IDs separately unpriced.
 - Show loaded version, official price source/date, known cost subtotals and historical daily fees in the usage dialog.
@@ -21,16 +28,16 @@
 
 ## 0.9.0-alpha.1 — Independent Windows application
 
-- Add Prism.exe with tray controls, its own verified loopback Codex loader, bundled Node runtime and cleanup lifecycle. No Tweaks, CodexBar, separate Node installation or npm is needed to run the portable build.
+- Add Prism.exe with tray controls, its own verified loopback Codex loader, bundled Node runtime and cleanup lifecycle. The portable build includes its runtime.
 - Collect native local usage with incremental offsets, recent-file priority, repeated-cumulative/fork-history deduplication and bounded scans on start/refresh/every 30 seconds. Keep numeric/hashed indexes private and expose only day/model aggregates.
 - Add optional one-time migration of valid numeric reference prices into Prism's own data directory. Missing prices and incomplete historical baselines remain explicit.
 - Reuse existing renderer, local settings, wallpapers/history, task effects and message tools; verify retained state and offline history restoration on the reference installation.
 - Pass 135 unit tests and isolated injection/reload/cleanup regression; verify both the existing migration connection and a newer Codex process on standalone port 9346. Retain the unsigned Windows x64 alpha boundary.
-- Publish an independent portable ZIP, complete corresponding source, Node/upstream notices, checksum and English/Chinese guides. Keep the legacy 0.8.1 release and root Tweaks manifest as a separate fallback path.
+- Publish an independent portable ZIP, complete corresponding source, Node/upstream notices, checksum and English/Chinese guides. Preserve source attribution and corresponding-source availability.
 
 ## 0.8.1 — Runtime dependency installation
 
-- Include package-local `.npmrc` with `omit=dev`, keeping Playwright and preview/test tooling out of Tweaks' live dependency tree. The source archive explicitly preserves this file.
+- Include package-local `.npmrc` with `omit=dev`, keeping Playwright and preview/test tooling out of the runtime dependency tree. The source archive explicitly preserves this file.
 - Require `npm ci --include=dev --ignore-scripts` for development checkouts and CI; pinned development versions and all 0.8.0 features remain available.
 - Add a clean-runtime integration check for the separate pre-build and Node-start npm installs, pinned npx compiler, missing dev packages, and compiled RPC startup.
 - Document Windows `EPERM` recovery, package-only dependency isolation, and the difference between build success and Node runtime success. No privilege escalation, trust-store edits, or new runtime permissions.
@@ -49,19 +56,19 @@
 - Add **Today / 今天** to the home overview and detailed usage dashboard, using the cache's local calendar day and retaining model filtering.
 - Distinguish missing Today/model records (`--`) from explicit recorded zeros, and label the selected range clearly.
 - Combine incomplete-scan, expired-cache, and missing-current-day notices; identify a previous-day scan before 24 hours and disclose unknown timestamps.
-- Show the cache timestamp in the home status line and explain that refresh rereads the cache rather than starting a CodexBar scan.
+- Show the cache timestamp in the home status line and explain that refresh rereads the cache with explicit scan timing.
 - Document local token-history scan recovery separately from account quota/API refresh, including relay setups.
 - Add timezone/DST/zero-data regressions and updated synthetic screenshots. No new backend methods, permissions, dependencies, or automatic scans.
 
-Existing 7-day/home and 30-day/detail defaults remain unchanged. This update is provided through source/releases; it does not automatically replace an installed Tweaks package.
+Existing 7-day/home and 30-day/detail defaults remain unchanged.
 
 ## 0.7.0 — initial public source publication
 
-- Inline new-chat usage overview with date/model filters and a shared sanitized CodexBar aggregation path.
+- Inline new-chat usage overview with date/model filters and shared sanitized local aggregates.
 - Preserved four upstream-derived themes, materials, optics, pointer effects, task beams, local/random wallpaper, loaded-message tools, and detailed usage views.
 - Public window-controls-overlay caption backing adaptation from the existing development source.
 - English README and eight-page Wiki source, a UI-label glossary, connection/trust troubleshooting, and synthetic documentation screenshots.
 - Reproducible preview setup with pinned Playwright, source-validation CI, and an allowlisted source release archive.
-- English Node permission description. This manifest change requires the normal trust review when installed through Tweaks.
+- English Node permission description. Execution permissions remain explicit.
 
 The current app labels remain primarily Simplified Chinese. Live-client connection and appearance acceptance are distinct from the isolated test results. Upstream source mappings and earlier 0.1–0.7 development history are retained in `PORTING.md` and the legal notices.

@@ -10,8 +10,8 @@ const result = (overrides = {}) => ({
   ...overrides,
 });
 
-test("reports a missing Node backend", async () => {
-  await assert.rejects(requestRandomWallpaper({category: "pc"}), /Node/);
+test("reports a disconnected Prism backend", async () => {
+  await assert.rejects(requestRandomWallpaper({category: "pc"}), /Prism 后台未连接/);
 });
 
 test("converts a valid RPC PNG response into a File", async () => {

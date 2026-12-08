@@ -1,6 +1,6 @@
 # Prism for Codex 0.9.0-alpha.4 — Standalone Windows preview
 
-This release supersedes alpha.1 as the recommended download and includes the locally developed alpha.2–alpha.4 improvements. **No Tweaks, CodexBar, separate Node installation, npm or Git is needed to run it.**
+This release supersedes alpha.1 as the recommended download and includes the locally developed alpha.2–alpha.4 improvements. **Prism includes its loader, runtime and collector in one portable application.**
 
 ## Download and start
 

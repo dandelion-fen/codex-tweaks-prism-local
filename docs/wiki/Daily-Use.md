@@ -1,12 +1,12 @@
-# Daily Use — Prism Standalone 0.9.0-alpha.4
+# Daily Use — Prism Standalone 0.9.0-alpha.5
 
 ## Start
 
-Open **Prism.exe**, or a shortcut pointing to the current extracted EXE. Leave Prism running while using its enhancements. No Tweaks, CodexBar, daily npm install or compilation is needed.
+Open **Prism.exe**, or a shortcut pointing to the current extracted EXE. Leave Prism running while using its enhancements. Prism includes the runtime and collector needed for daily use.
 
 If Codex is closed, Prism attempts to launch it with a local connection. If Codex is running without a usable connection, save work and fully quit Codex before using **连接 Codex**. An existing verified connection can be reused without restarting Codex.
 
-Check **0.9.0-alpha.4** and **已连接 Codex**. See [Standalone](Standalone.md) for all startup states.
+Check **0.9.0-alpha.5** and **已连接 Codex**. See [Standalone](Standalone.md) for all startup states.
 
 ## Use the controls
 
@@ -37,12 +37,6 @@ The toolbar's pause button controls visual treatment. The native control window'
 3. Point desktop, Start-menu and pinned shortcuts to the new EXE.
 4. Open it and verify the version in both the native window and statistics dialog.
 
-A new ZIP does not update an already-running process. Old **Codex + Prism** launchers can still invoke Tweaks; use the independent EXE for this release. Do not clear Codex browser storage; existing themes and wallpaper history are reused.
+A new ZIP does not update an already-running process. Use a shortcut to the current Prism EXE. Do not clear Codex browser storage; existing themes and wallpaper history are reused.
 
-The latest release is [alpha.4](https://github.com/dandelion-fen/codex-tweaks-prism-local/releases/tag/v0.9.0-alpha.4). There is no self-updater or automatic Windows login-startup installation.
-
-## Recovery and historical setup
-
-For connection, missing costs, old shortcuts or partial history, see [Troubleshooting](Troubleshooting.md) and [Usage Statistics](Usage-Statistics.md).
-
-The [0.8.1 Tweaks release](https://github.com/dandelion-fen/codex-tweaks-prism-local/releases/tag/v0.8.1) and [legacy installation guide](Installation.md) remain available for rollback. Exit standalone before starting the old loader.
+The latest release is [alpha.5](https://github.com/dandelion-fen/codex-tweaks-prism-local/releases/tag/v0.9.0-alpha.5). There is no self-updater or automatic Windows login-startup installation.

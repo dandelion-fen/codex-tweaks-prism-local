@@ -58,10 +58,10 @@ export function createHomeUsage({ loadSnapshot, onOpenDetails, document: doc = g
   const header = node("header", "pl-home-usage-header");
   const title = node("div", "pl-home-usage-title");
   title.append(createElement(BarChart3, { width: 17, height: 17, "aria-hidden": "true" }),
-    node("h2", "", "用量概览"), node("span", "pl-home-usage-brand", "PRISM / POWERTOOLS"));
+    node("h2", "", "用量概览"), node("span", "pl-home-usage-brand", "PRISM"));
   const actions = node("div", "pl-home-usage-actions");
   const refreshButton = iconButton(RefreshCw, "刷新首页用量", () => void refresh());
-  refreshButton.title = "重新读取 CodexBar 本地缓存，不会启动用量扫描";
+  refreshButton.title = "重新读取 Prism 本地缓存，不会启动用量扫描";
   actions.append(refreshButton);
   if (typeof onOpenDetails === "function") {
     actions.append(iconButton(Maximize2, "打开详细用量统计", () => onOpenDetails()));
@@ -80,7 +80,7 @@ export function createHomeUsage({ loadSnapshot, onOpenDetails, document: doc = g
   message.setAttribute("role", "status");
   const body = node("div", "pl-home-usage-body");
   const cacheHelp = node("p", "pl-home-usage-note pl-home-usage-cache-help",
-    "请先在 CodexBar 更新本地用量，再刷新此面板。面板刷新只读取缓存，不会启动扫描。");
+    "请检查 Prism 的本地统计数据后再刷新此面板。面板刷新只读取缓存，不会启动扫描。");
   cacheHelp.hidden = true;
   element.append(header, filters, message, cacheHelp, body);
 
@@ -202,9 +202,9 @@ export function createHomeUsage({ loadSnapshot, onOpenDetails, document: doc = g
   }
   function render() {
     const native = snapshot?.collectedBy === "prism-native";
-    refreshButton.title = native ? "立即扫描本机 Codex 日志并更新统计" : "重新读取 CodexBar 本地缓存，不会启动用量扫描";
+    refreshButton.title = native ? "立即扫描本机 Codex 日志并更新统计" : "重新读取 Prism 本地缓存，不会启动用量扫描";
     cacheHelp.textContent = native ? "Prism 会自动继续扫描本地用量；点击刷新可立即重试，无需启动其他统计软件。"
-      : "请先在 CodexBar 更新本地用量，再刷新此面板。面板刷新只读取缓存，不会启动扫描。";
+      : "请检查 Prism 的本地统计数据后再刷新此面板。面板刷新只读取缓存，不会启动扫描。";
     if (disposed) return;
     element.setAttribute("aria-busy", String(loading));
     refreshButton.disabled = loading;

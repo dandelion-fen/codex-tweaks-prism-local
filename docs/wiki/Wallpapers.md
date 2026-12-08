@@ -2,7 +2,7 @@
 
 Prism integrates **[栗次元 / Alcy](https://t.alcy.cc/)** for user-requested random static wallpapers. You can also use your own local image. Alcy is a separate third-party image service; it is not an OpenAI or Prism account service, and it requires no API key in Prism.
 
-The controls and limits below are shared by the **standalone 0.9.0-alpha.4** renderer and **legacy 0.8.1** package. Standalone uses Prism's own background process; it does not require Tweaks or CodexBar. The owner-supplied live image below was captured in the older 0.8.1 setup; its adjacent usage view uses a partial legacy cache.
+Prism saves successful random downloads locally so you can browse and restore previous pictures. The image below shows the current Prism history controls using generated sample pictures.
 
 ## Randomize or browse previous images
 
@@ -19,9 +19,9 @@ Starting in **Prism 0.8.0**, the toolbar random button has two interactions:
 
 Hover opens a compact expansion panel near the button. The floating toolbar is usually near the bottom edge, so the panel opens above it when there is space. Move into the panel to inspect the thumbnails. You can also open **Appearance → Background / 背景 → Random records / 随机记录**.
 
-![Live Windows Codex screenshot with expanded Alcy wallpaper history and a selected thumbnail](../images/windows-live-wallpaper-history.png)
+![Prism wallpaper history with generated example pictures](../images/wallpaper-history.png)
 
-*Owner-provided live Windows screenshot: **随机壁纸记录** shows saved thumbnails, timestamps, the current-image marker, and the **栗次元 · t.alcy.cc** credit. The artwork shown in the wallpaper and thumbnails retains its original rights. The adjacent usage overview has **7 days** selected and an incomplete-cache warning; its values are partial cache totals, with reference costs.*
+*Isolated Prism preview with generated pictures and synthetic usage. Saved thumbnails can restore previous pictures offline.*
 
 The panel shows a thumbnail, name, saved time, and current-image marker. The newest successful random result is first. Repeated identical image bytes are deduplicated. Selecting a record changes the wallpaper; it does not download a new random result or replace your saved original local picture.
 
@@ -63,6 +63,6 @@ The service credit links to **[t.alcy.cc](https://t.alcy.cc/)** in both the back
 
 ## If something goes wrong
 
-If a new download fails, keep using the current wallpaper or choose a locally cached record. In standalone mode, check the Prism connection and current Codex origin/profile. In legacy mode, update the **installed** Prism package to at least 0.8.0 and complete one successful random change; opening GitHub does not update Tweaks' installed copy. Review renewed Node authorization through the normal Tweaks prompt when using that legacy path.
+If a new download fails, keep using the current wallpaper or choose a locally cached record. In standalone mode, check the Prism connection and current Codex origin/profile.
 
 Direct-file preview can browse/restore records already in that file context but cannot download a new random image; use HTTP preview or the authorized live Codex package. Preview and Codex do not share history. See [Installation](Installation.md) and [Troubleshooting](Troubleshooting.md).

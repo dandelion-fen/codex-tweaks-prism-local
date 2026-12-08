@@ -1,6 +1,6 @@
 {
   "name": "ct-prism-local",
-  "version": "0.9.0-alpha.4",
+  "version": "0.9.0-alpha.5",
   "private": true,
   "description": "Prism Standalone for Codex: native Windows dashboard, themes, Alcy wallpaper history, local token collection and official reference costs.",
   "type": "module",
@@ -44,7 +44,7 @@
     "packageDependencies": {},
     "permissions": {
       "node": {
-        "reason": "Reads only the fixed CodexBar aggregate and model-price caches under LOCALAPPDATA to return daily/model token totals and reference prices. On a user-requested random wallpaper change, downloads metadata and static images from HTTPS t.alcy.cc; the service sees the request and IP address. No chat, credentials, account data, or local images are uploaded. Validated pictures and thumbnails are stored locally in IndexedDB with bounded random-image history and a separate original-local-image backup; history browsing/restoration is offline. No cache writes or chat-log scans. Node authorization itself grants full code execution as the current user."
+        "reason": "Reads only fixed local aggregate and model-price caches under LOCALAPPDATA to return daily/model token totals and reference estimates through the compatibility entrypoint. User-requested wallpaper changes download validated static pictures from HTTPS t.alcy.cc; the service sees the request and IP address. Chat, credentials, account data and local pictures are not uploaded. Images and thumbnails are stored locally in bounded IndexedDB history; browsing/restoration is offline. This entrypoint does not write aggregate caches or scan chat logs. Native Node code executes as the current user."
       }
     }
   },

@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Report a reproducible Prism or Tweaks integration issue
+about: Report a reproducible Prism issue
 title: ''
 labels: bug
 ---
@@ -9,11 +9,9 @@ labels: bug
 
 - OS:
 - Codex version:
-- Codex Tweaks version:
 - Prism version / installed source:
-- Tweaks Overview says Connected to Codex: yes / no
-- Current Node revision authorized: yes / no
-- Other appearance packages enabled:
+- Prism window says Connected to Codex: yes / no
+- Downloaded portable build or source build:
 
 ## Steps and expected result
 

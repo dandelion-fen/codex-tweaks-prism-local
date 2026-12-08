@@ -1,6 +1,6 @@
-# Standalone 0.9.0-alpha.4 validation — 2026-12-08
+# Standalone 0.9.0-alpha.5 validation — 2026-12-08
 
-The main branch, metadata, guides and current portable folder use **0.9.0-alpha.4**, the independent Windows x64 release. Older tags remain for rollback.
+The current publication uses **0.9.0-alpha.5**, with Prism-focused documentation and application messages. Functional acceptance below was established on alpha.4; alpha.5 retains that implementation and repeats automated checks.
 
 ## Passed checks
 
@@ -13,9 +13,9 @@ The main branch, metadata, guides and current portable folder use **0.9.0-alpha.
 
 ## Actual reference installation
 
-Reference host: **Windows x64, Codex 26.1201.5006.0**. Initial standalone migration and a later newer Codex process were verified on Prism's own **127.0.0.1:9346** listener with Tweaks/CodexBar stopped. The connector checks listener ownership and rejects non-loopback connections.
+Reference host: **Windows x64, Codex 26.1201.5006.0**. Initial standalone migration and a later newer Codex process were verified on Prism's own **127.0.0.1:9346** listener with Prism's own loader and collector active. The connector checks listener ownership and rejects non-loopback connections.
 
-The December 8 follow-up found that a desktop link had been updated while a Start-menu link still launched alpha.2. After the user exited that instance, **alpha.4 was started and its actual injected renderer verified**. Prism's usage dialog reported alpha.4 and displayed an official source/date, a numeric estimate and historical daily cost rows. The live check read only Prism widget metadata/booleans, not chat bodies or private amounts for publication.
+The December 8 follow-up found that a desktop link had been updated while a Start-menu link still launched alpha.2. After the user exited that instance, **the alpha.4 reference renderer was verified**. Its usage dialog reported alpha.4 and displayed an official source/date, a numeric estimate and historical daily cost rows. The live check read only Prism widget metadata/booleans, not chat bodies or private amounts for publication.
 
 Existing settings and wallpaper storage were retained. An earlier live standalone check restored a cached wallpaper selection with **zero requests to Alcy**. That is a historical acceptance check; this publication did not download a new wallpaper or export private pictures.
 

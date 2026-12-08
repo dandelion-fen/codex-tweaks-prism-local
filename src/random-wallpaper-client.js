@@ -20,7 +20,7 @@ export async function requestRandomWallpaper({ node, source, category, signal })
     });
     const pending = source ? source({category, signal: controller.signal}) : node?.invoke
       ? node.invoke("wallpaper.random", {category, requestId})
-      : Promise.reject(new Error("请在 Codex Tweaks 编译并授权本包的 Node 后端后再试。"));
+      : Promise.reject(new Error("Prism 后台未连接，请检查连接状态后再试。"));
     const deadline = new Promise((_, reject) => {
       timer = setTimeout(() => { cancel(); reject(new Error("下载超时，当前背景已保留。")); }, 30000);
     });

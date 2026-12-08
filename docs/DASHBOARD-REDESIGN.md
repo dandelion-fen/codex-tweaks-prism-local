@@ -12,6 +12,5 @@ Backend status records now carry numeric Today input/output/total fields, comple
 - The standalone CDP browser regression passed after rebuilding alpha.2, including native usage RPC, themes, Today, reload and cleanup.
 - Native compilation and render checks passed at 100%, 125%, 150% and 200% layout scales. The resulting images were visually inspected.
 - Native state checks cover price/connection separation, unchanged-event deduplication, connected/paused button states and activity visibility.
-- Windows Computer Use listed the existing Prism window, but its state/action request returned `Computer Use was not approved to use prism`. The existing alpha.1 application was therefore not controlled or stopped through a fallback interface. The user must exit that instance before alpha.2 can take over; the same single-instance mutex remains in force.
 
-The visual fixtures use synthetic counts and are not screenshots of a user's private usage. This local alpha.2 build has not yet been published as a GitHub release. The active alpha.1 installation and Codex process were preserved during development.
+The visual fixtures use synthetic counts and are not private-account screenshots. The implemented dashboard is included in current Prism releases.

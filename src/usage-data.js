@@ -18,7 +18,7 @@ function fetchedTime(value) {
 
 export function emptyUsageSnapshot(status, reason, { fetchedAt } = {}) {
   return {
-    schemaVersion: 1, source: "CodexBar local cache", fetchedAt: fetchedTime(fetchedAt),
+    schemaVersion: 1, source: "Prism local aggregate", fetchedAt: fetchedTime(fetchedAt),
     scannedAt: null, pricingFetchedAt: null, timezone: null, incomplete: false,
     status, reason, costBasis: "unavailable", days: [],
     capabilities: { requests: false, ttft: false, speed: false, quota: false },
@@ -53,7 +53,7 @@ function estimateCost(model, input, cached, output, pricing) {
 export function parseCodexBarCache(cache, { pricing = null, fetchedAt } = {}) {
   const result = emptyUsageSnapshot("ready", undefined, { fetchedAt });
   if (!record(cache) || cache.codex_cache_schema_version !== 6 || !record(cache.days)) {
-    return emptyUsageSnapshot("error", "不支持的 CodexBar 用量缓存格式。", { fetchedAt });
+    return emptyUsageSnapshot("error", "不支持的本地用量缓存格式。", { fetchedAt });
   }
   const entries = Object.entries(cache.days);
   if (entries.length > MAX_DAYS) return emptyUsageSnapshot("error", "用量缓存日期数量超过安全上限。", { fetchedAt });

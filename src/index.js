@@ -100,7 +100,7 @@ export function activate({ api, onCleanup, node, usageSource, wallpaperSource } 
     currentId: () => wallpaper?.historyId, isBusy: () => busy});
   const loadUsageSnapshot = usageSource?.loadSnapshot || (() => node?.invoke
       ? node.invoke("usage.snapshot")
-      : emptyUsageSnapshot("unavailable", "统计后端未连接。请在 Codex Tweaks 中编译本包，并通过正常提示授权本版本的 Node 后端。"));
+      : emptyUsageSnapshot("unavailable", "Prism 统计后台未连接，请检查程序连接状态后重试。"));
   const usageDashboard = createUsageDashboard({
     root,
     loadSnapshot: loadUsageSnapshot,
@@ -553,7 +553,7 @@ export function activate({ api, onCleanup, node, usageSource, wallpaperSource } 
     title.append(createElement(Sparkles, {width: 22, height: 22}), brandText);
     const close = iconButton(X, "关闭外观设置", closeDialog);
     head.append(title, close);
-    conflictNode = element("div", "pl-conflict", "检测到旧背景包。请在 Codex Tweaks 中停用 ct-custom-background；新包已暂停视觉效果，旧配置不会被删除。");
+    conflictNode = element("div", "pl-conflict", "检测到其他背景层。Prism 已暂停视觉效果，请关闭冲突背景层后恢复。现有配置已保留。");
     conflictNode.setAttribute("role", "status");
     const tabs = element("div", "pl-tabs"); tabs.setAttribute("role", "tablist"); tabs.setAttribute("aria-label", "外观设置分类");
     const content = element("div", "pl-content"); content.id = "pl-settings-content"; content.setAttribute("role", "tabpanel");

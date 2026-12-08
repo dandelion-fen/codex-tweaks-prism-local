@@ -1,19 +1,19 @@
-# Install Prism Standalone 0.9.0-alpha.4
+# Install Prism Standalone 0.9.0-alpha.5
 
-**Windows x64 preview. Codex is the only external application required.** Prism includes its own runtime, loader, tray app and native statistics collector. No Tweaks, CodexBar, npm or Git is required to use it.
+**Windows x64 preview. Codex is the only external application required.** Prism includes its own runtime, loader, tray app and native statistics collector. Open the extracted EXE; the runtime is included.
 
 ## 1. Download and extract
 
-Open the [alpha.4 release](https://github.com/dandelion-fen/codex-tweaks-prism-local/releases/tag/v0.9.0-alpha.4) and download:
+Open the [alpha.5 release](https://github.com/dandelion-fen/codex-tweaks-prism-local/releases/tag/v0.9.0-alpha.5) and download:
 
-- **Prism-Standalone-0.9.0-alpha.4-win-x64.zip** — runnable folder, runtime, English/Chinese guides, legal notices and corresponding source.
-- **Prism-Standalone-0.9.0-alpha.4-win-x64.zip.sha256** — checksum for that ZIP.
+- **Prism-Standalone-0.9.0-alpha.5-win-x64.zip** — runnable folder, runtime, English/Chinese guides, legal notices and corresponding source.
+- **Prism-Standalone-0.9.0-alpha.5-win-x64.zip.sha256** — checksum for that ZIP.
 
-Extract the entire ZIP into a permanent folder. Keep **Prism.exe**, **app/** and **runtime/** together. Do not run it inside the ZIP or import it into Tweaks.
+Extract the entire ZIP into a permanent folder. Keep **Prism.exe**, **app/** and **runtime/** together. Run it from the extracted folder.
 
 ## 2. Stop an old loader
 
-Exit older Prism through **退出 Prism**. The window X only hides it in the tray. If migrating from Tweaks, exit Tweaks through its tray too; CodexBar can be closed. Keep existing settings and original pictures. Do not clear Codex browser storage.
+Exit older Prism through **退出 Prism**. The window X only hides it in the tray. Keep existing settings and original pictures. Do not clear Codex browser storage.
 
 ## 3. Start and connect
 
@@ -24,12 +24,12 @@ Open the extracted **Prism.exe**.
 | Codex is fully closed | Open Prism.exe | Prism attempts to launch Codex with its own local connection |
 | Codex has a verified local connection | Click **连接 Codex / 重新连接** | The Prism controls appear |
 | Codex is running without a local connection | Save work, quit Codex fully, then click **连接 Codex** | Codex starts with a usable connection |
-| Tweaks or an older Prism is running | Exit it completely first | A single independent loader can take over |
+| An older Prism instance is running | Exit it completely first | A single independent loader can take over |
 | Port ownership/address check fails | Resolve the specific conflict | Prism refuses an unverified connection |
 
-New launches use **127.0.0.1:9346**. An existing **9335** connection is reused only after checking listener ownership and stopping Tweaks. Prism does not force-close your active chat.
+New launches use **127.0.0.1:9346**. An existing **9335** connection is reused only after checking listener ownership. Prism does not force-close your active chat.
 
-Confirm **0.9.0-alpha.4**, **已连接 Codex**, and working palette/chart/shuffle buttons in Codex.
+Confirm **0.9.0-alpha.5**, **已连接 Codex**, and working palette/chart/shuffle buttons in Codex.
 
 ![Current control center](../images/standalone-control-center.png)
 
@@ -56,7 +56,7 @@ Prism scans token-count/model metadata under **CODEX_HOME/sessions** and **archi
 
 Open **Prism 用量统计** in Codex. Choose Today/7/30/90/all dates and a model. **每日用量与参考费用** shows recorded dates newest first; **较早记录** opens earlier pages after 30 dates. The homepage overview also has Today/7/30/all filters.
 
-The bundled official **Standard / short-context** price snapshot was verified **2026-12-08** for **gpt-6.2-astra, gpt-6.2-sol, gpt-6-astra, gpt-6.1-sol, gpt-5.6-sol and gpt-5.5**. It is used before old local rates, without an API key, network price fetch or CodexBar installation. The detailed panel displays its build version, source link and price date.
+The bundled official **Standard / short-context** price snapshot was verified **2026-12-08** for **gpt-6.2-astra, gpt-6.2-sol, gpt-6-astra, gpt-6.1-sol, gpt-5.6-sol and gpt-5.5**. It is used before old local rates, without an API key or network price fetch. The detailed panel displays its build version, source link and price date.
 
 ![Daily costs and pricing source](../images/standalone-history-costs.png)
 
@@ -86,9 +86,9 @@ Appearance/settings and pictures use the existing Codex browser storage. Preview
 3. Update **every** desktop, Start-menu and pinned shortcut to that EXE.
 4. Check the control window **and usage dialog** report the new version.
 
-Downloading/extracting a new version cannot replace an already-running old instance. A legacy **Codex + Prism** shortcut may still invoke Tweaks; retarget it to the independent EXE if using standalone. Keep older folders/settings until the new version works.
+Downloading/extracting a new version cannot replace an already-running Prism instance. Update every shortcut to the new EXE and keep settings until the new version works.
 
-To remove Prism, exit it and remove only the extracted program folder. Data/settings are separate. For rollback, exit standalone before using the [legacy 0.8.1 release](Installation.md).
+To remove Prism, exit it and remove only the extracted program folder. Data/settings are separate.
 
 ## Troubleshooting
 
@@ -97,13 +97,13 @@ To remove Prism, exit it and remove only the extracted program folder. Data/sett
 | Missing runtime files | Extract the whole ZIP and keep the three components together |
 | Still seeing an old version | Exit to release the single-instance lock; fix Start-menu/pinned shortcuts |
 | No Codex installation | Open/install Codex for the same Windows user |
-| No usable connection | Stop Tweaks; if necessary save work and fully quit Codex before reconnecting |
+| No usable connection | Save work and fully quit Codex before reconnecting |
 | Connected but no controls | Confirm the loaded version and another loader is not active |
 | Today is absent | Refresh and choose all models; Codex must have persisted usage events |
-| Historical cost shows **--** | Verify alpha.4; known official costs should remain visible while unpriced IDs are listed |
+| Historical cost shows **--** | Verify the current Prism version; known official costs should remain visible while unpriced IDs are listed |
 | History is incomplete | Let pending scans continue; missing cumulative baselines cannot be guessed |
 | Old pictures are missing | Confirm the same Codex origin/profile; do not clear browser data |
 
 ## Validation boundary
 
-Reference: Windows x64, Codex **26.1201.5006.0**. Alpha.4 was loaded on the actual **9346** connection and displayed an estimate and historical daily costs. **138 unit tests**, isolated RPC/injection/reload/cleanup, historical-cost/Today/home/detail regressions and native 100/125/150/200% layouts passed. See [validation](https://github.com/dandelion-fen/codex-tweaks-prism-local/blob/main/docs/STANDALONE-VALIDATION.md). This remains an unsigned alpha, not validation of every host/platform.
+Reference: Windows x64, Codex **26.1201.5006.0**. The alpha.4 reference build was loaded on the actual **9346** connection and displayed an estimate and historical daily costs. **138 unit tests**, isolated RPC/injection/reload/cleanup, historical-cost/Today/home/detail regressions and native 100/125/150/200% layouts passed. See [validation](https://github.com/dandelion-fen/codex-tweaks-prism-local/blob/main/docs/STANDALONE-VALIDATION.md). This remains an unsigned alpha, not validation of every host/platform.

@@ -41,7 +41,7 @@ async function readFixedJson(root, parts, limit, signal) {
 export async function readUsageSnapshot({ localAppData = process.env.LOCALAPPDATA, signal } = {}) {
   checkAbort(signal);
   if (typeof localAppData !== "string" || !path.isAbsolute(localAppData)) {
-    return emptyUsageSnapshot("unavailable", "未找到 CodexBar 本地用量缓存目录。");
+    return emptyUsageSnapshot("unavailable", "未找到本地用量汇总目录。");
   }
   const root = path.resolve(localAppData);
   let cache;
@@ -50,8 +50,8 @@ export async function readUsageSnapshot({ localAppData = process.env.LOCALAPPDAT
   } catch (error) {
     checkAbort(signal);
     return error.code === "ENOENT"
-      ? emptyUsageSnapshot("unavailable", "尚未找到 CodexBar 的用量缓存，请先在 CodexBar 刷新用量。")
-      : emptyUsageSnapshot("error", "无法安全读取 CodexBar 用量缓存，请稍后重试。");
+      ? emptyUsageSnapshot("unavailable", "尚未找到可用的本地用量汇总。")
+      : emptyUsageSnapshot("error", "无法读取本地用量汇总，请稍后重试。");
   }
   let pricing = null;
   try {

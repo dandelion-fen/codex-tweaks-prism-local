@@ -77,7 +77,7 @@ export function describeUsageCache(snapshot, now = new Date()) {
   else if (!scannedToday) notices.push("缓存尚未更新至今天。");
   if (!hasToday) notices.push("缓存尚无今日用量记录，不代表今天未使用。");
   return { state: notices.length ? "warning" : "normal", message: notices.join(" ") ||
-    (snapshot.collectedBy === "prism-native" ? "Prism 内置采集 · 本机日志 · 自动更新" : "CodexBar 本地缓存 · 只读") };
+    (snapshot.collectedBy === "prism-native" ? "Prism 内置采集 · 本机日志 · 自动更新" : "Prism 本地缓存 · 只读") };
 }
 
 export function shiftDay(value, amount) {

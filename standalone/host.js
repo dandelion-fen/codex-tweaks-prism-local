@@ -48,7 +48,7 @@ async function prepareConnection() {
       catch { reject(new Error('Windows 连接器未返回有效状态。')); }
     });
   });
-  if (!result.ok) throw new Error(result.message || '请先退出 Codex Tweaks，再由 Prism 打开 Codex。');
+  if (!result.ok) throw new Error(result.message || '连接未完成，请检查 Prism 与 Codex 的运行状态。');
   const url = new URL(result.endpoint);
   if (url.protocol !== 'http:' || url.hostname !== '127.0.0.1' || !['9335', '9346'].includes(url.port)) throw new Error('连接器返回了无效端口。');
   endpoint = url.origin;
@@ -72,7 +72,7 @@ async function poll() {
       sessions.set(target.id, session);
       status('connected', 'Prism 已连接 Codex：主题、壁纸、会话工具与内置统计可用。');
     }
-  } catch { if (!sessions.size) status('waiting', '等待 Codex 连接；若旧版 Prism 仍在运行，请先退出 Codex Tweaks。'); }
+  } catch { if (!sessions.size) status('waiting', '等待 Codex 连接；请确认本机连接可用后点击重新连接。'); }
   finally { polling = false; }
 }
 async function disconnect() {
@@ -101,7 +101,7 @@ async function main() {
   if (process.argv.includes('--scan')) { await scan(); return; }
   status('prices', `已内置官方标准参考价（${OFFICIAL_PRICE_DATE} 核对），历史用量同步估算。`);
   assets = { javascript: await readFile(path.join(root, 'renderer.js'), 'utf8'), css: await readFile(path.join(root, 'renderer.css'), 'utf8') };
-  status('starting', 'Prism 独立版启动；本地采集不依赖 CodexBar。');
+  status('starting', 'Prism 已启动，正在准备本地采集与连接。');
   const pollTimer = setInterval(() => void poll(), 2500);
   const scanTimer = setInterval(() => void scan(), 30000);
   const input = createInterface({ input: process.stdin });

@@ -1,14 +1,19 @@
-# Feature Audit
+# Prism Feature Audit
 
-Prism for Codex is an independent Codex Tweaks API v3 port. It shares upstream palettes, selected materials, optics mathematics, and motion vocabulary; it is not a full Antigravity feature transplant.
+Prism is an independent Windows application for the Codex desktop workspace. It supplies its own loader, native dashboard, runtime and local token collector.
 
-The English [feature matrix](docs/wiki/Features.md) describes the implemented surface and limits. [Usage Statistics](docs/wiki/Usage-Statistics.md) explains the independent CodexBar adapter. [PORTING.md](PORTING.md) maps upstream files to the port and records modification history.
+The [feature matrix](docs/wiki/Features.md) documents themes, materials, optical/task effects, wallpaper history, conversation tools and statistics. The [statistics guide](docs/wiki/Usage-Statistics.md) explains recorded token events, historical daily costs and bundled official reference prices.
 
-## Outstanding acceptance work
+## Current acceptance
 
-- A user screenshot confirms an earlier usage dashboard rendered in live Codex. Verify the current Today/cache-status and wallpaper-history controls after installing 0.8.0; source/browser checks do not confirm that the installed copy updated.
-- Check host selectors, all themes, composer/sidebar placement, window resizing, scroll clipping, and reduced-motion behavior against that live version.
-- Keep timing, context, request count, and quota fields unavailable until a reliable source is implemented.
-- Revisit macOS statistics discovery before claiming macOS production support.
+The reference Windows installation loaded the implemented Prism renderer and displayed numeric historical costs. Unit, browser and native layout checks are recorded in [validation](docs/STANDALONE-VALIDATION.md).
 
-The isolated preview and regression suites do not replace these live-client checks.
+## Remaining boundaries
+
+- Validate new Codex versions and other platforms separately.
+- Keep request timing, quota and other unsupported metrics explicitly unavailable.
+- Disclose incomplete cumulative baselines and unpriced model IDs.
+- Preserve reduced-motion behavior, narrow layouts and cleanup.
+- Maintain copyright notices and complete corresponding source.
+
+Isolated previews use synthetic data and do not replace actual installation checks.

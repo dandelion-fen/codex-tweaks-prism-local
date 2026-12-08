@@ -1,1 +1,1 @@
-Prism **0.9.0-alpha.4 standalone** · Windows x64 preview · GPL-3.0-only. [Install](Standalone) · [Home](Home) · [Help](Troubleshooting). Historical 0.8.1 remains a rollback option. Images label synthetic/live/upstream provenance; wallpaper rights remain separate.
+Prism **0.9.0-alpha.5** · Windows x64 preview · GPL-3.0-only. [Install](Installation) · [Home](Home) · [Help](Troubleshooting). Images label their provenance; wallpaper rights remain separate.

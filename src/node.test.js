@@ -10,7 +10,8 @@ test("API v3 manifest declares the Node entry and its concrete permission togeth
   assert.equal(manifest.codexTweaks.apiVersion, 3);
   assert.equal(manifest.codexTweaks.entrypoints.renderer, "src/index.js");
   assert.equal(manifest.codexTweaks.entrypoints.node, "src/node.js");
-  assert.match(manifest.codexTweaks.permissions.node.reason, /CodexBar/);
+  assert.match(manifest.codexTweaks.permissions.node.reason, /fixed local aggregate/);
+  assert.match(manifest.codexTweaks.permissions.node.reason, /executes as the current user/);
   assert(manifest.codexTweaks.permissions.node.reason.length <= 1000);
 });
 

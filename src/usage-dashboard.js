@@ -1,4 +1,4 @@
-/* Agy-inspired usage overview for sanitized CodexBar aggregates.
+/* Prism usage overview for sanitized local aggregates.
  * Modified 2026-12-06: Today filter and honest stale/incomplete-cache guidance. */
 import "./usage-dashboard.css";
 import { createElement, BarChart3, Layers, Database, DollarSign, RefreshCw, Upload, X } from "lucide";
@@ -221,10 +221,10 @@ export function createUsageDashboard({ root, loadSnapshot, importSnapshot, onClo
         `${summary.missingCost ? summary.pricedRows ? "仅含已知部分，缺价用量未计入。" : "所选用量缺少参考价格。" : ""}${COST_NOTE}`, DollarSign));
     body.append(metrics);
     if (snapshot.officialPriceDate) body.append(renderPricing(summary));
-    refreshButton.title = snapshot.collectedBy === "prism-native" ? "立即扫描本机 Codex 日志并更新统计" : "重新读取 CodexBar 本地缓存，不会启动用量扫描";
+    refreshButton.title = snapshot.collectedBy === "prism-native" ? "立即扫描本机 Codex 日志并更新统计" : "重新读取 Prism 本地缓存，不会启动用量扫描";
     if (describeUsageCache(snapshot).state === "warning") body.append(element("p", "pl-usage-range-empty pl-usage-cache-help",
       snapshot.collectedBy === "prism-native" ? "Prism 会自动继续扫描本地用量；刷新可立即重试，无需启动其他统计软件。"
-        : "请先在 CodexBar 更新本地用量，再刷新此面板。面板刷新仅重新读取缓存，不会启动扫描。"));
+        : "请检查 Prism 的本地统计数据后再刷新此面板。面板刷新仅重新读取缓存，不会启动扫描。"));
     if (range === "all" && allStart < earliest) body.append(element("p", "pl-usage-range-empty", `历史跨度较长，仅展示最近 ${MAX_DAYS} 天。`));
     if (!summary.rows) {
       const empty = element("p", "pl-usage-range-empty", uncollectedToday
@@ -279,7 +279,7 @@ export function createUsageDashboard({ root, loadSnapshot, importSnapshot, onClo
     panel.setAttribute("aria-modal", "true"); panel.setAttribute("aria-label", "Prism 用量统计");
     const header = element("header", "pl-usage-header");
     const title = element("div", "pl-usage-title");
-    title.append(createElement(BarChart3, { width: 22, height: 22, "aria-hidden": "true" }), element("h2", "", "用量统计"), element("span", "pl-usage-brand", "PRISM / POWERTOOLS"));
+    title.append(createElement(BarChart3, { width: 22, height: 22, "aria-hidden": "true" }), element("h2", "", "用量统计"), element("span", "pl-usage-brand", "PRISM"));
     if (globalThis.__prismStandalone?.version) title.append(element('span', 'pl-usage-build', globalThis.__prismStandalone.version));
     const actions = element("div", "pl-usage-actions");
     if (typeof importSnapshot === "function") {
@@ -293,7 +293,7 @@ export function createUsageDashboard({ root, loadSnapshot, importSnapshot, onClo
       actions.append(importButton, fileInput);
     }
     refreshButton = iconButton(RefreshCw, "刷新用量统计", () => void refresh());
-    refreshButton.title = "重新读取 CodexBar 本地缓存，不会启动用量扫描";
+    refreshButton.title = "重新读取 Prism 本地缓存，不会启动用量扫描";
     const closeButton = iconButton(X, "关闭用量统计", close);
     actions.append(refreshButton, closeButton); header.append(title, actions);
     const filters = element("div", "pl-usage-filters");

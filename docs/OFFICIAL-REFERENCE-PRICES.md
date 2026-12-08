@@ -1,6 +1,6 @@
 # Official Standard reference prices — 0.9.0-alpha.4
 
-The December 8, 2026 investigation found a deployed-version mismatch: the desktop shortcut pointed to alpha.3 while the Start-menu Prism shortcut still pointed to alpha.2. A separate legacy Codex + Prism shortcut invoked the Tweaks launcher. The running alpha.2 host therefore retained the pre-fix all-or-nothing cost display.
+The December 8, 2026 investigation found a deployed-version mismatch: the desktop shortcut pointed to alpha.3 while the Start-menu Prism shortcut still pointed to alpha.2. The running alpha.2 host therefore retained the pre-fix all-or-nothing cost display.
 
 The native collector now resolves six exact model IDs against an embedded verified price snapshot before consulting an optional existing local catalog. No network request, API key, account setting or additional app is involved. Existing `pricing.json` remains intact. Unknown IDs, including `codex-auto-review`, are not silently mapped to another model or counted as free. Shared views preserve known subtotals and list unpriced models. The usage dialog now shows its actual loaded build version and the price verification date.
 
@@ -23,4 +23,4 @@ Regressions cover historical calculations without a local catalog, official prec
 
 ## Local verification
 
-After the user exited alpha.2, alpha.4 was started and verified against the actual Codex page on the loopback connection. Its own usage dialog reported alpha.4, displayed an official source/date, a numeric estimate and historical daily cost rows. The verification read only Prism's widget metadata/booleans and did not copy chat text or private usage amounts into the repository. Shared tests (126), standalone tests (12), historical-cost and legacy usage browser regressions, standalone RPC/injection/reload/cleanup and native layout/state checks passed. The local build has not been published as a GitHub release.
+After the user exited alpha.2, alpha.4 was started and verified against the actual Codex page on the loopback connection. Its own usage dialog reported alpha.4, displayed an official source/date, a numeric estimate and historical daily cost rows. The verification read only Prism's widget metadata/booleans and did not copy chat text or private usage amounts into the repository. Shared tests (126), standalone tests (12), historical-cost and detailed-usage browser regressions, standalone RPC/injection/reload/cleanup and native layout/state checks passed. The reference build and its publication are recorded in the release history.

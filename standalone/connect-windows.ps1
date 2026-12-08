@@ -5,7 +5,7 @@ $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
 try {
     if (Get-Process -Name 'CodexTweaks.Windows','codex-tweaks-backend' -ErrorAction SilentlyContinue) {
-        throw '请先从托盘退出 Codex Tweaks，再点击 Prism 的“启动 / 连接”。无需卸载旧包。'
+        throw '本机连接正由另一个界面加载器使用。请先退出该加载器，再点击 Prism 的“连接 Codex”。'
     }
     $prismPackage = Get-AppxPackage -Name 'OpenAI.Codex' | Sort-Object Version -Descending | Select-Object -First 1
     if (-not $prismPackage) { throw '未找到当前用户安装的 Codex 桌面版。' }

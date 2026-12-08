@@ -1,6 +1,6 @@
 # Using Prism
 
-New standalone installation? Start with [Standalone](Standalone.md). The separate [legacy 0.8.1 installation](Installation.md) remains available. See [Daily Use](Daily-Use.md) for each startup path. Once Prism is loaded, the renderer controls below are shared and settings save automatically as you change them.
+Start with [Installation](Installation.md), then [Daily Use](Daily-Use.md). Once Prism is connected, the controls below customize the workspace and settings save automatically.
 
 **Panel navigation:** choose a tab on the left, then scroll **inside the middle settings column** to reach controls below the visible area. The appearance, background-layout, message-export, and configuration sections can extend beyond the first screen.
 
@@ -75,7 +75,7 @@ Random wallpapers come from **[栗次元 / Alcy (t.alcy.cc)](https://t.alcy.cc/)
 
 Cancel stops the current request. A failed, cancelled, or invalid image does not replace the current wallpaper. The first random replacement preserves the previous local picture; use **Restore local image / 恢复本地图片** to return to it. More random requests do not overwrite that preserved local copy. Removing the current image also does not erase the separate restore-local copy.
 
-Random images use Prism's standalone backend, the authorized Node backend in the legacy Tweaks package, or the HTTP preview backend. Direct-file preview supports local pictures but not new random downloads. See [Privacy and Permissions](Privacy-and-Permissions.md) for the remote service and image rights.
+Random images use Prism's background service. Direct-file preview supports local pictures but not new random downloads. See [Privacy and Permissions](Privacy-and-Permissions.md) for the remote service and image rights.
 
 ## Task lighting
 
@@ -104,7 +104,7 @@ Small configuration changes save automatically to localStorage. Export produces 
 
 For a backup, open **More → Configuration / 配置 → Export / 导出** and keep the JSON with your original picture files. To restore, use **Import / 导入**, select that settings JSON, and reselect an image if needed. Importing a picture and importing settings are separate actions.
 
-Pause/resume is a quick visual toggle. In standalone mode use **暂停增强 / 恢复增强** to remove/restore the enhancement or **退出 Prism** to stop the application/background process. In legacy mode disable the package in Tweaks. Cleanup removes owned elements, observers, animation work, and reversible style changes.
+Pause/resume is a quick visual toggle. In standalone mode use **暂停增强 / 恢复增强** to remove/restore the enhancement or **退出 Prism** to stop the application/background process. Cleanup removes owned elements, observers, animation work, and reversible style changes.
 
 For token panels, see [Usage Statistics](Usage-Statistics.md).
 
@@ -112,6 +112,6 @@ For token panels, see [Usage Statistics](Usage-Statistics.md).
 
 In the home overview choose **Today / 今天** in the date buttons. In the detailed dashboard set **Date range / 日期范围 → Today / 今天**. Both retain model filtering and use the cache's timezone, so Today is a local calendar day rather than a rolling 24-hour window. The existing 7-day/home and 30-day/dashboard defaults are unchanged.
 
-The headline becomes **Today tokens / 今日 Token**. A missing day or model record displays `--`, while an actual recorded zero remains `0`. In standalone mode, refresh triggers Prism's own local scan; it also scans every 30 seconds. Missing historical baselines cannot be reconstructed by refreshing. In legacy mode, refresh CodexBar's local scan before rereading its cache in Prism. Account quota refresh is separate from local token collection.
+The headline becomes **Today tokens / 今日 Token**. A missing day or model record displays `--`, while an actual recorded zero remains `0`. In standalone mode, refresh triggers Prism's own local scan; it also scans every 30 seconds. Missing historical baselines cannot be reconstructed by refreshing. Account quota refresh is separate from local token collection.
 
 ![Today selected in the detailed dashboard, synthetic data](../images/usage-today.png)

@@ -1,7 +1,7 @@
-**Prism for Codex · alpha.4**
+**Prism for Codex · alpha.5**
 
 - [Home](Home)
-- [Install Standalone alpha.4](Standalone)
+- [Install Prism alpha.5](Standalone)
 - [Daily Use and Updates](Daily-Use)
 - [Usage and Controls](Usage)
 - [Usage Statistics and Prices](Usage-Statistics)
@@ -11,4 +11,4 @@
 - [Privacy and Permissions](Privacy-and-Permissions)
 - [Troubleshooting](Troubleshooting)
 - [Development](Development)
-- [Legacy 0.8.1 Archive](Installation)
+- [Quick Installation](Installation)
