@@ -1,18 +1,18 @@
 # Frequently Asked Questions
 
-## What is Codex Tweaks, and why is it required?
+## What is Codex Tweaks, and which version needs it?
 
 Codex is the desktop host. **Tweaks is a third-party loader and package manager. Prism is the appearance/tool package it loads.** Tweaks establishes the local connection, builds the package, manages enablement and Node authorization, and supplies the package runtime. Prism adds the themes, wallpapers, optical effects, and dashboards.
 
-Prism 0.8.1 requires Tweaks to remain running and connected. It is not installed through Codex's plugin marketplace. See [Installation](Installation.md).
+The **legacy Prism 0.8.1** package requires Tweaks to remain running and connected. **Standalone 0.9.0-alpha.1** has its own loader and tray application, so it does not install or run Tweaks. Neither build is installed through Codex's plugin marketplace. See [Standalone](Standalone.md) or [legacy installation](Installation.md).
 
 ## Can Prism run without Tweaks?
 
-The current release cannot. A standalone version would need its own loader, background communication, and equivalent lifecycle/authorization handling. Renaming a shortcut or automatically starting Tweaks does not remove that dependency. No standalone Prism installer is provided here.
+**Yes: use the Windows x64 0.9.0-alpha.1 portable build.** It bundles Prism.exe, its own loader/background bridge, native usage collection and a Node runtime. Extract the complete ZIP and open Prism.exe. It does not merely auto-start Tweaks. The old 0.8.1 package still uses the separate Tweaks path. See [Standalone installation](Standalone.md).
 
 ## Must I press Restart and connect every time?
 
-No. Open Tweaks first when Codex is fully closed, or use **Overview → Open Codex** if Tweaks is already running. The restart action is needed when the existing Codex process lacks the required startup connection. [Daily Use](Daily-Use.md) covers each state, including tray behavior.
+In standalone mode, open Prism.exe and use **启动 / 连接 Codex**. If an existing Codex process has no local connection, save work and quit it completely before reconnecting. In legacy mode, open Tweaks first or use **Overview → Open Codex**. No daily reinstall/rebuild is required in either path. [Daily Use](Daily-Use.md) covers the different tray and connection states.
 
 ## Does Tweaks make Prism safer or faster?
 
@@ -28,7 +28,7 @@ It does not bring the complete Antigravity account/proxy/SSH/WSL or telemetry sy
 
 ## Do I need CodexBar or an API key?
 
-CodexBar is optional for themes, wallpaper, and visual effects. To show token totals, Prism needs a compatible Windows CodexBar schema-6 aggregate cache. It does not install CodexBar or scan chat logs itself. No API key is entered into Prism. Existing Codex sign-in/API setup is handled by Codex.
+**Standalone 0.9.0-alpha.1 needs neither CodexBar nor an API key in Prism.** It scans native local token events itself and can use optional prices stored in its own directory. The old 0.8.1 Tweaks package requires a compatible Windows CodexBar schema-6 cache for token totals. Existing Codex sign-in/API setup remains handled by Codex.
 
 Missing cache data shows unavailable or `--`. Prices are reference estimates, not your relay invoice or account balance. See [Usage Statistics](Usage-Statistics.md).
 
@@ -38,7 +38,7 @@ Prism's current control labels are primarily Simplified Chinese. The [Usage glos
 
 ## Does it support macOS or Linux?
 
-The onboarding path and production usage adapter are validated against the documented **Windows** reference setup. Tweaks has its own macOS release, but this project does not claim a complete macOS Prism installation or usage integration. Linux desktop support is not validated. Check the host project's platform support before attempting another platform.
+The standalone portable build targets **Windows x64**, with the documented reference Codex version. ARM64, macOS and Linux have not been validated. Tweaks has its own platform support for the legacy path; that does not establish standalone Prism compatibility on another platform.
 
 ## Will my settings survive updates?
 
@@ -46,7 +46,7 @@ Prism stores settings and pictures in the app's local browser storage. Normal so
 
 ## Where do random wallpapers come from, and can I go back?
 
-They come from **[栗次元 / Alcy](https://t.alcy.cc/)**. In 0.8.1, hover over the toolbar shuffle or click its adjacent arrow to open saved thumbnails; select one to restore locally without another download. Clicking shuffle directly requests a new image. The records retain up to 30 distinct pictures / 64 MiB, with oldest entries removed at the limit. Older overwritten images from a version that did not save history cannot be recovered. See [Wallpapers and History](Wallpapers.md).
+They come from **[栗次元 / Alcy](https://t.alcy.cc/)**. Both the standalone renderer and legacy 0.8.1 support hover/arrow access to saved thumbnails and offline click-to-restore. Clicking shuffle directly requests a new image. Records retain up to 30 distinct pictures / 64 MiB, with oldest entries removed at the limit. Older overwritten pictures from versions without history cannot be recovered. See [Wallpapers and History](Wallpapers.md).
 
 ## Does the message export back up my entire conversation history?
 

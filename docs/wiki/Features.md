@@ -2,6 +2,8 @@
 
 | Area | Available | Scope / limitation |
 | --- | --- | --- |
+| Standalone loader | Prism.exe, tray controls, bundled runtime and own local Codex bridge | Windows x64 alpha; keep Tweaks stopped; validate each Codex build |
+| Native collection | Incremental local token events, 30-second/start/manual scans and fork deduplication | Standalone only; missing historic baselines remain partial; no account or billing API |
 | Palettes | Four upstream-derived palettes plus automatic mode | Native host structure and fonts differ from Antigravity; no pixel-identical claim |
 | Materials | Facets, glass, highlights, graphite controls, configurable opacity/blur | Selectors can require updates after a Codex release |
 | Optical field | Glyph/refraction field, pointer aura, wakes, click ripples | Dedicated local canvas; bounded rendering and 2D fallback |
@@ -11,7 +13,7 @@
 | Local wallpaper | PNG/JPEG/WebP; position, fit, opacity, blur, dimming | Static images only; bounded file/pixel size |
 | Random wallpaper | User-requested [Alcy](https://t.alcy.cc/) download; six categories, cancel, restore local | Network only on request; third-party availability and rights apply |
 | Random history | Hover/arrow expansion, persistent thumbnails, click to restore offline | Recent 30 distinct pictures / 64 MiB; oldest evicted, original local image backed up separately |
-| Inline usage | New-chat overview, six metrics, Today/model/date filters, 364-day heatmap | Requires compatible existing CodexBar aggregate data; yearly heatmap remains historical when Today is selected |
+| Inline usage | New-chat overview, six metrics, Today/model/date filters, 364-day heatmap | Standalone uses native collection; legacy 0.8.1 reads CodexBar; yearly heatmap stays historical when Today is selected |
 | Detailed usage | Today filter, daily trends, heatmap, model table, cache ratio, reference costs | No request timing, account quota, or provider-bill data; no zero is invented for a missing Today record |
 | Message tools | Literal search, jump, Markdown export | Currently loaded visible user/assistant messages only |
 | Configuration | Local persistence, import/export, defaults, pause | Configuration export does not include wallpaper pixels |
@@ -34,5 +36,6 @@ It does not replace Codex's send, attachment, permission, branch, or model-selec
 - **0.7.1:** calendar-day Today filtering in both views, combined stale/incomplete/missing-today notices, visible home cache timestamp, and scan-versus-reread guidance. No new backend access.
 - **0.8.0:** persistent bounded Alcy image history, hover/arrow/keyboard/touch access, offline restoration, legacy-current-image preservation, and explicit provider documentation.
 - **0.8.1:** omit development-only dependencies from live Tweaks installs; verify separate build/Node-start installation and document Windows `EPERM` recovery.
+- **0.9.0-alpha.1 standalone:** own Windows x64 loader/tray/runtime, native local collection, bounded incremental index, source-specific refresh labels and optional local reference prices. The root Tweaks manifest remains 0.8.1 for the separate legacy path.
 
 For source-by-source attribution and earlier validation notes, see `PORTING.md`, `NOTICE`, and `LOCAL_NOTICES.md` in the main repository. Historical preview tests are separate from live-client acceptance.

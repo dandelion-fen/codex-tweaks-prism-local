@@ -1,5 +1,9 @@
 # Documentation Images
 
+## Standalone native-usage preview
+
+`standalone-native-usage.png` comes from `standalone/browser-test.cjs` on 2026-12-08. It captures the actual standalone renderer injected through Prism's own CDP client into an isolated synthetic workspace. The model name and token values are fixtures; the picture is not a real-account screenshot. It illustrates the native-source label and Today filter without including a user's chat, usage index, account settings, keys or downloaded artwork. It follows the project's existing GPL-3.0-only attribution.
+
 ## Owner-provided live Windows captures
 
 These two unmodified screenshots were supplied by the project owner on **2026-12-06** with explicit requests to publish them in the project Wiki and README:

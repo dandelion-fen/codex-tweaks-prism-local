@@ -1,5 +1,19 @@
 # Privacy, Permissions, and Licensing
 
+## Standalone 0.9.0-alpha.1
+
+The standalone executable and bundled Node runtime run as your Windows user. Its own loopback DevTools connection can control the local Codex page; the connector verifies the installed Codex executable and listener ownership. It refuses to attach to a non-loopback listener or to run alongside Tweaks. It does not patch Codex app files, change login/API settings, or read API-key configuration.
+
+Native statistics read raw bytes under `CODEX_HOME/sessions` and `archived_sessions` (default `~/.codex`) to extract timestamp/model/token metadata. Message text, instructions, tool arguments, keys and raw paths are not retained in the private index or sent to the renderer. The index contains numeric usage, model names, hashed identifiers and offsets under `%LOCALAPPDATA%/Prism for Codex/Standalone`. Only day/model totals cross the renderer bridge.
+
+Prism scans at startup, manual refresh and every 30 seconds. It may read an existing local numeric price catalog once to migrate valid rates into its own `pricing.json`; this does not launch or subsequently require CodexBar. There is no automatic pricing download. Removing a log removes its contribution on a later scan. Do not upload the private index or raw logs to issues.
+
+The standalone bridge exposes usage totals and the same fixed Alcy wallpaper operations, not general filesystem or shell access. Wallpaper/configuration storage remains in Codex's origin. New random wallpapers contact Alcy; existing cached history restores offline. Those image-validation/storage/attribution limits below are shared by both builds. See [Standalone](Standalone.md).
+
+## Legacy 0.8.1 Tweaks backend
+
+The Node trust and fixed CodexBar cache adapter described below apply to the legacy package, not the standalone collector.
+
 ## Review Node trust before enabling
 
 Prism declares a Node backend for fixed CodexBar reads and explicit random-image downloads. **Tweaks' Node authorization grants full code execution as the current user.** It is not an operating-system sandbox restricted to the resources described below. Review the source and the exact revision you enable.

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.9.0-alpha.1 — Independent Windows application
+
+- Add Prism.exe with tray controls, its own verified loopback Codex loader, bundled Node runtime and cleanup lifecycle. No Tweaks, CodexBar, separate Node installation or npm is needed to run the portable build.
+- Collect native local usage with incremental offsets, recent-file priority, repeated-cumulative/fork-history deduplication and bounded scans on start/refresh/every 30 seconds. Keep numeric/hashed indexes private and expose only day/model aggregates.
+- Add optional one-time migration of valid numeric reference prices into Prism's own data directory. Missing prices and incomplete historical baselines remain explicit.
+- Reuse existing renderer, local settings, wallpapers/history, task effects and message tools; verify retained state and offline history restoration on the reference installation.
+- Pass 135 unit tests and isolated injection/reload/cleanup regression; verify both the existing migration connection and a newer Codex process on standalone port 9346. Retain the unsigned Windows x64 alpha boundary.
+- Publish an independent portable ZIP, complete corresponding source, Node/upstream notices, checksum and English/Chinese guides. Keep the legacy 0.8.1 release and root Tweaks manifest as a separate fallback path.
+
 ## 0.8.1 — Runtime dependency installation
 
 - Include package-local `.npmrc` with `omit=dev`, keeping Playwright and preview/test tooling out of Tweaks' live dependency tree. The source archive explicitly preserves this file.

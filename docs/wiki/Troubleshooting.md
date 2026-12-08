@@ -1,5 +1,13 @@
 # Troubleshooting
 
+## Standalone 0.9.0-alpha.1
+
+Use the [standalone troubleshooting table](Standalone.md#troubleshooting). Extract the complete portable folder, exit Tweaks, open Prism.exe, and check its actual connection plus the Codex toolbar. A running Codex with no local connection must be fully quit after saving work before Prism can relaunch it. Native usage refresh runs Prism's own scan; CodexBar is not required. Missing historical baselines remain partial, and missing prices remain `--`.
+
+## Legacy 0.8.1 Tweaks package
+
+The symptom table and build/authorization recovery below apply to the legacy package. Do not install the standalone portable ZIP as a Tweaks package.
+
 ## Find your symptom
 
 | What you see | First action |

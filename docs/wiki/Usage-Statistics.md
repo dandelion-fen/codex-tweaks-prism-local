@@ -1,4 +1,24 @@
-# Usage Statistics and CodexBar
+# Usage Statistics: Standalone Native Collection and Legacy CodexBar
+
+## Standalone 0.9.0-alpha.1: Prism collects its own data
+
+**CodexBar is not required.** Prism reads native local Codex token-count events and model metadata, using incremental offsets, repeated-cumulative-snapshot checks and fork-history deduplication. It scans on startup, a manual refresh, and every **30 seconds** while Prism runs. Large histories resume in bounded passes; recent modified logs take priority.
+
+Select **Today / 今天** and all models to inspect the local calendar day. Counts appear after Codex persists usage events, not on every streamed token. Missing baselines, invalid rows, partial writes and unreadable files remain disclosed; absent usage is not assumed to be zero.
+
+![Standalone native collector and Today filter, synthetic usage](../images/standalone-native-usage.png)
+
+*Isolated standalone renderer capture with synthetic aggregates. The native-source label distinguishes this view from the legacy cache adapter below.*
+
+The private incremental index is `%LOCALAPPDATA%/Prism for Codex/Standalone/usage-v1.json`. It retains numeric usage, model names, hashed IDs and offsets, not message content or raw paths. Only sanitized day/model totals reach the UI. Removing source logs removes their contributions on a later scan; this is not a permanent archive.
+
+Reference prices live in Prism's own `pricing.json`. First run can migrate an existing compatible numeric catalog without running CodexBar; the control window also has **导入已有参考价**. New users may edit the file opened by **价格与数据目录**. Unknown prices remain `--`; the alpha does not download prices automatically. Costs are reference estimates, not provider bills or balances.
+
+See [Standalone usage and pricing](Standalone.md#native-usage-and-reference-prices) for roots, timing, fields, privacy and limitations.
+
+## Legacy 0.8.1: read an existing CodexBar cache
+
+**Everything below describes the legacy Tweaks package**, which does not include the new scanner. Its refresh behavior and source paths differ from the standalone application.
 
 Prism displays **existing local aggregates**. It is not a collector, account quota service, or substitute for CodexBar.
 

@@ -1,5 +1,11 @@
 # Development and Validation
 
+## Standalone build
+
+`standalone/` contains the independent Windows connector, CDP renderer bridge, native collector, tray application source and corresponding tests. Run `npm run test:standalone`, `npm run build:standalone`, and `npm run test:standalone-browser` after installing the locked development dependencies. The build targets Windows x64 and verifies the official Node 24.14.0 binary before bundling it. A .NET Framework C# compiler builds Prism.exe. Keep the upstream Node license and full source in distributions. Do not rebuild over a currently running portable executable; set `PRISM_STANDALONE_OUT` to a separate directory if needed.
+
+The root `package.json` intentionally retains 0.8.1 Tweaks metadata for compatibility; the independent portable artifact is versioned 0.9.0-alpha.1. See [Standalone](Standalone.md) and the [standalone validation](https://github.com/dandelion-fen/codex-tweaks-prism-local/blob/main/docs/STANDALONE-VALIDATION.md). The legacy adapter and preview source below remain separate from native collection. Test artifacts and real local usage indexes must not enter source or release archives.
+
 ## Source layout
 
 ```text
@@ -16,6 +22,7 @@ scripts/                         Preview build/server and release tooling
 tests/                           Unit and browser regression suites
 docs/wiki/                       Versioned English Wiki pages
 docs/images/                     Labeled live, synthetic, and upstream screenshots
+standalone/                      Independent loader, tray, native collector and tests
 ```
 
 This repository is a publishable source checkout. A separately installed Tweaks copy is not automatically synchronized with it. Use Tweaks to import/update the package and compile the installed copy; do not patch its active-build metadata or authorization store.

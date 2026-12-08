@@ -1,7 +1,8 @@
 **Prism for Codex**
 
 - [Home](Home)
-- [Installation](Installation)
+- [Standalone 0.9.0-alpha.1](Standalone)
+- [Legacy 0.8.1 Installation](Installation)
 - [Daily Use and Startup](Daily-Use)
 - [Usage](Usage)
 - [Wallpapers and History](Wallpapers)

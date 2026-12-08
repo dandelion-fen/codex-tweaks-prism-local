@@ -35,6 +35,13 @@ async function main() {
     browser=await chromium.connectOverCDP('http://127.0.0.1:'+debugPort);
     const page=browser.contexts()[0].pages().find(page=>page.url().startsWith(origin));
     assert.ok(page);await page.waitForLoadState('domcontentloaded');
+    await page.setViewportSize({width:1440,height:1000});
+    await page.evaluate(()=>{
+      document.querySelector('.demo-preview-label').textContent='ISOLATED PREVIEW';
+      const notice=document.createElement('div');notice.textContent='SIMULATED WORKSPACE · SYNTHETIC DATA';
+      Object.assign(notice.style,{position:'fixed',top:'6px',left:'50%',transform:'translateX(-50%)',zIndex:'9999',font:'11px sans-serif',color:'#9aa3b0',pointerEvents:'none'});
+      document.body.append(notice);
+    });
     const errors=[];page.on('pageerror',error=>errors.push(error.message));
     const javascript=await fs.readFile(path.join(root,'dist/Prism-Standalone-0.9.0-alpha.1-win-x64/app/renderer.js'),'utf8');
     const css=await fs.readFile(path.join(root,'dist/Prism-Standalone-0.9.0-alpha.1-win-x64/app/renderer.css'),'utf8');

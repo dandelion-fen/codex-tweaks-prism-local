@@ -2,6 +2,8 @@
 
 Prism integrates **[栗次元 / Alcy](https://t.alcy.cc/)** for user-requested random static wallpapers. You can also use your own local image. Alcy is a separate third-party image service; it is not an OpenAI or Prism account service, and it requires no API key in Prism.
 
+The controls and limits below are shared by the **standalone 0.9.0-alpha.1** renderer and **legacy 0.8.1** package. Standalone uses Prism's own background process; it does not require Tweaks or CodexBar. The owner-supplied live image below was captured in the older 0.8.1 setup; its adjacent usage view uses a partial legacy cache.
+
 ## Randomize or browse previous images
 
 Starting in **Prism 0.8.0**, the toolbar random button has two interactions:
@@ -61,6 +63,6 @@ The service credit links to **[t.alcy.cc](https://t.alcy.cc/)** in both the back
 
 ## If something goes wrong
 
-If a new download fails, keep using the current wallpaper or choose a locally cached record. If the history is empty, first update the **installed** Prism package to 0.8.0 and complete one successful random change. Opening GitHub alone does not update Tweaks' installed copy. If a Node authorization prompt returns after the update, review the current revision through the normal Tweaks prompt.
+If a new download fails, keep using the current wallpaper or choose a locally cached record. In standalone mode, check the Prism connection and current Codex origin/profile. In legacy mode, update the **installed** Prism package to at least 0.8.0 and complete one successful random change; opening GitHub does not update Tweaks' installed copy. Review renewed Node authorization through the normal Tweaks prompt when using that legacy path.
 
 Direct-file preview can browse/restore records already in that file context but cannot download a new random image; use HTTP preview or the authorized live Codex package. Preview and Codex do not share history. See [Installation](Installation.md) and [Troubleshooting](Troubleshooting.md).

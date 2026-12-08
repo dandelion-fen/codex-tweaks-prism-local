@@ -1,4 +1,6 @@
-# Install Prism on Windows
+# Install the Legacy 0.8.1 Tweaks Package on Windows
+
+**Looking for the independent application? Use [Standalone installation](Standalone.md).** The 0.9.0-alpha.1 portable build includes its own loader/runtime/collector and does not require Tweaks, CodexBar, or a Node installation. This page preserves the separate **0.8.1 legacy** path for existing users and rollback. Do not import the standalone ZIP into Tweaks.
 
 Follow this page from top to bottom for your first installation. The recommended **ZIP method needs no terminal commands and no Git**. You still need Node.js because Tweaks builds and runs the package locally.
 

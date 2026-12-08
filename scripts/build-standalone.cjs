@@ -4,7 +4,8 @@ const { spawnSync } = require('node:child_process');
 const { build } = require('esbuild');
 const { createHash } = require('node:crypto');
 const root = path.resolve(__dirname, '..');
-const out = path.join(root, 'dist', 'Prism-Standalone-0.9.0-alpha.1-win-x64');
+const out = process.env.PRISM_STANDALONE_OUT ? path.resolve(process.env.PRISM_STANDALONE_OUT)
+  : path.join(root, 'dist', 'Prism-Standalone-0.9.0-alpha.1-win-x64');
 async function main() {
   if (process.platform !== 'win32' || process.arch !== 'x64') throw new Error('This portable target requires Windows x64.');
   const app = path.join(out, 'app'); fs.mkdirSync(app, { recursive:true });

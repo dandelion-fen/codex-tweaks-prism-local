@@ -1,5 +1,13 @@
 # Daily Use and Startup
 
+## Standalone 0.9.0-alpha.1
+
+Open **Prism.exe**. It owns the loader and local usage collector; no Tweaks or CodexBar process is needed. If Codex is fully closed it attempts a launch; if Codex lacks a usable local connection, save work and quit Codex completely before reconnecting through Prism. Closing Prism's window keeps it in the tray; **退出 Prism** removes enhancement and stops its background process while Codex continues running. Native usage scans on start/refresh and every 30 seconds. See [Standalone](Standalone.md) for all startup states, update steps and rollback.
+
+## Legacy 0.8.1 Tweaks startup
+
+The remaining instructions on this page apply to the legacy package.
+
 Once installation is complete, you do not need to reinstall or rebuild Prism every time you open Codex. Keep Prism enabled in Tweaks and use the startup sequence below.
 
 ## Open Codex with Prism

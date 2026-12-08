@@ -1,1 +1,1 @@
-Prism 0.8.1 prerelease · Codex Tweaks required · GPL-3.0-only. Images distinguish owner-provided live captures, synthetic previews, and credited Tweaks examples; wallpaper rights remain separate. [Start here](Home) · [Daily use](Daily-Use) · [Help](Troubleshooting)
+Prism 0.9.0-alpha.1 standalone / 0.8.1 legacy Tweaks package · GPL-3.0-only. Images distinguish synthetic, owner-supplied and upstream captures; wallpaper rights remain separate. [Standalone](Standalone) · [Start here](Home) · [Help](Troubleshooting)

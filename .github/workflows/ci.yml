@@ -5,6 +5,18 @@ on:
 permissions:
   contents: read
 jobs:
+  standalone-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.14.0'
+          cache: npm
+      - run: npm ci --include=dev --ignore-scripts
+      - run: npm run build:preview
+      - run: npm run build:standalone
+      - run: npm run test:standalone-browser
   unit-and-build:
     runs-on: ubuntu-latest
     steps:
