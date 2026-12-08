@@ -1,5 +1,13 @@
 # Third-Party Notices
 
+## Prism standalone visual identity (2026-12-08)
+
+The faceted Prism icon in `standalone/Brand.cs`, its SVG counterpart under
+`standalone/assets`, and the custom native dashboard controls are original
+project additions under the combined project's GPL-3.0-only terms. Icon PNG
+and ICO variants are generated from code; they do not contain a third-party
+brand logo or copied artwork. The 10 ICO sizes span 16–256 px.
+
 ## Standalone Windows development build (2026-12-08)
 
 `standalone/` adds a Prism-owned loopback CDP loader and incremental numeric

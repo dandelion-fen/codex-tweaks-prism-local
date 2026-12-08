@@ -9,9 +9,9 @@ import { importExistingPrices } from './pricing.js';
 const root = path.dirname(process.argv[1]);
 const usage = createNativeUsage();
 const sessions = new Map();
-let endpoint = '', enabled = true, scanning = false, exiting = false, polling = false;
+let endpoint = '', enabled = true, scanning = false, exiting = false, polling = false, connecting = false;
 const lifecycle = new AbortController();
-const status = (kind, message) => console.log(JSON.stringify({ kind, message }));
+const status = (kind, message, details = {}) => console.log(JSON.stringify({ kind, message, ...details }));
 
 async function scan() {
   if (scanning) return;
@@ -19,11 +19,16 @@ async function scan() {
   try {
     const value = await usage.loadSnapshot();
     const today = new Intl.DateTimeFormat('sv-SE', { timeZone: value.timezone }).format(new Date());
-    const total = (value.days.find(day => day.date === today)?.models || []).reduce((sum, row) => sum + row.totalTokens, 0);
-    status('usage', `今日已收集 ${total.toLocaleString('zh-CN')} Token${value.coverage?.pendingFiles ? '，历史仍在补扫' : value.incomplete ? '，部分旧日志不完整' : ''}。`);
+    const models = value.days.find(day => day.date === today)?.models || [];
+    const total = models.reduce((sum, row) => sum + row.totalTokens, 0);
+    status('usage', `今日已收集 ${total.toLocaleString('zh-CN')} Token${value.coverage?.pendingFiles ? '，历史仍在补扫' : value.incomplete ? '，部分旧日志不完整' : ''}。`, {
+      todayTokens: models.length ? total : null, inputTokens: models.length ? models.reduce((sum,row) => sum + row.inputTokens,0) : null,
+      outputTokens: models.length ? models.reduce((sum,row) => sum + row.outputTokens,0) : null,
+      incomplete: value.incomplete, scannedAt: value.scannedAt, date: today,
+    });
     for (const session of sessions.values()) await session.notifyUsage().catch(() => {});
     return value;
-  } catch { status('warning', '本机用量扫描未完成；请检查本地日志权限后重试。'); }
+  } catch { status('usage-warning', '本机用量扫描未完成；请检查本地日志权限后重试。'); }
   finally { scanning = false; }
 }
 async function prepareConnection() {
@@ -59,7 +64,10 @@ async function poll() {
     for (const [id, session] of sessions) if (!ids.has(id)) { sessions.delete(id); await session.dispose().catch(() => {}); }
     for (const target of targets) {
       if (!allowedTarget(target) || sessions.has(target.id)) continue;
-      const session = await attachRenderer({ target, endpoint, ...assets, usage, onClosed: () => sessions.delete(target.id) });
+      const session = await attachRenderer({ target, endpoint, ...assets, usage, onClosed: () => {
+        sessions.delete(target.id);
+        if (!sessions.size && enabled && !exiting) status('waiting', 'Codex 连接已断开，正在等待重新连接。');
+      } });
       sessions.set(target.id, session);
       status('connected', 'Prism 已连接 Codex：主题、壁纸、会话工具与内置统计可用。');
     }
@@ -71,8 +79,15 @@ async function disconnect() {
   sessions.clear();
 }
 async function connect() {
-  try { await prepareConnection(); enabled = true; await poll(); }
+  if (connecting || exiting) return;
+  connecting = true;
+  status('connecting', '正在连接 Codex，请稍候。');
+  try { await prepareConnection(); enabled = true; await poll();
+    if (sessions.size) status('connected', 'Prism 已连接 Codex：主题、壁纸、会话工具与内置统计可用。');
+    else status('waiting', '本地连接就绪，正在等待 Codex 页面。');
+  }
   catch (error) { status('waiting', error.message); }
+  finally { connecting = false; }
 }
 async function main() {
   await mkdir(defaultDataDir(), { recursive: true });

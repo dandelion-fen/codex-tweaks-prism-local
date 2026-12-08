@@ -1,13 +1,19 @@
 # Prism for Codex — Standalone Windows Preview
 
-Version **0.9.0-alpha.1**, Windows x64. This is a separate development build; it does not replace the published 0.8.1 Tweaks package.
+Version **0.9.0-alpha.2**, Windows x64. This local build adds the redesigned control window and Prism application icon. It retains the independent loader/collector from alpha.1 and does not replace the legacy 0.8.1 Tweaks package.
+
+## Redesigned control window
+
+The home window shows connection, Today tokens, input/output totals, local collection state and last update in separate cards. **连接 Codex / 重新连接**, **暂停增强 / 恢复增强**, and **刷新** are the primary controls. **数据目录**, **导入参考价** and **使用说明** are shortcut cards. **活动记录** expands recent unique events; unchanged periodic scans no longer flood the activity list. Price-import notifications do not replace the connection state. The custom title bar supports dragging, resizing, maximize/restore, minimize, and close-to-tray; **退出 Prism** exits completely.
+
+The EXE, tray and shortcut share a code-drawn Prism icon with 16–256 px variants. Native layout/render checks cover 100%, 125%, 150% and 200% logical scales. Stop an older Prism instance before launching this version; the single-instance mutex intentionally prevents overlapping collectors/loaders.
 
 ## Start / 启动
 
 1. Extract the entire folder to a permanent writable location. Keep `Prism.exe`, `app/`, and `runtime/` together.
 2. Quit **Codex Tweaks** from its tray menu. CodexBar is not needed. Keep the old packages and settings as a rollback option.
 3. Open **Prism.exe**. Prism uses its bundled Node runtime; no npm, Node installation, Tweaks, or CodexBar installation is required.
-4. If Codex is closed, Prism starts it with a loopback-only debugging connection. If Codex is already running with no connection, save your work and exit Codex completely, then click **启动 / 连接 Codex**. Prism never kills an active chat.
+4. If Codex is closed, Prism starts it with a loopback-only debugging connection. If Codex is already running with no connection, save your work and exit Codex completely, then click **连接 Codex**. Prism never kills an active chat.
 5. Use the existing palette, chart, shuffle/history, and pause buttons inside Codex. The control window can close to the tray. Exit Prism from its window/tray to stop enhancement without closing Codex.
 
 首次迁移请从托盘退出 Tweaks，再打开 Prism。旧连接 9335 可以在确认属于本机 Codex 后临时复用；干净启动使用 Prism 自己的 9346 端口。Prism 不会启动 Tweaks 或 CodexBar。
@@ -22,9 +28,9 @@ Prism keeps a private incremental index under `%LOCALAPPDATA%/Prism for Codex/St
 
 ## Reference prices / 参考费用
 
-Token statistics work without a price table. Unknown prices display `--`. On the first run with an empty Prism price table, Prism tries to migrate an existing local reference catalog once. You can also click **导入已有参考价** in Prism, or run `Import-Existing-Prices.ps1`. This copies only model IDs and numeric rates from an existing local CodexBar price file into Prism's own `pricing.json`; it does not start or require CodexBar afterward.
+Token statistics work without a price table. Unknown prices display `--`. On the first run with an empty Prism price table, Prism tries to migrate an existing local reference catalog once. You can also click **导入参考价** in Prism, or run `Import-Existing-Prices.ps1`. This copies only model IDs and numeric rates from an existing local CodexBar price file into Prism's own `pricing.json`; it does not start or require CodexBar afterward.
 
-For new installations, open **价格与数据目录** and edit `pricing.json`:
+For new installations, open **数据目录** and edit `pricing.json`:
 
 ```json
 {"version":1,"models":{"YOUR-MODEL":{"input":2,"cache_read":0.2,"output":10}}}
