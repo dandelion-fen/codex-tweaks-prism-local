@@ -2,7 +2,7 @@
 
 Prism integrates **[栗次元 / Alcy](https://t.alcy.cc/)** for user-requested random static wallpapers. You can also use your own local image. Alcy is a separate third-party image service; it is not an OpenAI or Prism account service, and it requires no API key in Prism.
 
-The controls and limits below are shared by the **standalone 0.9.0-alpha.1** renderer and **legacy 0.8.1** package. Standalone uses Prism's own background process; it does not require Tweaks or CodexBar. The owner-supplied live image below was captured in the older 0.8.1 setup; its adjacent usage view uses a partial legacy cache.
+The controls and limits below are shared by the **standalone 0.9.0-alpha.4** renderer and **legacy 0.8.1** package. Standalone uses Prism's own background process; it does not require Tweaks or CodexBar. The owner-supplied live image below was captured in the older 0.8.1 setup; its adjacent usage view uses a partial legacy cache.
 
 ## Randomize or browse previous images
 

@@ -2,23 +2,23 @@
 
 ## What is Codex Tweaks, and which version needs it?
 
-Codex is the desktop host. **Tweaks is a third-party loader and package manager. Prism is the appearance/tool package it loads.** Tweaks establishes the local connection, builds the package, manages enablement and Node authorization, and supplies the package runtime. Prism adds the themes, wallpapers, optical effects, and dashboards.
+**Current Prism is an independent Windows application.** It supplies its own loader, runtime, native collector and tray controls. Tweaks is a separate third-party package manager used by the archived 0.8.1 release.
 
-The **legacy Prism 0.8.1** package requires Tweaks to remain running and connected. **Standalone 0.9.0-alpha.1** has its own loader and tray application, so it does not install or run Tweaks. Neither build is installed through Codex's plugin marketplace. See [Standalone](Standalone.md) or [legacy installation](Installation.md).
+The **legacy Prism 0.8.1** package requires Tweaks to remain running and connected. **Standalone 0.9.0-alpha.4** has its own loader and tray application, so it does not install or run Tweaks. Neither build is installed through Codex's plugin marketplace. See [Standalone](Standalone.md) or [legacy installation](Installation.md).
 
 ## Can Prism run without Tweaks?
 
-**Yes: use the Windows x64 0.9.0-alpha.1 portable build.** It bundles Prism.exe, its own loader/background bridge, native usage collection and a Node runtime. Extract the complete ZIP and open Prism.exe. It does not merely auto-start Tweaks. The old 0.8.1 package still uses the separate Tweaks path. See [Standalone installation](Standalone.md).
+**Yes: use the Windows x64 0.9.0-alpha.4 portable build.** It bundles Prism.exe, its own loader/background bridge, native usage collection and a Node runtime. Extract the complete ZIP and open Prism.exe. It does not merely auto-start Tweaks. The old 0.8.1 package still uses the separate Tweaks path. See [Standalone installation](Standalone.md).
 
 ## Must I press Restart and connect every time?
 
-In standalone mode, open Prism.exe and use **启动 / 连接 Codex**. If an existing Codex process has no local connection, save work and quit it completely before reconnecting. In legacy mode, open Tweaks first or use **Overview → Open Codex**. No daily reinstall/rebuild is required in either path. [Daily Use](Daily-Use.md) covers the different tray and connection states.
+In standalone mode, open Prism.exe and use **连接 Codex / 重新连接**. If an existing Codex process has no local connection, save work and quit it completely before reconnecting. In legacy mode, open Tweaks first or use **Overview → Open Codex**. No daily reinstall/rebuild is required in either path. [Daily Use](Daily-Use.md) covers the different tray and connection states.
 
 ## Does Tweaks make Prism safer or faster?
 
 Tweaks provides package versions, explicit Node authorization, enable/disable controls, and build failure recovery. These are useful controls, not proof that a package is safe. Page code can access page content; authorized Node code can execute with your user permissions. Review the source/revision and [Privacy and Permissions](Privacy-and-Permissions.md).
 
-It does not accelerate model responses. Background management and animated effects consume resources. A custom independent loader might have different overhead, but this project has no measured comparison establishing one as faster or safer.
+It does not accelerate model responses. Background management and animated effects consume resources. The independent loader has no measured comparison establishing it as faster or safer.
 
 ## Is this the full Obsidian Prism and Agy Powertools combined?
 
@@ -28,9 +28,17 @@ It does not bring the complete Antigravity account/proxy/SSH/WSL or telemetry sy
 
 ## Do I need CodexBar or an API key?
 
-**Standalone 0.9.0-alpha.1 needs neither CodexBar nor an API key in Prism.** It scans native local token events itself and can use optional prices stored in its own directory. The old 0.8.1 Tweaks package requires a compatible Windows CodexBar schema-6 cache for token totals. Existing Codex sign-in/API setup remains handled by Codex.
+**Standalone 0.9.0-alpha.4 needs neither CodexBar nor an API key in Prism.** It scans native local token events itself and includes six verified official Standard reference price entries. Other models can use optional local rates. The old 0.8.1 Tweaks package requires a compatible Windows CodexBar schema-6 cache for token totals. Existing Codex sign-in/API setup remains handled by Codex.
 
 Missing cache data shows unavailable or `--`. Prices are reference estimates, not your relay invoice or account balance. See [Usage Statistics](Usage-Statistics.md).
+
+## Why did I keep opening an old version?
+
+Downloading a new portable ZIP does not stop the old process or rewrite every shortcut. Click **退出 Prism**, point desktop, Start-menu and pinned links to the new EXE, and check **0.9.0-alpha.4** in both the control window and usage dialog. The window X only hides it to the tray.
+
+## Why are historical reference costs partial?
+
+The current version keeps known costs visible and lists unpriced IDs. The six built-in entries use official Standard / short-context rates verified 2026-12-08. Internal IDs such as **codex-auto-review** remain unpriced without a verified public rate. The daily history table and date/model filters show earlier recorded costs. See [Usage Statistics](Usage-Statistics.md).
 
 ## Why is the interface Chinese when this guide is English?
 

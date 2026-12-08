@@ -1,25 +1,31 @@
-# Standalone 0.9.0-alpha.1 validation — 2026-12-08
+# Standalone 0.9.0-alpha.4 validation — 2026-12-08
 
-This record covers the separate Windows x64 standalone build developed on `codex/standalone`, not a replacement of the published 0.8.1 Tweaks package.
+The main branch, metadata, guides and current portable folder use **0.9.0-alpha.4**, the independent Windows x64 release. Older tags remain for rollback.
 
-## Passed
+## Passed checks
 
-- 125 existing Node unit tests and 10 new native-collector/price tests: inclusive cached input, duplicate cumulative snapshots, model/date changes, restart/incremental offsets, partial JSONL writes, counter resets, inherited fork history, independent sessions, byte-budget continuation, source replacement/deletion, optional prices, invalid counts, cancellation/shared refresh, junction rejection, private-text exclusion, and sanitized one-time price migration without automatic replacement of existing prices.
-- Standalone renderer and Node backend bundled successfully; `Prism.exe` compiled with the installed Windows .NET Framework compiler.
-- The bundled official Node 24.14.0 x64 binary matched the published SHA256 `63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088`. Its complete upstream license is included.
-- Independent CDP browser integration passed against an isolated Chrome profile: injection, the real appearance settings dialog, sanitized usage RPC, native-source labels, homepage Today counts, update notification, reload reinjection, disposal and no reinjection after removal. No page errors were recorded.
-- On the reference Windows Codex build 26.1201.5006.0, both verified Tweaks processes were stopped. Codex was left running. The standalone executable and its own bundled Node process connected successfully, with one Prism root and its own stylesheet. No Tweaks or CodexBar process was required.
-- After the user's later reconnect, the Codex process was newer than the running standalone application. Its listener was **127.0.0.1:9346**; the Windows connector's read-only check reported connected, and a live renderer check confirmed version 0.9.0-alpha.1, one Prism root and its stylesheet. The older 9335 connection was absent. This verifies the actual new-process connection state on the standalone port; it does not claim every Windows startup condition was exercised.
-- Actual installed renderer retained its saved settings and active wallpaper. Existing palette, usage and history buttons remained present. The live usage dashboard read the native collector and displayed Today totals and migrated reference prices.
-- The existing random-history panel exposed 20 saved records. Restoring its current selection succeeded with **zero requests to Alcy** during the check. No new wallpaper or chat content was exported.
-- Native collection examined the user's local native logs using a private incremental index. Real aggregates and the migrated price catalog remain outside the distributable; no raw logs, usage index, account configuration or API keys are bundled.
+- **126 shared + 12 standalone unit tests**: token/calendar/model summaries, partial prices, genuine zero estimates, cumulative repeats, fork history, restarts/incremental offsets, partial writes, resets, byte budgets, source replacement/deletion, cancellation, junction rejection, private-text exclusion and optional local-price migration.
+- Official-price tests cover six exact IDs, priority over outdated local rates, preserved local catalogs, no arbitrary alias matching and historical calculations without a local catalog. Unknown identifiers remain unpriced.
+- Historical-cost browser regression covers known subtotals, daily known/partial/unknown/zero costs, date/model filters, 30-date pagination, narrow windows and cleanup without external requests.
+- Existing Today/home/detail/import regressions and standalone CDP injection/RPC/reload/reinjection/disposal passed, without page errors.
+- Native compilation/render/state checks passed at **100%, 125%, 150% and 200%**. Price notifications do not replace connection status; repeated events and pause/log states remain consistent.
+- The bundled official **Node 24.14.0 Windows x64** binary matches SHA256 **63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088**. Full runtime license and corresponding source are included.
 
-## Limits still disclosed
+## Actual reference installation
 
-- The initial migration used the existing verified port 9335 without interrupting the active chat; the follow-up verified a new Codex process and functioning standalone renderer on port 9346. Cross-version, first-ever installation, nonstandard app registration and every restart condition have not been exhaustively tested.
-- Some old logs begin with cumulative totals greater than the first visible last-request event. Their missing earlier baseline cannot be reconstructed safely; the collector counts verifiable events and explicitly labels the affected history incomplete. Malformed or oversized relevant metadata/usage rows are also disclosed.
-- Prices are optional local reference rates. The alpha can migrate an existing local numeric price catalog, but does not fetch pricing automatically or calculate account balances/provider bills.
-- Only Windows x64 and the reference Codex build were exercised. New app builds may require selector/startup adaptations. This is an unsigned development preview, not a stable cross-platform release.
+Reference host: **Windows x64, Codex 26.1201.5006.0**. Initial standalone migration and a later newer Codex process were verified on Prism's own **127.0.0.1:9346** listener with Tweaks/CodexBar stopped. The connector checks listener ownership and rejects non-loopback connections.
+
+The December 8 follow-up found that a desktop link had been updated while a Start-menu link still launched alpha.2. After the user exited that instance, **alpha.4 was started and its actual injected renderer verified**. Prism's usage dialog reported alpha.4 and displayed an official source/date, a numeric estimate and historical daily cost rows. The live check read only Prism widget metadata/booleans, not chat bodies or private amounts for publication.
+
+Existing settings and wallpaper storage were retained. An earlier live standalone check restored a cached wallpaper selection with **zero requests to Alcy**. That is a historical acceptance check; this publication did not download a new wallpaper or export private pictures.
+
+## Limits
+
+- This remains an **unsigned Windows x64 alpha**. Other Codex builds, first-ever startup conditions, nonstandard registration, Windows ARM64, macOS and Linux need separate acceptance.
+- Only persisted usage can be counted. Missing earlier cumulative baselines, malformed relevant rows, incomplete writes and inaccessible files remain disclosed; unknown data is not invented.
+- Fees use a bundled **2026-12-08 Standard / short-context** reference snapshot. It does not reconstruct historical tariffs, actual speed tiers, long-context/cache-write/tool/regional charges or relay invoices. Unknown IDs are listed separately. Prices are not automatically fetched.
+- Source-log deletion removes its contribution on a later scan. The numeric index is not a permanent archive.
+- A new folder does not replace a running instance or every old shortcut. Exit fully and verify the loaded version.
 
 ## Reproduce
 
@@ -28,8 +34,11 @@ npm ci --include=dev --ignore-scripts
 npm test
 npm run test:standalone
 npm run build:preview
+npm run test:usage-history-cost
 npm run build:standalone
 npm run test:standalone-browser
 ```
 
-The build requires the verified official Node 24.14.0 x64 executable and Windows .NET Framework C# compiler. Browser validation uses an isolated profile under ignored test artifacts; these artifacts are excluded from the portable source tree. Runtime dependency applications are limited to Codex itself; Node is bundled and Windows supplies .NET Framework.
+The build requires the verified official Node binary and Windows .NET Framework C# compiler. Set **PRISM_STANDALONE_OUT** to another folder instead of rebuilding over a running EXE. Native **--render-preview** uses synthetic data without connecting to Codex. The developer-only **scripts/verify-live-prism.mjs** checks the actual Prism widget on a local connection; it is not routine startup.
+
+Images label synthetic/live provenance. Private logs, indexes, API/account configuration, test browser profiles and shortcut backups are excluded from release archives.

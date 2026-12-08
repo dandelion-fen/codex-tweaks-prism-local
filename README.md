@@ -1,115 +1,122 @@
 # Prism for Codex
 
-**Themes, glass surfaces, wallpapers, task effects, conversation tools, and local usage dashboards for the Codex desktop app.**
+**A standalone Windows companion for Codex Desktop: themes, glass effects, Alcy wallpaper history, conversation tools and local usage statistics.**
 
-**[Download the Windows standalone preview](https://github.com/dandelion-fen/codex-tweaks-prism-local/releases/tag/v0.9.0-alpha.1) · [Standalone installation guide](https://github.com/dandelion-fen/codex-tweaks-prism-local/wiki/Standalone) · [中文快速开始](standalone/快速开始.md) · [Wiki](https://github.com/dandelion-fen/codex-tweaks-prism-local/wiki)**
+**Current version: 0.9.0-alpha.4 · Windows x64 preview**
 
-## One application: Prism Standalone
+**[Download alpha.4](https://github.com/dandelion-fen/codex-tweaks-prism-local/releases/tag/v0.9.0-alpha.4) · [Installation guide](https://github.com/dandelion-fen/codex-tweaks-prism-local/wiki/Standalone) · [中文快速开始](standalone/快速开始.md) · [Wiki](https://github.com/dandelion-fen/codex-tweaks-prism-local/wiki)**
 
-**0.9.0-alpha.1 is a Windows x64 standalone preview.** It includes its own Codex loader, tray application, bundled Node runtime, and native local token collector. **You do not need to install or run Codex Tweaks or CodexBar, install Node.js, or run npm.** Codex itself must already be installed and signed in.
+Prism includes its own loader, tray application, Node runtime and native local token collector. **Install Codex, then download and open Prism. No Codex Tweaks, CodexBar, separate Node installation, npm, or Git is required to use the portable build.** Codex keeps its existing sign-in/API configuration.
 
-| Build | How it runs | Usage data |
-| --- | --- | --- |
-| **0.9.0-alpha.1 standalone** | Extract the portable ZIP and open **Prism.exe** | Prism scans native local Codex usage events |
-| [0.8.1 legacy Tweaks package](https://github.com/dandelion-fen/codex-tweaks-prism-local/releases/tag/v0.8.1) | Install the package in Codex Tweaks; keep Tweaks connected | Reads an existing compatible Windows CodexBar schema-6 cache |
+![Prism alpha.4 control window](docs/images/standalone-control-center.png)
 
-These are separate installation paths. Keep only one loader active at a time. The old release remains available for rollback; the root `package.json` retains its 0.8.1 Tweaks manifest for that compatibility path. The standalone app and portable artifact are versioned separately as **0.9.0-alpha.1**.
+*The real native window rendered with synthetic example counts. The blue-purple Prism icon is shared by the EXE, tray and shortcuts. No private usage or conversation is shown.*
 
-![Standalone native usage overview in an isolated preview](docs/images/standalone-native-usage.png)
+## Install in five steps
 
-*The standalone renderer captured in an isolated test page with synthetic usage, including a Today filter. No private chat, real usage index, or API credentials are included. The layout and controls are implemented UI; this image is not a live-account screenshot.*
+1. Download **[Prism-Standalone-0.9.0-alpha.4-win-x64.zip](https://github.com/dandelion-fen/codex-tweaks-prism-local/releases/download/v0.9.0-alpha.4/Prism-Standalone-0.9.0-alpha.4-win-x64.zip)**. The release includes a SHA256 checksum.
+2. Extract **the entire ZIP** into a permanent folder. Keep **Prism.exe**, **app/** and **runtime/** together. Run the extracted EXE; do not import this portable ZIP into Tweaks.
+3. Exit any older Prism using **退出 Prism**. The window X only hides it in the tray. If migrating from Tweaks, exit Tweaks from its tray too. Keep existing settings and pictures.
+4. Open **Prism.exe**. If Codex is closed, Prism attempts to launch and connect. If Codex already has a verified local connection, it can reuse it. If Codex is running without a usable connection, save work and fully exit Codex before clicking **连接 Codex**. Prism does not force-close an active chat.
+5. Confirm **0.9.0-alpha.4** in the control window, **已连接 Codex**, and working palette/chart/shuffle controls inside Codex.
 
-## Install the standalone preview
+**Upgrading:** replace desktop, Start-menu and pinned shortcuts with links to the new EXE. An old shortcut can keep launching alpha.1/alpha.2 even after you downloaded the new ZIP. Check the version in the control window and usage dialog. No daily compilation or installation is required.
 
-1. Download **[Prism-Standalone-0.9.0-alpha.1-win-x64.zip](https://github.com/dandelion-fen/codex-tweaks-prism-local/releases/download/v0.9.0-alpha.1/Prism-Standalone-0.9.0-alpha.1-win-x64.zip)** from Releases. Its checksum file is published alongside it.
-2. Extract **the entire ZIP** into a permanent folder. Keep `Prism.exe`, `app/`, and `runtime/` together. **Do not import this portable ZIP into Tweaks.**
-3. If you have the old setup, exit **Codex Tweaks** from its tray menu. CodexBar can be closed. Keep their installation/settings if you want a rollback.
-4. Open **Prism.exe**. If Codex is closed, Prism attempts to launch it with its own local connection. If Codex is already running without a usable connection, save your work, exit Codex completely, and click **启动 / 连接 Codex**. Prism does not force-close an active chat.
-5. Find the palette, chart, shuffle/history, and pause controls in Codex. The standalone window can close to the tray; use **退出 Prism** to stop its background process.
+## What changed in alpha.4
 
-**Expected result:** Prism reports connected and its controls respond in Codex. Daily use is simply opening **Prism.exe**. There is no daily install, compile, or separate CodexBar scan.
+- **Redesigned native dashboard:** dark title bar, separate connection/Today/collection cards, shortcuts, collapsible activity, drag/resize/maximize, and a new multiresolution Prism icon.
+- **Historical costs stay visible:** known subtotals survive unpriced models. The detailed panel lists daily token totals and reference costs, with date/model filters and 30 recorded dates per page.
+- **Official reference prices included:** six exact model IDs use a verified OpenAI Standard / short-context snapshot dated **2026-12-08**, without importing another application's catalog.
+- **Version/source visibility:** the usage dialog shows the loaded build and price verification date. Import notifications no longer overwrite connection status.
+- **Independent operation:** its loader, bundled runtime and native usage collector run without Tweaks or CodexBar.
 
-The reference setup is **Windows x64, Codex 26.1201.5006.0**. Both the initial migration through the old local port and a later newer Codex process connected on Prism's **9346** port were verified on this machine. This alpha is unsigned and has not been validated on every Codex version, Windows ARM64, macOS, or Linux. See [validation and limits](docs/STANDALONE-VALIDATION.md).
+![Daily history and partial reference costs](docs/images/standalone-history-costs.png)
 
-## What it adds
+*Synthetic browser regression capture of the implemented alpha.4 statistics UI. It demonstrates known, partial, unknown and zero costs; these are not real-account amounts.*
 
-- **Four themes:** Obsidian Dark, Warm Charcoal, Daylight Crystal, and Warm Alabaster, plus automatic light/dark mode.
-- **Glass and optical effects:** adjustable opacity/blur, faceted materials, glyph fields, pointer wakes, click ripples, and a spectral composer edge.
-- **Task effects:** composer beams and sidebar sweep/pulse based on visible native activity indicators.
-- **Wallpapers:** local PNG/JPEG/WebP and user-requested random static images from **[栗次元 / Alcy](https://t.alcy.cc/)**.
-- **Wallpaper history:** click shuffle for a new picture; hover or use the adjacent arrow for saved thumbnails; click one to restore offline. Up to **30 distinct pictures / 64 MiB**, with the original local image backed up separately.
-- **Native usage:** Today/date/model filters, token totals, cached-input share, daily trends, a heatmap, and optional local reference prices.
-- **Conversation tools:** literal search, jump, and Markdown export of messages already loaded in the page.
-- **Configuration:** automatic local settings persistence, import/export, defaults, pause, and tray controls.
+## Features
 
-The UI is mainly Simplified Chinese. [Using Prism](docs/wiki/Usage.md) maps current labels to English.
+| Feature | How to use it |
+| --- | --- |
+| Four themes and automatic mode | Palette → **外观**; adjust materials, opacity, blur and accents |
+| Glass, optics and task lighting | Appearance/More settings; pointer wakes, click ripples, composer rim and visible activity effects |
+| Local wallpapers | **背景 → 选择图片**; PNG/JPEG/WebP, fit, position, dimming and blur |
+| [栗次元 / Alcy](https://t.alcy.cc/) random wallpaper | Click shuffle for a new static image |
+| Offline wallpaper history | Hover over shuffle or click its arrow; choose a saved thumbnail to restore |
+| Native local usage | Chart → **Prism 用量统计**; Today/7/30/90/all dates and model filters |
+| Historical reference fees | **每日用量与参考费用**; newer dates first, **较早记录** for earlier pages |
+| Conversation tools | **更多**; search, jump and Markdown export of messages already loaded in the page |
+| Configuration and tray | Settings save locally; import/export, defaults, pause and exit |
 
-![Saved wallpaper history in the earlier live Windows renderer](docs/images/windows-live-wallpaper-history.png)
+Wallpaper history retains up to **30 distinct pictures / 64 MiB**, with the original local image backed up separately. Requesting a new Alcy wallpaper contacts its service; browsing/restoring saved history is offline. See [Wallpapers](docs/wiki/Wallpapers.md). The current UI is mainly Simplified Chinese; the English [control glossary](docs/wiki/Usage.md) maps the labels.
 
-*Owner-supplied live capture from the earlier 0.8.1 setup; the wallpaper/history UI is retained by the standalone renderer. Its adjacent statistics show a partial seven-day CodexBar cache and reference estimates, rather than the new native collector. Wallpaper and thumbnail artwork retain their original rights.*
+## Usage and official reference costs
 
-## Usage statistics without CodexBar
+Prism scans token-count events and model metadata in **CODEX_HOME/sessions** and **archived_sessions**, defaulting to **~/.codex**. It scans on startup, refresh and every **30 seconds**. Large histories resume in bounded passes; repeated cumulative snapshots and forked copied history are deduplicated.
 
-Prism scans token-count events and model metadata under `CODEX_HOME/sessions` and `CODEX_HOME/archived_sessions`, falling back to `~/.codex`. It refreshes on startup, explicit refresh, and every **30 seconds** while Prism is running. Newer modified logs are prioritized; large histories are scanned in bounded passes.
+The embedded **2026-12-08** price snapshot covers these exact IDs:
 
-- Only usage that Codex has written to its local logs can appear. A running response may not yet have a recorded usage event.
-- Incremental offsets and numeric cumulative counters avoid rereading unchanged logs and repeated snapshots. Forked copied history is deduplicated.
-- Missing baselines, malformed relevant rows, unfinished writes, or inaccessible files are disclosed. Unknown Today/model records stay `--` rather than becoming an invented zero.
-- The private index lives in `%LOCALAPPDATA%/Prism for Codex/Standalone/usage-v1.json`. It stores numeric usage, model names, offsets, and hashed identifiers. Chat text, prompts, tool arguments, account credentials and raw paths are not retained in it.
-- A source log's deletion removes its contribution on a later scan. The index is not an immutable usage archive.
-- Only sanitized day/model totals reach the renderer.
+**gpt-6.2-astra, gpt-6.2-sol, gpt-6-astra, gpt-6.1-sol, gpt-5.6-sol and gpt-5.5.**
 
-Reference prices are optional. Prism can migrate an existing local numeric price catalog once into its own `pricing.json`; this does not launch or subsequently require CodexBar. New users can enter rates through the file opened by **价格与数据目录**. Unknown rates display `--`. There is no automatic pricing download in this alpha. Costs are estimates, not API relay invoices, balances, or account quota. See [native statistics and prices](docs/wiki/Standalone.md#native-usage-and-reference-prices).
+These use verified **[OpenAI Standard / short-context prices](https://developers.openai.com/api/docs/pricing)** before any old imported local rates. The [price record](docs/OFFICIAL-REFERENCE-PRICES.md) includes units and source links. Other models can use optional local rates in **pricing.json**, opened through **数据目录**.
 
-## Daily use, migration, and recovery
+- A mixed selection shows **已知参考费用**; unpriced usage is explicitly excluded.
+- Fully unknown prices show **--**; a known zero cost shows **$0.00**.
+- **codex-auto-review** has no verified public standalone price in this snapshot. It remains listed as unpriced and does not hide other known costs.
+- Historical token totals are estimated with the current reference snapshot. They do not reconstruct historical tariffs, actual speed tiers, long-context premiums, cache writes, tools or relay invoices.
+- The snapshot is bundled and does not automatically fetch new prices. Prism needs no API key or CodexBar process for these calculations.
+- Counts appear after Codex persists usage events. Missing baselines, malformed rows, unfinished writes and inaccessible files remain disclosed; refreshing cannot reconstruct missing history.
 
-- **Open Prism.exe first.** Leave Prism in the tray while using its enhancements.
-- **Existing settings and wallpapers:** the renderer reuses the same Codex origin and storage keys. Existing state was retained in the live test; preview/browser profiles have separate storage.
-- **Stop:** use **停止视觉增强** to remove the injected UI while the collector remains available, or **退出 Prism** to stop the standalone background process.
-- **Resume:** use **启动 / 连接 Codex**.
-- **Update:** exit Prism, extract the new portable folder, and open the new executable. This alpha has no self-updater.
-- **Rollback:** exit standalone Prism, then reopen the legacy Tweaks setup. Do not run both loaders at once.
-- **No connection:** check for a Codex process left in the tray, stop Tweaks, and retry. The loader validates the listener's process ownership and accepts only loopback connections.
+The private numeric index is **%LOCALAPPDATA%/Prism for Codex/Standalone/usage-v1.json**. It stores numeric usage, model names, offsets and hashed identifiers. Chat bodies, prompts, tool arguments, keys and raw paths are not retained in it or sent to the statistics UI. Source-log deletion removes its contribution on a later scan; this is not an immutable usage archive.
 
-The portable folder includes English `START-HERE.md`, `快速开始.md`, and corresponding source in `source/`. The standalone guide explains every control and the first-launch states.
+## Daily controls
 
-## Documentation
+| Label | Action |
+| --- | --- |
+| **连接 Codex / 重新连接** | Start or reconnect the independent loader |
+| **暂停增强 / 恢复增强** | Remove/restore the Codex enhancement while keeping the collector |
+| **刷新** | Scan local token events now |
+| **数据目录** | Open the private numeric index and optional local prices |
+| **导入参考价** | Supplement other models using an existing local numeric price catalog |
+| **活动记录** | Expand/collapse recent activity |
+| **使用说明** | Open the bundled guide |
+| **退出 Prism** | Stop Prism and remove its enhancement; keep Codex running |
 
-- **[Standalone installation and daily use](docs/wiki/Standalone.md)**
-- [Controls and label glossary](docs/wiki/Usage.md)
-- [Wallpapers, Alcy, and history](docs/wiki/Wallpapers.md)
-- [Usage statistics: native and legacy](docs/wiki/Usage-Statistics.md)
-- [Features and limits](docs/wiki/Features.md)
-- [Privacy, permissions, and source access](docs/wiki/Privacy-and-Permissions.md)
-- [Troubleshooting](docs/wiki/Troubleshooting.md)
-- [Legacy 0.8.1 Tweaks installation](docs/wiki/Installation.md)
-- [Standalone validation](docs/STANDALONE-VALIDATION.md) and [earlier validation](docs/VALIDATION.md)
+Closing the window keeps Prism in the tray. Existing Codex settings and wallpaper storage are reused; do not clear Codex site data to update.
 
-Images identify their sources: isolated synthetic previews, owner-supplied older live captures, and separately credited public Tweaks manager examples. See [image provenance](docs/images/README.md).
+## Guides and validation
+
+- [Standalone setup, upgrade and recovery](docs/wiki/Standalone.md)
+- [Daily use](docs/wiki/Daily-Use.md), [controls](docs/wiki/Usage.md), [statistics and prices](docs/wiki/Usage-Statistics.md)
+- [Troubleshooting](docs/wiki/Troubleshooting.md), [FAQ](docs/wiki/FAQ.md), [privacy](docs/wiki/Privacy-and-Permissions.md)
+- [Release notes](docs/RELEASE_NOTES-0.9.0-alpha.4.md), [changelog](CHANGELOG.md), [validation](docs/STANDALONE-VALIDATION.md)
+
+**Validated:** 126 shared + 12 standalone unit tests, historical-cost/Today/home/detail browser regressions, independent CDP injection/RPC/reload/cleanup and native layout checks at 100/125/150/200%. Alpha.4 was also verified in the actual reference Codex installation on **127.0.0.1:9346**, with a numeric estimate and historical daily cost rows. Reference host: **Windows x64, Codex 26.1201.5006.0**. This remains an unsigned preview; other Codex builds, ARM64, macOS and Linux are not established by that check.
 
 ## Build from source
 
-On Windows x64 with official **Node 24.14.0**, npm, and the Windows .NET Framework C# compiler:
+Use Windows x64, the verified official **Node 24.14.0** binary and the Windows .NET Framework C# compiler:
 
 ```sh
 npm ci --include=dev --ignore-scripts
 npm test
 npm run test:standalone
 npm run build:preview
+npm run test:usage-history-cost
 npm run build:standalone
 npm run test:standalone-browser
 ```
 
-The build verifies the exact bundled Node binary against the published upstream SHA256 and includes its complete license. Browser tests require Chrome and run in a separate test profile. The root `.npmrc` keeps dev dependencies out of the legacy Tweaks runtime; source builds explicitly include them. Build output goes to `dist/Prism-Standalone-0.9.0-alpha.1-win-x64/`.
+Output: **dist/Prism-Standalone-0.9.0-alpha.4-win-x64/**. The build verifies the bundled Node binary's upstream SHA256 and includes its license and corresponding source. Browser tests use an isolated Chrome profile. The development checkout's **.npmrc** requires **--include=dev** for development dependencies.
 
-Do not rebuild over a running portable executable. Set `PRISM_STANDALONE_OUT` to a separate output directory, or stop that copy first. Local usage indexes, logs, accounts, API keys, and test profiles are excluded from the portable artifact.
+Do not rebuild over a running EXE. Set **PRISM_STANDALONE_OUT** to another output directory or stop that copy. **npm run package:release** builds a corresponding-source ZIP, not the portable executable; use the standalone build for the runnable folder.
+
+## Historical versions
+
+The main branch, guides and current release use **alpha.4 standalone**. [0.8.1 and its Tweaks instructions](https://github.com/dandelion-fen/codex-tweaks-prism-local/releases/tag/v0.8.1) remain available for rollback. Old tags retain their original code. The optional Tweaks compatibility metadata and adapter are retained for existing source consumers; they are not the current installation route. Keep one loader active at a time.
 
 ## Permissions and credits
 
-The standalone application executes local code as your Windows user and connects to the local Codex page through DevTools. Its bridge exposes numeric usage and fixed wallpaper operations, not arbitrary file reads or commands. It does not patch Codex installation files or change account login/API settings. Raw local log bytes are read for token metadata; message bodies are discarded, not stored or uploaded. See [Privacy and Permissions](docs/wiki/Privacy-and-Permissions.md).
+The application runs local code as your Windows user and connects to the local Codex page through DevTools. Its bridge exposes numeric usage and fixed wallpaper operations. It does not patch Codex installation files or change account/API settings. Raw log bytes are read locally for token metadata; message bodies are discarded. See [Privacy and Permissions](docs/wiki/Privacy-and-Permissions.md).
 
-New random wallpaper requests contact `https://t.alcy.cc/`; the service sees the request and IP address. Restoring saved history is offline. The project makes no model-response speedup or general safety guarantee.
-
-This is an independent, unofficial port based on **[Obsidian Prism by RMvdesi](https://github.com/RMvdesi/obsidian-prism)**, with selected **[Agy Powertools](https://github.com/WhiteBr1ck/agy-powertools)** effects. Lucide supplies icons. Codex Tweaks remains the host for the legacy release; the standalone loader and collector do not bundle or run Tweaks or CodexBar.
-
-The combined Prism source is **[GPL-3.0-only](LICENSE)**. Preserve [NOTICE](NOTICE), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), [LOCAL_NOTICES.md](LOCAL_NOTICES.md), and upstream attribution. Node and wallpaper artwork retain their own licenses. This project is not affiliated with OpenAI or an official release of its upstream projects.
+This unofficial downstream project adapts **[Obsidian Prism / RMvdesi](https://github.com/RMvdesi/obsidian-prism)** and selected **[Agy Powertools](https://github.com/WhiteBr1ck/agy-powertools)** effects. Lucide supplies interface icons; the native Prism application icon is original. The combined source is **[GPL-3.0-only](LICENSE)**. Preserve [NOTICE](NOTICE), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [LOCAL_NOTICES.md](LOCAL_NOTICES.md). Node, wallpapers and other components keep their own licenses. [Image provenance](docs/images/README.md) distinguishes synthetic previews, owner-supplied earlier captures and upstream examples. This is not an official OpenAI or upstream release.

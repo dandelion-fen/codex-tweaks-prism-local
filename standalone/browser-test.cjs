@@ -7,6 +7,7 @@ const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright');
 
 const root = path.resolve(__dirname,'..');
+const standaloneOut = process.env.PRISM_STANDALONE_OUT || path.join(root,'dist/Prism-Standalone-0.9.0-alpha.4-win-x64');
 const artifactDir = path.join(root,'tests/artifacts/standalone');
 async function listen(server) { await new Promise((resolve,reject)=>{ server.once('error',reject); server.listen(0,'127.0.0.1',resolve); }); return server.address().port; }
 async function main() {
@@ -43,8 +44,8 @@ async function main() {
       document.body.append(notice);
     });
     const errors=[];page.on('pageerror',error=>errors.push(error.message));
-    const javascript=await fs.readFile(path.join(root,'dist/Prism-Standalone-0.9.0-alpha.4-win-x64/app/renderer.js'),'utf8');
-    const css=await fs.readFile(path.join(root,'dist/Prism-Standalone-0.9.0-alpha.4-win-x64/app/renderer.css'),'utf8');
+    const javascript=await fs.readFile(path.join(standaloneOut,'app/renderer.js'),'utf8');
+    const css=await fs.readFile(path.join(standaloneOut,'app/renderer.css'),'utf8');
     assert.equal(allowedTarget({type:'page',url:'https://example.com/'}),false);
     assert.equal(allowedTarget({type:'page',url:'app://-/index.html?initialRoute=/avatar-overlay'}),false);
     assert.equal(allowedTarget({type:'page',url:'app://-/index.html'}),true);

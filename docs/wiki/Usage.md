@@ -104,7 +104,7 @@ Small configuration changes save automatically to localStorage. Export produces 
 
 For a backup, open **More → Configuration / 配置 → Export / 导出** and keep the JSON with your original picture files. To restore, use **Import / 导入**, select that settings JSON, and reselect an image if needed. Importing a picture and importing settings are separate actions.
 
-Pause/resume is a quick visual toggle. In standalone mode use **停止视觉增强** to stop injected visuals or **退出 Prism** to stop the application/background process. In legacy mode disable the package in Tweaks. Cleanup removes owned elements, observers, animation work, and reversible style changes.
+Pause/resume is a quick visual toggle. In standalone mode use **暂停增强 / 恢复增强** to remove/restore the enhancement or **退出 Prism** to stop the application/background process. In legacy mode disable the package in Tweaks. Cleanup removes owned elements, observers, animation work, and reversible style changes.
 
 For token panels, see [Usage Statistics](Usage-Statistics.md).
 

@@ -1,4 +1,4 @@
-// Modified 2026-12-06: portable source archive with complete legal notices.
+// Current corresponding-source archive; runnable portable builds use build-standalone.
 const fs = require('node:fs');
 const path = require('node:path');
 const { crc32 } = require('node:zlib');
@@ -7,7 +7,7 @@ const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'))
 const files = [];
 const legal = ['LICENSE', 'LICENSE-AGY', 'LICENSE-MIT-0.1', 'NOTICE', 'THIRD_PARTY_NOTICES.md', 'LOCAL_NOTICES.md'];
 for (const file of ['package.json', 'package-lock.json', 'README.md', 'CHANGELOG.md', 'PORTING.md', 'FEATURE-AUDIT.md', '.npmrc', '.gitignore', '.gitattributes', ...legal]) files.push(file);
-for (const folder of ['src', 'scripts', 'preview', 'tests', 'docs', '.github']) {
+for (const folder of ['src', 'standalone', 'scripts', 'preview', 'tests', 'docs', '.github']) {
   const walk = relative => {
     for (const entry of fs.readdirSync(path.join(root, relative), { withFileTypes: true })) {
       if (['node_modules', 'artifacts', '.git', '.reference', '.backups', '__pycache__'].includes(entry.name)) continue;
@@ -43,6 +43,6 @@ end.writeUInt32LE(0x06054b50, 0); end.writeUInt16LE(files.length, 8); end.writeU
 end.writeUInt32LE(directory.length, 12); end.writeUInt32LE(offset, 16);
 const output = path.join(root, 'dist');
 fs.mkdirSync(output, { recursive: true });
-const archive = path.join(output, `Prism-for-Codex-${pkg.version}.zip`);
+const archive = path.join(output, `Prism-Standalone-Source-${pkg.version}.zip`);
 fs.writeFileSync(archive, Buffer.concat([...dataParts, directory, end]));
 console.log(`Created ${path.relative(root, archive)} (${files.length} files)`);

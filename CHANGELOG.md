@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.9.0-alpha.4 — Current standalone release
+
+- Embed verified OpenAI Standard / short-context reference prices for six exact model IDs, dated 2026-12-08. Preserve existing local catalogs; keep unsupported IDs separately unpriced.
+- Show loaded version, official price source/date, known cost subtotals and historical daily fees in the usage dialog.
+- Publish the redesigned native window and multiresolution Prism icon developed in alpha.2, plus historical-cost fixes from alpha.3.
+- Align main-branch metadata, English README/Wiki, screenshots, portable/source packages and release links with alpha.4. Keep older tags for rollback.
+- Pass 138 unit tests and focused browser/native checks; verify the actual alpha.4 renderer on the reference Codex connection with numeric historical fees.
+
+## 0.9.0-alpha.3 — Historical daily costs (local development)
+
+- Retain known reference cost subtotals when other selected rows are unpriced; distinguish partial costs, wholly unknown prices and genuine zero estimates.
+- Add newest-first daily token/cost rows, model/date filters and bounded pagination. Keep key columns visible in narrow windows.
+
+## 0.9.0-alpha.2 — Native dashboard redesign (local development)
+
+- Replace the old log-oriented window with a dark native dashboard, custom title bar, separate status/usage cards, shortcut tiles and collapsible activity.
+- Add an original Prism icon for the EXE, tray and shortcuts; validate 100/125/150/200% logical layouts.
+- Keep connection status independent from import notifications and suppress repeated identical activity.
+
 ## 0.9.0-alpha.1 — Independent Windows application
 
 - Add Prism.exe with tray controls, its own verified loopback Codex loader, bundled Node runtime and cleanup lifecycle. No Tweaks, CodexBar, separate Node installation or npm is needed to run the portable build.

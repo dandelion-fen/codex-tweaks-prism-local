@@ -1,15 +1,17 @@
 {
   "name": "ct-prism-local",
-  "version": "0.8.1",
+  "version": "0.9.0-alpha.4",
   "private": true,
-  "description": "Prism for Codex: optical themes, Alcy wallpapers with local history, task beams and local usage dashboards.",
+  "description": "Prism Standalone for Codex: native Windows dashboard, themes, Alcy wallpaper history, local token collection and official reference costs.",
   "type": "module",
   "license": "GPL-3.0-only",
   "keywords": [
-    "codex-tweaks-package",
-    "codex-tweaks-theme",
-    "codex-tweaks-workflow",
-    "codex-tweaks-node"
+    "codex",
+    "prism",
+    "windows",
+    "standalone",
+    "wallpapers",
+    "usage-statistics"
   ],
   "scripts": {
     "build:standalone": "node scripts/build-standalone.cjs",

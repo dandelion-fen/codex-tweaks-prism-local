@@ -45,7 +45,7 @@ async function main() {
     }
   }
   for (const dir of ['src','standalone','scripts','tests','preview','docs']) copySources(path.join(root,dir),path.join(source,dir));
-  for(const name of ['package.json','package-lock.json','.gitattributes','.npmrc','README.md','LICENSE','LICENSE-AGY','LICENSE-MIT-0.1','NOTICE','PORTING.md','THIRD_PARTY_NOTICES.md','LOCAL_NOTICES.md']) {
+  for(const name of ['package.json','package-lock.json','.gitattributes','.npmrc','README.md','CHANGELOG.md','LICENSE','LICENSE-AGY','LICENSE-MIT-0.1','NOTICE','PORTING.md','THIRD_PARTY_NOTICES.md','LOCAL_NOTICES.md']) {
     fs.copyFileSync(path.join(root,name),path.join(source,name));
     if(/^(LICENSE|NOTICE|.*NOTICES)/.test(name)) fs.copyFileSync(path.join(root,name),path.join(out,name));
   }

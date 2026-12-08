@@ -1,14 +1,14 @@
-**Prism for Codex**
+**Prism for Codex · alpha.4**
 
 - [Home](Home)
-- [Standalone 0.9.0-alpha.1](Standalone)
-- [Legacy 0.8.1 Installation](Installation)
-- [Daily Use and Startup](Daily-Use)
-- [Usage](Usage)
+- [Install Standalone alpha.4](Standalone)
+- [Daily Use and Updates](Daily-Use)
+- [Usage and Controls](Usage)
+- [Usage Statistics and Prices](Usage-Statistics)
 - [Wallpapers and History](Wallpapers)
 - [Features](Features)
-- [Usage Statistics](Usage-Statistics)
-- [Frequently Asked Questions](FAQ)
+- [FAQ](FAQ)
 - [Privacy and Permissions](Privacy-and-Permissions)
 - [Troubleshooting](Troubleshooting)
 - [Development](Development)
+- [Legacy 0.8.1 Archive](Installation)

@@ -1,8 +1,16 @@
 # Troubleshooting
 
-## Standalone 0.9.0-alpha.1
+## Standalone 0.9.0-alpha.4
 
 Use the [standalone troubleshooting table](Standalone.md#troubleshooting). Extract the complete portable folder, exit Tweaks, open Prism.exe, and check its actual connection plus the Codex toolbar. A running Codex with no local connection must be fully quit after saving work before Prism can relaunch it. Native usage refresh runs Prism's own scan; CodexBar is not required. Missing historical baselines remain partial, and missing prices remain `--`.
+
+### Still seeing alpha.1/alpha.2 or no daily fee table
+
+Click **退出 Prism** in the old window/tray, open the alpha.4 EXE, and check both the native window and statistics dialog show **0.9.0-alpha.4**. Update desktop, Start-menu and pinned shortcuts; an old **Codex + Prism** helper can still invoke Tweaks. Merely extracting a new ZIP or pressing X does not switch the running host.
+
+### Reference fees are missing
+
+Alpha.4 embeds verified official Standard / short-context prices for six exact models, with no price import required. Open **Prism 用量统计**, select all models and a historical range, and inspect **每日用量与参考费用**. Known subtotals remain visible; unsupported models are listed as unpriced. The source and date appear above the daily table. Do not assign arbitrary prices to **codex-auto-review**. See [Usage Statistics](Usage-Statistics.md).
 
 ## Legacy 0.8.1 Tweaks package
 

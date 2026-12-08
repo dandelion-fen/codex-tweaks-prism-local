@@ -1,113 +1,109 @@
-# Standalone Prism for Codex on Windows
+# Install Prism Standalone 0.9.0-alpha.4
 
-**Version: 0.9.0-alpha.1 · Windows x64 · development preview**
-
-Prism now has its own loader, tray application, bundled runtime and native local token collector. **No Codex Tweaks, CodexBar, separate Node installation, npm, or Git is needed to run the portable build.** You still need the installed Codex desktop app and its normal account/API setup.
+**Windows x64 preview. Codex is the only external application required.** Prism includes its own runtime, loader, tray app and native statistics collector. No Tweaks, CodexBar, npm or Git is required to use it.
 
 ## 1. Download and extract
 
-Open the **[0.9.0-alpha.1 release](https://github.com/dandelion-fen/codex-tweaks-prism-local/releases/tag/v0.9.0-alpha.1)** and download:
+Open the [alpha.4 release](https://github.com/dandelion-fen/codex-tweaks-prism-local/releases/tag/v0.9.0-alpha.4) and download:
 
-- **`Prism-Standalone-0.9.0-alpha.1-win-x64.zip`** — portable application, bundled runtime, legal notices, English/Chinese guides, and corresponding source.
-- **`Prism-Standalone-0.9.0-alpha.1-win-x64.zip.sha256`** — checksum for the exact ZIP.
+- **Prism-Standalone-0.9.0-alpha.4-win-x64.zip** — runnable folder, runtime, English/Chinese guides, legal notices and corresponding source.
+- **Prism-Standalone-0.9.0-alpha.4-win-x64.zip.sha256** — checksum for that ZIP.
 
-Extract the whole ZIP to a permanent folder. Inside it, keep `Prism.exe`, `app/`, and `runtime/` together. Do not run the EXE from inside the compressed ZIP, copy it by itself, or import this ZIP into Tweaks.
+Extract the entire ZIP into a permanent folder. Keep **Prism.exe**, **app/** and **runtime/** together. Do not run it inside the ZIP or import it into Tweaks.
 
-**Expected result:** you can see `Prism.exe`, `START-HERE.md`, `快速开始.md`, and the two runtime folders.
+## 2. Stop an old loader
 
-## 2. First migration from Tweaks
+Exit older Prism through **退出 Prism**. The window X only hides it in the tray. If migrating from Tweaks, exit Tweaks through its tray too; CodexBar can be closed. Keep existing settings and original pictures. Do not clear Codex browser storage.
 
-1. Exit **Codex Tweaks** using its tray menu. Closing its window alone may leave it running.
-2. CodexBar can be closed. Keep the old packages and settings until you are satisfied with the independent version.
-3. Do not delete Codex browser storage. Prism reuses the same settings key and IndexedDB images in the actual Codex origin.
-4. Open **Prism.exe**.
+## 3. Start and connect
 
-The standalone loader checks for a running Tweaks frontend/backend and asks you to exit it before connecting. It does not uninstall or rewrite your old setup.
-
-## 3. Connect Codex
+Open the extracted **Prism.exe**.
 
 | Current state | Action | Expected result |
 | --- | --- | --- |
-| Codex is fully closed | Open Prism.exe | Prism attempts to launch Codex with its own loopback connection |
-| Codex already has a verified local connection | Click **启动 / 连接 Codex** | Prism attaches and its controls appear |
-| Codex is running without a local connection | Save work, quit Codex including its tray process, then click **启动 / 连接 Codex** | Codex starts with a usable connection; your active chat is not force-closed |
-| Tweaks is still running | Exit it from the tray, then click **启动 / 连接 Codex** | The standalone loader can take over |
-| A port belongs to another program or listens beyond loopback | Resolve that conflict first | Prism refuses that connection rather than attaching to it |
+| Codex is fully closed | Open Prism.exe | Prism attempts to launch Codex with its own local connection |
+| Codex has a verified local connection | Click **连接 Codex / 重新连接** | The Prism controls appear |
+| Codex is running without a local connection | Save work, quit Codex fully, then click **连接 Codex** | Codex starts with a usable connection |
+| Tweaks or an older Prism is running | Exit it completely first | A single independent loader can take over |
+| Port ownership/address check fails | Resolve the specific conflict | Prism refuses an unverified connection |
 
-New launches use port **9346**. During migration, an existing **9335** connection can be reused only after checking that its listener belongs to the installed Codex executable and Tweaks is stopped.
+New launches use **127.0.0.1:9346**. An existing **9335** connection is reused only after checking listener ownership and stopping Tweaks. Prism does not force-close your active chat.
 
-**Success is more than a status label:** the palette, usage, shuffle/history and pause controls must appear and respond in Codex. A newer Codex process on port 9346 and the standalone 0.9.0-alpha.1 renderer were verified on the reference machine after the user's reconnect. This is not a promise of compatibility with every host build.
+Confirm **0.9.0-alpha.4**, **已连接 Codex**, and working palette/chart/shuffle buttons in Codex.
 
-## 4. Control window and daily use
+![Current control center](../images/standalone-control-center.png)
+
+*Native render with synthetic example counts; no private account data.*
+
+## 4. Learn the window
 
 | Label | Meaning |
 | --- | --- |
-| **启动 / 连接 Codex** | Start/reconnect Codex or resume the visual loader |
-| **刷新用量** | Run a native local usage scan now |
-| **停止视觉增强** | Remove the injected UI while retaining the standalone collector |
-| **价格与数据目录** | Open Prism's own private data folder |
-| **导入已有参考价** | Copy valid numeric prices from an existing local reference catalog, if available |
-| **使用说明** | Open the bundled English guide |
-| **退出 Prism** | Remove the enhancement and stop Prism's background process; leave Codex running |
+| **连接 Codex / 重新连接** | Start/reconnect the independent loader |
+| **暂停增强 / 恢复增强** | Remove/restore the Codex enhancement; collector remains |
+| **刷新** | Scan local usage events now |
+| **数据目录** | Open Prism's numeric index and optional local prices |
+| **导入参考价** | Supplement other models from an existing local numeric catalog |
+| **使用说明** | Open the bundled guide |
+| **活动记录 / 收起记录** | Expand/collapse unique activity events |
+| **退出 Prism** | Stop Prism and remove its enhancement, leaving Codex running |
 
-Open **Prism.exe** for daily use. Closing its control window leaves the app in the system tray; double-click the tray icon to reopen it. The standalone executable also prevents duplicate tray instances.
-
-![Native usage overview in the standalone isolated preview](../images/standalone-native-usage.png)
-
-*Isolated renderer capture with synthetic usage. The native-source label and Today filter are implemented controls, not real account totals.*
-
-Use the same [appearance, wallpaper and conversation controls](Usage.md) as before. No daily package compilation, npm install, or separate CodexBar scan is needed.
+The title bar supports drag, resize, maximize and minimize. X hides the app to its tray; double-click the tray icon to reopen. Price notifications do not replace the connection status.
 
 ## Native usage and reference prices
 
-Prism scans **native Codex usage events** on start, on a manual refresh and every **30 seconds** while running. The roots are `CODEX_HOME/sessions` and `CODEX_HOME/archived_sessions`, or `~/.codex` when CODEX_HOME is unset. The newest modified logs are processed first; large histories resume across bounded passes.
+Prism scans token-count/model metadata under **CODEX_HOME/sessions** and **archived_sessions**, or **~/.codex**. Scans run at startup, on refresh and every **30 seconds**. Large histories resume in bounded passes, with recent logs first. Repeated cumulative records and copied fork history are deduplicated.
 
-The collector extracts timestamp, model and numeric token-count metadata. It deduplicates repeated cumulative snapshots and copied fork history. Raw log bytes are read locally; message text, instructions, tool arguments, credentials and raw paths are not retained in the numeric index or sent to the renderer. The UI receives day/model aggregates.
+Open **Prism 用量统计** in Codex. Choose Today/7/30/90/all dates and a model. **每日用量与参考费用** shows recorded dates newest first; **较早记录** opens earlier pages after 30 dates. The homepage overview also has Today/7/30/all filters.
 
-- **Today** is the local calendar day in the collector's timezone, not a rolling 24-hour window.
-- New usage appears only after Codex writes a usage event. A streaming reply can be ahead of the persisted counts.
-- Missing baseline/invalid rows, partial writes and unreadable files remain disclosed; unknown usage is not presented as an invented zero.
-- Deleting a source log removes its contribution on a later scan. This index is not a permanent archive.
-- Model rates are optional and stored in Prism's own `pricing.json`. First startup can migrate an existing compatible numeric price catalog without launching CodexBar. Missing rates display `--`.
-- Rates are USD per million tokens; cached input is included in input, reasoning is included in output. Values are reference estimates, not API relay bills, account balances, quota, or request timing.
-- The alpha does not download prices automatically. Open **价格与数据目录** to edit your own rates; the bundled guide includes a clearly labeled example.
+The bundled official **Standard / short-context** price snapshot was verified **2026-12-08** for **gpt-6.2-astra, gpt-6.2-sol, gpt-6-astra, gpt-6.1-sol, gpt-5.6-sol and gpt-5.5**. It is used before old local rates, without an API key, network price fetch or CodexBar installation. The detailed panel displays its build version, source link and price date.
 
-## What is stored
+![Daily costs and pricing source](../images/standalone-history-costs.png)
 
-```text
-%LOCALAPPDATA%/Prism for Codex/Standalone/
-  usage-v1.json    private incremental numeric usage index
-  pricing.json     optional model reference rates
-```
+*Synthetic regression capture. Actual amounts depend on the locally collected usage.*
 
-Appearance and pictures remain in Codex's browser storage. Configuration export does not include wallpaper pixels or the private usage index. Do not upload the index or raw logs to a public issue.
+Mixed pricing shows **已知参考费用**, excluding unpriced usage. Partial day/model rows show **已知部分**; wholly unknown costs show **--**; known zero costs show **$0.00**. **codex-auto-review** has no verified standalone public price in this snapshot and stays separately unpriced.
 
-Requesting a new Alcy wallpaper contacts the service. Viewing/restoring saved history is offline. See [Wallpapers](Wallpapers.md) and [Privacy and Permissions](Privacy-and-Permissions.md).
+Other exact models can use optional rates in **pricing.json**, or **导入参考价**. Existing local price files are preserved. Rates are USD per million tokens, with cached input included in input and reasoning included in output.
 
-## Update, remove, or roll back
+Historical usage uses the current reference snapshot. This does not reconstruct historical rates, actual speed tiers, long-context premiums, cache-write quantities, tools, regional processing or relay invoices. Price updates are bundled, not automatically fetched. See [official price provenance](https://github.com/dandelion-fen/codex-tweaks-prism-local/blob/main/docs/OFFICIAL-REFERENCE-PRICES.md).
 
-**Update:** exit Prism from its tray menu, extract the new portable build, then open its executable. Keep the app's local data if you want to retain the numeric index and prices. This preview has no automatic updater.
+## Data and completeness
 
-**Remove:** exit Prism, then delete only the extracted portable folder. User data and Codex pictures/settings are separate; keep or remove them deliberately.
+The private directory **%LOCALAPPDATA%/Prism for Codex/Standalone/** contains:
 
-**Rollback:** exit standalone Prism before starting your previous Tweaks setup. [Legacy 0.8.1 installation](Installation.md) is retained. The standalone release does not remove older releases or uninstall the old tools.
+- **usage-v1.json**: numeric usage, model names, offsets and hashed source/session identifiers.
+- **pricing.json**: optional local model rates.
+
+Chat bodies, prompts, tool arguments, keys and raw paths are not retained in that index or sent to statistics. Only day/model totals reach the renderer. Counts appear after Codex writes usage events. Missing baselines, invalid rows, unfinished writes or inaccessible files remain disclosed. Source-log deletion removes its contribution on a later scan.
+
+Appearance/settings and pictures use the existing Codex browser storage. Preview profiles are separate. New Alcy pictures require network requests; history restoration is offline.
+
+## Update, remove or roll back
+
+1. Exit Prism using **退出 Prism**.
+2. Extract the new full folder and open its EXE.
+3. Update **every** desktop, Start-menu and pinned shortcut to that EXE.
+4. Check the control window **and usage dialog** report the new version.
+
+Downloading/extracting a new version cannot replace an already-running old instance. A legacy **Codex + Prism** shortcut may still invoke Tweaks; retarget it to the independent EXE if using standalone. Keep older folders/settings until the new version works.
+
+To remove Prism, exit it and remove only the extracted program folder. Data/settings are separate. For rollback, exit standalone before using the [legacy 0.8.1 release](Installation.md).
 
 ## Troubleshooting
 
 | Symptom | Check |
 | --- | --- |
-| Windows cannot find runtime files | Extract the whole ZIP; keep app/ and runtime/ beside Prism.exe |
-| No Codex installation found | Install/open Codex normally for the same Windows user |
-| Message asks to exit Tweaks | Quit both its frontend and backend via its normal tray exit |
-| Codex is open, but no connection | Save work and quit it completely; reconnect through Prism |
-| Connected but no controls | Check for another loader, use stop/resume once, and report exact Codex version if it persists |
-| Today is missing | Refresh in Prism, choose Today and all models; check whether Codex has written usage events |
-| Historical totals are incomplete | Let pending scans continue; older missing cumulative baselines cannot be reconstructed by refreshing |
-| Cost is `--` | Add rates or import an existing numeric price catalog; token totals do not require prices |
-| Old pictures are missing | Confirm this is the same Codex origin/profile; preview profiles have separate storage |
+| Missing runtime files | Extract the whole ZIP and keep the three components together |
+| Still seeing an old version | Exit to release the single-instance lock; fix Start-menu/pinned shortcuts |
+| No Codex installation | Open/install Codex for the same Windows user |
+| No usable connection | Stop Tweaks; if necessary save work and fully quit Codex before reconnecting |
+| Connected but no controls | Confirm the loaded version and another loader is not active |
+| Today is absent | Refresh and choose all models; Codex must have persisted usage events |
+| Historical cost shows **--** | Verify alpha.4; known official costs should remain visible while unpriced IDs are listed |
+| History is incomplete | Let pending scans continue; missing cumulative baselines cannot be guessed |
+| Old pictures are missing | Confirm the same Codex origin/profile; do not clear browser data |
 
-## Validation and support boundary
+## Validation boundary
 
-Reference: Windows x64, Codex **26.1201.5006.0**, standalone **0.9.0-alpha.1**. The build remains an unsigned alpha. ARM64/macOS/Linux and other Codex builds are not established by this test.
-
-135 unit tests, isolated CDP injection/reload/cleanup, native Today totals, retained settings/wallpaper, and offline restoration of an existing history item were checked. See the [complete validation record](https://github.com/dandelion-fen/codex-tweaks-prism-local/blob/main/docs/STANDALONE-VALIDATION.md). Report only sanitized error text and versions; avoid sharing chats, indexes or keys.
+Reference: Windows x64, Codex **26.1201.5006.0**. Alpha.4 was loaded on the actual **9346** connection and displayed an estimate and historical daily costs. **138 unit tests**, isolated RPC/injection/reload/cleanup, historical-cost/Today/home/detail regressions and native 100/125/150/200% layouts passed. See [validation](https://github.com/dandelion-fen/codex-tweaks-prism-local/blob/main/docs/STANDALONE-VALIDATION.md). This remains an unsigned alpha, not validation of every host/platform.

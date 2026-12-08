@@ -1,1 +1,1 @@
-Prism 0.9.0-alpha.1 standalone / 0.8.1 legacy Tweaks package · GPL-3.0-only. Images distinguish synthetic, owner-supplied and upstream captures; wallpaper rights remain separate. [Standalone](Standalone) · [Start here](Home) · [Help](Troubleshooting)
+Prism **0.9.0-alpha.4 standalone** · Windows x64 preview · GPL-3.0-only. [Install](Standalone) · [Home](Home) · [Help](Troubleshooting). Historical 0.8.1 remains a rollback option. Images label synthetic/live/upstream provenance; wallpaper rights remain separate.
