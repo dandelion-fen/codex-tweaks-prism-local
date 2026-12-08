@@ -39,4 +39,4 @@ The toolbar's pause button controls visual treatment. The native control window'
 
 A new ZIP does not update an already-running process. Use a shortcut to the current Prism EXE. Do not clear Codex browser storage; existing themes and wallpaper history are reused.
 
-The latest release is [alpha.5](https://github.com/dandelion-fen/codex-tweaks-prism-local/releases/tag/v0.9.0-alpha.5). There is no self-updater or automatic Windows login-startup installation.
+The latest release is [alpha.5](https://github.com/dandelion-fen/prism-for-codex/releases/tag/v0.9.0-alpha.5). There is no self-updater or automatic Windows login-startup installation.

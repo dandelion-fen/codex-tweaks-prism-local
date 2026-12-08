@@ -23,7 +23,7 @@ if (!fs.existsSync(path.join(root, 'preview/dist/preview.js'))) throw new Error(
 const dataParts = [], central = [];
 let offset = 0;
 for (const relative of files.sort()) {
-  const name = Buffer.from(`codex-tweaks-prism-local/${relative}`, 'utf8');
+  const name = Buffer.from(`prism-for-codex/${relative}`, 'utf8');
   const body = fs.readFileSync(path.join(root, relative));
   const checksum = crc32(body) >>> 0;
   const header = Buffer.alloc(30);

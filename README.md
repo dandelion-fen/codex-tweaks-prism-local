@@ -4,7 +4,7 @@
 
 **Current version: 0.9.0-alpha.5 · Windows x64 preview**
 
-**[Download alpha.5](https://github.com/dandelion-fen/codex-tweaks-prism-local/releases/tag/v0.9.0-alpha.5) · [Installation guide](https://github.com/dandelion-fen/codex-tweaks-prism-local/wiki/Standalone) · [中文快速开始](standalone/快速开始.md) · [Wiki](https://github.com/dandelion-fen/codex-tweaks-prism-local/wiki)**
+**[Download alpha.5](https://github.com/dandelion-fen/prism-for-codex/releases/tag/v0.9.0-alpha.5) · [Installation guide](https://github.com/dandelion-fen/prism-for-codex/wiki/Standalone) · [中文快速开始](standalone/快速开始.md) · [Wiki](https://github.com/dandelion-fen/prism-for-codex/wiki)**
 
 Prism includes its own loader, tray application, Node runtime and native local token collector. **Install Codex, then extract the Prism portable folder and open Prism.exe. Its runtime is included.** Codex keeps its existing sign-in/API configuration.
 
@@ -14,7 +14,7 @@ Prism includes its own loader, tray application, Node runtime and native local t
 
 ## Install in five steps
 
-1. Download **[Prism-Standalone-0.9.0-alpha.5-win-x64.zip](https://github.com/dandelion-fen/codex-tweaks-prism-local/releases/download/v0.9.0-alpha.5/Prism-Standalone-0.9.0-alpha.5-win-x64.zip)**. The release includes a SHA256 checksum.
+1. Download **[Prism-Standalone-0.9.0-alpha.5-win-x64.zip](https://github.com/dandelion-fen/prism-for-codex/releases/download/v0.9.0-alpha.5/Prism-Standalone-0.9.0-alpha.5-win-x64.zip)**. The release includes a SHA256 checksum.
 2. Extract **the entire ZIP** into a permanent folder. Keep **Prism.exe**, **app/** and **runtime/** together. Run the extracted EXE.
 3. Exit any older Prism using **退出 Prism**. The window X only hides it in the tray. Keep existing settings and pictures.
 4. Open **Prism.exe**. If Codex is closed, Prism attempts to launch and connect. If Codex already has a verified local connection, it can reuse it. If Codex is running without a usable connection, save work and fully exit Codex before clicking **连接 Codex**. Prism does not force-close an active chat.

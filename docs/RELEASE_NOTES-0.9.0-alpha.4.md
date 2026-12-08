@@ -29,4 +29,4 @@ Unknown IDs such as **codex-auto-review** are separately unpriced; no model rate
 
 This remains an **unsigned Windows x64 alpha**. Reference Codex build: **26.1201.5006.0**. Other builds, Windows ARM64, macOS and Linux require separate validation. Earlier incomplete cumulative baselines remain explicitly partial.
 
-**[Installation](https://github.com/dandelion-fen/codex-tweaks-prism-local/wiki/Standalone) · [Usage and prices](https://github.com/dandelion-fen/codex-tweaks-prism-local/wiki/Usage-Statistics) · [Validation](https://github.com/dandelion-fen/codex-tweaks-prism-local/blob/main/docs/STANDALONE-VALIDATION.md) · [Changelog](https://github.com/dandelion-fen/codex-tweaks-prism-local/blob/main/CHANGELOG.md)**
+**[Installation](https://github.com/dandelion-fen/prism-for-codex/wiki/Standalone) · [Usage and prices](https://github.com/dandelion-fen/prism-for-codex/wiki/Usage-Statistics) · [Validation](https://github.com/dandelion-fen/prism-for-codex/blob/main/docs/STANDALONE-VALIDATION.md) · [Changelog](https://github.com/dandelion-fen/prism-for-codex/blob/main/CHANGELOG.md)**

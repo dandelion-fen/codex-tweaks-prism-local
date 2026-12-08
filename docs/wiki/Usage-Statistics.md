@@ -31,7 +31,7 @@ Prism embeds a manually verified **2026-12-08**, **Standard / short-context** sn
 | gpt-5.6-sol | $5 | $0.50 | $30 |
 | gpt-5.5 | $5 | $0.50 | $30 |
 
-Units: **USD per million text tokens**. Sources and verification record: [official reference prices](https://github.com/dandelion-fen/codex-tweaks-prism-local/blob/main/docs/OFFICIAL-REFERENCE-PRICES.md), [OpenAI pricing](https://developers.openai.com/api/docs/pricing).
+Units: **USD per million text tokens**. Sources and verification record: [official reference prices](https://github.com/dandelion-fen/prism-for-codex/blob/main/docs/OFFICIAL-REFERENCE-PRICES.md), [OpenAI pricing](https://developers.openai.com/api/docs/pricing).
 
 These entries take priority over old imported values. They work with no local catalog, network price fetch or account API. Other model IDs can use optional local rates from **数据目录 → pricing.json**. **导入参考价** can supplement these from a compatible existing catalog. Built-in resolution preserves existing local files.
 
@@ -59,4 +59,4 @@ Today is the local calendar day in the collector's timezone. Usage appears after
 
 The index **%LOCALAPPDATA%/Prism for Codex/Standalone/usage-v1.json** retains numeric counters, model names, offsets and hashed identifiers. Raw log bytes are read locally for relevant metadata; chat text, prompts, tool arguments, API keys and raw paths are not retained or sent to statistics. Source-log deletion removes its contribution on a later scan. Do not upload private indexes or raw logs.
 
-Request counts, TTFT, output speed and account quota remain **--** because the collector does not provide those metrics. [Standalone](Standalone.md), [privacy](Privacy-and-Permissions.md) and [validation](https://github.com/dandelion-fen/codex-tweaks-prism-local/blob/main/docs/STANDALONE-VALIDATION.md) explain the scope.
+Request counts, TTFT, output speed and account quota remain **--** because the collector does not provide those metrics. [Standalone](Standalone.md), [privacy](Privacy-and-Permissions.md) and [validation](https://github.com/dandelion-fen/prism-for-codex/blob/main/docs/STANDALONE-VALIDATION.md) explain the scope.

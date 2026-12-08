@@ -57,10 +57,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/dandelion-fen/codex-tweaks-prism-local.git"
+    "url": "https://github.com/dandelion-fen/prism-for-codex.git"
   },
-  "homepage": "https://github.com/dandelion-fen/codex-tweaks-prism-local/wiki",
+  "homepage": "https://github.com/dandelion-fen/prism-for-codex/wiki",
   "bugs": {
-    "url": "https://github.com/dandelion-fen/codex-tweaks-prism-local/issues"
+    "url": "https://github.com/dandelion-fen/prism-for-codex/issues"
   }
 }

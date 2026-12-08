@@ -4,7 +4,7 @@
 
 ## 1. Download and extract
 
-Open the [alpha.5 release](https://github.com/dandelion-fen/codex-tweaks-prism-local/releases/tag/v0.9.0-alpha.5) and download:
+Open the [alpha.5 release](https://github.com/dandelion-fen/prism-for-codex/releases/tag/v0.9.0-alpha.5) and download:
 
 - **Prism-Standalone-0.9.0-alpha.5-win-x64.zip** — runnable folder, runtime, English/Chinese guides, legal notices and corresponding source.
 - **Prism-Standalone-0.9.0-alpha.5-win-x64.zip.sha256** — checksum for that ZIP.
@@ -70,7 +70,7 @@ Mixed pricing shows **已知参考费用**, excluding unpriced usage. Partial da
 
 Other exact models can use optional rates in **pricing.json**, or **导入参考价**. Existing local price files are preserved. Rates are USD per million tokens, with cached input included in input and reasoning included in output.
 
-Historical usage uses the current reference snapshot. This does not reconstruct historical rates, actual speed tiers, long-context premiums, cache-write quantities, tools, regional processing or relay invoices. Price updates are bundled, not automatically fetched. See [official price provenance](https://github.com/dandelion-fen/codex-tweaks-prism-local/blob/main/docs/OFFICIAL-REFERENCE-PRICES.md).
+Historical usage uses the current reference snapshot. This does not reconstruct historical rates, actual speed tiers, long-context premiums, cache-write quantities, tools, regional processing or relay invoices. Price updates are bundled, not automatically fetched. See [official price provenance](https://github.com/dandelion-fen/prism-for-codex/blob/main/docs/OFFICIAL-REFERENCE-PRICES.md).
 
 ## Data and completeness
 
@@ -110,4 +110,4 @@ To remove Prism, exit it and remove only the extracted program folder. Data/sett
 
 ## Validation boundary
 
-Reference: Windows x64, Codex **26.1201.5006.0**. The alpha.4 reference build was loaded on the actual **9346** connection and displayed an estimate and historical daily costs. **138 unit tests**, isolated RPC/injection/reload/cleanup, historical-cost/Today/home/detail regressions and native 100/125/150/200% layouts passed. See [validation](https://github.com/dandelion-fen/codex-tweaks-prism-local/blob/main/docs/STANDALONE-VALIDATION.md). This remains an unsigned alpha, not validation of every host/platform.
+Reference: Windows x64, Codex **26.1201.5006.0**. The alpha.4 reference build was loaded on the actual **9346** connection and displayed an estimate and historical daily costs. **138 unit tests**, isolated RPC/injection/reload/cleanup, historical-cost/Today/home/detail regressions and native 100/125/150/200% layouts passed. See [validation](https://github.com/dandelion-fen/prism-for-codex/blob/main/docs/STANDALONE-VALIDATION.md). This remains an unsigned alpha, not validation of every host/platform.

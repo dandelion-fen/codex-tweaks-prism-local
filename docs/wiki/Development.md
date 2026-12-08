@@ -50,6 +50,6 @@ Inspect generated screenshots before publication and label synthetic data. Keep 
 
 ## Validation boundary
 
-See [validation](https://github.com/dandelion-fen/codex-tweaks-prism-local/blob/main/docs/STANDALONE-VALIDATION.md). Historical costs were verified in the reference Windows Codex installation. Other Codex builds and platforms require separate acceptance. Preserve missing-data states instead of inventing usage, prices or quota.
+See [validation](https://github.com/dandelion-fen/prism-for-codex/blob/main/docs/STANDALONE-VALIDATION.md). Historical costs were verified in the reference Windows Codex installation. Other Codex builds and platforms require separate acceptance. Preserve missing-data states instead of inventing usage, prices or quota.
 
 Contributions should scope styles, maintain cleanup, preserve source attribution and update affected guides.

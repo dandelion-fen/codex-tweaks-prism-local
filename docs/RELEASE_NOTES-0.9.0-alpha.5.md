@@ -24,4 +24,4 @@ The update repeats the **126 shared + 12 native unit tests**, focused usage/hist
 
 This remains an **unsigned Windows x64 alpha**. Reference Codex build: **26.1201.5006.0**. Other builds and platforms need separate acceptance. The portable ZIP includes the runtime, legal notices and corresponding source; private logs, indexes and credentials are excluded.
 
-**[Install Prism](https://github.com/dandelion-fen/codex-tweaks-prism-local/wiki/Installation) · [Daily use](https://github.com/dandelion-fen/codex-tweaks-prism-local/wiki/Daily-Use) · [Statistics](https://github.com/dandelion-fen/codex-tweaks-prism-local/wiki/Usage-Statistics)**
+**[Install Prism](https://github.com/dandelion-fen/prism-for-codex/wiki/Installation) · [Daily use](https://github.com/dandelion-fen/prism-for-codex/wiki/Daily-Use) · [Statistics](https://github.com/dandelion-fen/prism-for-codex/wiki/Usage-Statistics)**

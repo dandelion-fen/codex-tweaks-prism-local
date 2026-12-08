@@ -26,4 +26,4 @@ This owner-provided crop shows **0.9.0-alpha.4**, **已连接 Codex**, the Today
 
 To install the current version, use [Installation](Installation.md) and check **0.9.0-alpha.5** in the control window and statistics dialog. The [full setup guide](Standalone.md) also includes a current-build native render with clearly labeled synthetic counts.
 
-See [image provenance](https://github.com/dandelion-fen/codex-tweaks-prism-local/blob/main/docs/images/README.md) for the distinction between these live captures and generated test images.
+See [image provenance](https://github.com/dandelion-fen/prism-for-codex/blob/main/docs/images/README.md) for the distinction between these live captures and generated test images.

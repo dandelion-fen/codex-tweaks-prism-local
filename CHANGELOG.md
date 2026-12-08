@@ -1,5 +1,11 @@
 # Changelog
 
+## Repository identity — 2026-12-08
+
+- Publish the project as **dandelion-fen/prism-for-codex** and align repository, guide, image and download links.
+- Name future corresponding-source archive folders **prism-for-codex/**.
+- Preserve application storage identifiers, installed settings and saved wallpaper records.
+
 ## 0.9.0-alpha.5 — Prism-focused presentation
 
 - Rewrite product descriptions, installation, FAQ, troubleshooting, templates and release notes around Prism.
