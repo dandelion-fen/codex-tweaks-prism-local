@@ -42,6 +42,7 @@ export function normalizeSnapshot(input) {
     if (count >= MAX_ROWS) break;
   }
   return { status: input.status, reason: text(input.reason, 280), days: days.sort((a, b) => a.date.localeCompare(b.date)),
+    collectedBy: input.collectedBy === "prism-native" ? "prism-native" : "codexbar",
     incomplete: input.incomplete === true || truncated, scannedAt: text(input.scannedAt, 40),
     fetchedAt: text(input.fetchedAt, 40), timezone: text(input.timezone, 80) };
 }
@@ -67,12 +68,14 @@ export function describeUsageCache(snapshot, now = new Date()) {
   const scannedToday = knownTime && todayInZone(snapshot.timezone, new Date(timestamp)) === today;
   const hasToday = snapshot.days.some(day => day.date === today && day.models.length > 0);
   const notices = [];
-  if (snapshot.incomplete) notices.push("缓存扫描尚未完成，以下为已收集的用量。");
+  if (snapshot.incomplete) notices.push(snapshot.collectedBy === "prism-native"
+    ? snapshot.reason || "Prism 本地日志仍在补扫或部分记录不完整，以下为已收集的用量。" : "缓存扫描尚未完成，以下为已收集的用量。");
   if (expired) notices.push("缓存超过 24 小时未更新，以下不是实时用量。");
   else if (!knownTime) notices.push("缓存更新时间未知。");
   else if (!scannedToday) notices.push("缓存尚未更新至今天。");
   if (!hasToday) notices.push("缓存尚无今日用量记录，不代表今天未使用。");
-  return { state: notices.length ? "warning" : "normal", message: notices.join(" ") || "CodexBar 本地缓存 · 只读" };
+  return { state: notices.length ? "warning" : "normal", message: notices.join(" ") ||
+    (snapshot.collectedBy === "prism-native" ? "Prism 内置采集 · 本机日志 · 自动更新" : "CodexBar 本地缓存 · 只读") };
 }
 
 export function shiftDay(value, amount) {

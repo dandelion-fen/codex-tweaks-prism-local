@@ -12,6 +12,9 @@
     "codex-tweaks-node"
   ],
   "scripts": {
+    "build:standalone": "node scripts/build-standalone.cjs",
+    "test:standalone": "node --test standalone/*.test.js",
+    "test:standalone-browser": "node standalone/browser-test.cjs",
     "test": "node --test src/*.test.js",
     "build:preview": "node scripts/build-preview.cjs",
     "test:browser": "node tests/browser.cjs",

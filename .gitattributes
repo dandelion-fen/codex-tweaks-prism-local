@@ -8,3 +8,4 @@
 *.html text eol=lf
 *.yml text eol=lf
 *.png binary
+standalone/NODE-LICENSE.txt -text -whitespace

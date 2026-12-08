@@ -1,0 +1,83 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs/promises');
+const path = require('node:path');
+const http = require('node:http');
+const { spawn } = require('node:child_process');
+const { pathToFileURL } = require('node:url');
+const { chromium } = require('playwright');
+
+const root = path.resolve(__dirname,'..');
+const artifactDir = path.join(root,'tests/artifacts/standalone');
+async function listen(server) { await new Promise((resolve,reject)=>{ server.once('error',reject); server.listen(0,'127.0.0.1',resolve); }); return server.address().port; }
+async function main() {
+  await fs.mkdir(artifactDir,{recursive:true});
+  const {attachRenderer,allowedTarget}=await import(pathToFileURL(path.join(root,'standalone/injector.js')));
+  const portServer=http.createServer();const debugPort=await listen(portServer);await new Promise(resolve=>portServer.close(resolve));
+  const shell=await fs.readFile(path.join(root,'preview/index.html'),'utf8');
+  const server=http.createServer(async(req,res)=>{
+    const route=req.url.split('?')[0];
+    if(route==='/preview/index.html') {res.setHeader('Content-Type','text/html; charset=utf-8');res.end(shell.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,''));return;}
+    const map={'/preview/shell.css':'preview/shell.css','/preview/dist/preview.css':'preview/dist/preview.css'};
+    if(map[route]) {try{res.setHeader('Content-Type','text/css');res.end(await fs.readFile(path.join(root,map[route])));}catch{res.writeHead(404).end();}return;}
+    res.writeHead(404).end();
+  });
+  const port=await listen(server), origin='http://127.0.0.1:'+port;
+  const profile=path.join(artifactDir,'chromium-profile');
+  const chrome=spawn(process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe',[
+    '--headless=new','--no-first-run','--no-default-browser-check','--disable-gpu','--disable-background-networking',
+    '--remote-debugging-address=127.0.0.1','--remote-debugging-port='+debugPort,'--user-data-dir='+profile,origin+'/preview/index.html'
+  ],{windowsHide:true,stdio:'ignore'});
+  let browser,session;
+  try {
+    let targets;
+    for(let i=0;i<50;i++) {try{targets=await(await fetch('http://127.0.0.1:'+debugPort+'/json/list')).json();if(targets.some(t=>t.url.startsWith(origin)))break;}catch{}await new Promise(resolve=>setTimeout(resolve,200));}
+    assert.ok(targets);
+    browser=await chromium.connectOverCDP('http://127.0.0.1:'+debugPort);
+    const page=browser.contexts()[0].pages().find(page=>page.url().startsWith(origin));
+    assert.ok(page);await page.waitForLoadState('domcontentloaded');
+    const errors=[];page.on('pageerror',error=>errors.push(error.message));
+    const javascript=await fs.readFile(path.join(root,'dist/Prism-Standalone-0.9.0-alpha.1-win-x64/app/renderer.js'),'utf8');
+    const css=await fs.readFile(path.join(root,'dist/Prism-Standalone-0.9.0-alpha.1-win-x64/app/renderer.css'),'utf8');
+    assert.equal(allowedTarget({type:'page',url:'https://example.com/'}),false);
+    assert.equal(allowedTarget({type:'page',url:'app://-/index.html?initialRoute=/avatar-overlay'}),false);
+    assert.equal(allowedTarget({type:'page',url:'app://-/index.html'}),true);
+    const calls=[];
+    const now=new Date().toISOString();
+    const mock={schemaVersion:1,status:'ready',source:'Prism native logs',collectedBy:'prism-native',timezone:'Asia/Shanghai',scannedAt:now,incomplete:false,
+      days:[{date:new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(new Date()),models:[{model:'fixture-model',inputTokens:100,cachedInputTokens:50,outputTokens:20,costUsd:null}]}]};
+    session=await attachRenderer({target:targets.find(t=>t.url.startsWith(origin)),endpoint:'http://127.0.0.1:'+debugPort,javascript,css,testOrigin:origin,usage:{async loadSnapshot(){calls.push('snapshot');return mock;}}});
+    await page.waitForSelector('[data-codex-tweaks-prism-root]',{state:'attached'});
+    await page.getByRole('button',{name:'Prism Local 外观',exact:true}).click();
+    await page.getByRole('tab',{name:'外观',exact:true}).waitFor();
+    await page.getByRole('button',{name:'关闭外观设置',exact:true}).click();
+    await page.getByRole('button',{name:'Prism 用量统计',exact:true}).click();
+    await page.waitForFunction(()=>document.querySelector('.pl-usage-message')?.textContent.includes('Prism 内置采集'));
+    assert.ok(calls.length>=1);
+    assert.equal(await page.getByRole('button',{name:'刷新用量统计',exact:true}).getAttribute('title'),'立即扫描本机 Codex 日志并更新统计');
+    await page.getByRole('button',{name:'关闭用量统计',exact:true}).click();
+    await page.evaluate(()=>document.querySelector('main').replaceWith(document.querySelector('#demo-home-template').content.firstElementChild.cloneNode(true)));
+    await page.waitForSelector('[data-prism-home-usage]');
+    await page.waitForFunction(()=>document.querySelector('.pl-home-usage-status')?.textContent.includes('Prism 内置采集'));
+    await page.getByRole('button',{name:'今天',exact:true}).click();
+    assert.ok((await page.locator('.pl-home-usage-body').innerText()).includes('120'));
+    const previous=calls.length;await session.notifyUsage();
+    await page.waitForFunction(n=>document.querySelector('.pl-home-usage-status')?.textContent.includes('Prism 内置采集'),previous);
+    await page.screenshot({path:path.join(artifactDir,'native-home.png')});
+    await page.reload();
+    try { await page.waitForFunction(()=>Boolean(globalThis.__prismStandalone),null,{timeout:5000}); }
+    catch(error) { console.log(await page.evaluate(()=>({bootError:globalThis.__prismStandaloneBootError,root:!!document.querySelector('[data-codex-tweaks-prism-root]'),readyState:document.readyState})));throw error; }
+    await page.getByRole('button',{name:'Prism 用量统计',exact:true}).click();
+    await page.waitForFunction(()=>document.querySelector('.pl-usage-message')?.textContent.includes('Prism 内置采集'));
+    await session.dispose();session=null;
+    assert.equal(await page.locator('[data-codex-tweaks-prism-root]').count(),0);
+    assert.equal(await page.locator('#prism-standalone-style').count(),0);
+    await page.reload();assert.equal(await page.locator('[data-codex-tweaks-prism-root]').count(),0);
+    assert.deepEqual(errors,[]);
+    console.log('PASS independent CDP injection, native usage RPC, themes, homepage Today, reload reinjection and complete cleanup; no page errors.');
+  } finally {
+    if(session)await session.dispose().catch(()=>{});
+    if(browser)await browser.close().catch(()=>{});
+    chrome.kill();await new Promise(resolve=>server.close(resolve));
+  }
+}
+main().catch(error=>{console.error(error);process.exitCode=1;});

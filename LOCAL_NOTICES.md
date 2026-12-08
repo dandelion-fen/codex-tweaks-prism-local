@@ -1,5 +1,22 @@
 # Third-Party Notices
 
+## Standalone Windows development build (2026-12-08)
+
+`standalone/` adds a Prism-owned loopback CDP loader and incremental numeric
+usage scanner. These components do not embed or execute Codex Tweaks or
+CodexBar code. They reuse the existing Prism renderer under this project's
+GPL-3.0-only terms and retain its upstream notices.
+
+The Windows packaged-app activation interface uses standard Windows COM
+identifiers. The earlier local Prism launcher and the Codex Tweaks startup
+behavior informed compatibility checks; no Tweaks binaries are bundled.
+
+The portable Windows x64 artifact bundles the official Node.js v24.14.0
+runtime, with SHA256 checked against the Node release manifest. Its complete
+license, including third-party dependency notices, is retained in
+`standalone/NODE-LICENSE.txt` and `runtime/LICENSE.txt` in the portable folder.
+The source build script records the runtime checksum in `BUILD-INFO.json`.
+
 ## Codex Tweaks documentation screenshots
 
 The two Windows manager examples in `docs/images/tweaks-windows-*.png` are

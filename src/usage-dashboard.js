@@ -170,8 +170,10 @@ export function createUsageDashboard({ root, loadSnapshot, importSnapshot, onClo
       metric("参考费用 · USD", !summary.rows || summary.missingCost ? "--" : moneyFormat.format(summary.costUsd),
         `${summary.missingCost ? "部分模型暂无参考价格。" : ""}${COST_NOTE}`, DollarSign));
     body.append(metrics);
+    refreshButton.title = snapshot.collectedBy === "prism-native" ? "立即扫描本机 Codex 日志并更新统计" : "重新读取 CodexBar 本地缓存，不会启动用量扫描";
     if (describeUsageCache(snapshot).state === "warning") body.append(element("p", "pl-usage-range-empty pl-usage-cache-help",
-      "请先在 CodexBar 更新本地用量，再刷新此面板。面板刷新仅重新读取缓存，不会启动扫描。"));
+      snapshot.collectedBy === "prism-native" ? "Prism 会自动继续扫描本地用量；刷新可立即重试，无需启动其他统计软件。"
+        : "请先在 CodexBar 更新本地用量，再刷新此面板。面板刷新仅重新读取缓存，不会启动扫描。"));
     if (range === "all" && allStart < earliest) body.append(element("p", "pl-usage-range-empty", `历史跨度较长，仅展示最近 ${MAX_DAYS} 天。`));
     if (!summary.rows) {
       const empty = element("p", "pl-usage-range-empty", uncollectedToday
@@ -275,6 +277,8 @@ export function createUsageDashboard({ root, loadSnapshot, importSnapshot, onClo
     if (focus?.isConnected && (!disposed || !mount.contains(focus))) focus.focus();
     onClose?.();
   }
-  function dispose() { if (disposed) return; disposed = true; close(); snapshot = null; }
+  const updated = () => { if (overlay && !loading) void refresh(); };
+  doc.addEventListener("prism:usage-updated", updated);
+  function dispose() { if (disposed) return; disposed = true; doc.removeEventListener("prism:usage-updated", updated); close(); snapshot = null; }
   return { open, close, dispose };
 }

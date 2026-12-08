@@ -1,8 +1,14 @@
 # Prism for Codex
 
+## Standalone development build: 0.9.0-alpha.1
+
+This branch adds an independent **Windows x64 Prism.exe** with its own Codex loader, bundled Node runtime, native local token collection, and tray controls. **The standalone build does not install, launch, or require Codex Tweaks or CodexBar.** It reuses the existing renderer and local wallpaper/settings storage. Close Tweaks before connecting it.
+
+See **[Standalone setup and permissions](standalone/START-HERE.md)** and the **[validation record](docs/STANDALONE-VALIDATION.md)**. The 0.8.1 Tweaks package described below remains available for rollback. The standalone alpha is a separate build, not a change to that published release. Clean-launch behavior on a fresh Codex process is still distinct from attachment to this machine's existing loopback connection.
+
 **Optical themes, glass surfaces, wallpapers, task lighting, and optional local usage dashboards for the Codex desktop app**, loaded through **[Codex Tweaks](https://github.com/codex-tweaks/codex-tweaks)**.
 
-This is a **Codex Tweaks API v3 package**. Tweaks must remain running and connected for Prism to appear. Install it in **Tweaks → Packages**; this release has no standalone Prism `.exe` and is not a Codex plugin-marketplace extension.
+The **0.8.1 release** is a **Codex Tweaks API v3 package**. For that package, Tweaks must remain running and connected for Prism to appear. Install it in **Tweaks → Packages**. The separately built standalone alpha above provides its own launcher; neither build is a Codex plugin-marketplace extension.
 
 **[Start the illustrated installation guide](https://github.com/dandelion-fen/codex-tweaks-prism-local/wiki/Installation) · [Download 0.8.1](https://github.com/dandelion-fen/codex-tweaks-prism-local/releases/tag/v0.8.1) · [Daily startup](https://github.com/dandelion-fen/codex-tweaks-prism-local/wiki/Daily-Use) · [Get help](https://github.com/dandelion-fen/codex-tweaks-prism-local/wiki/Troubleshooting)**
 

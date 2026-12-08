@@ -1,0 +1,84 @@
+import { randomBytes } from 'node:crypto';
+import { CDP } from './cdp.js';
+import { fetchRandomWallpaper } from '../src/random-wallpaper.js';
+
+export function allowedTarget(target, testOrigin = '') {
+  if (target?.type !== 'page') return false;
+  try {
+    const url = new URL(target.url);
+    if (testOrigin) return url.origin === testOrigin && url.pathname === '/preview/index.html';
+    return url.protocol === 'app:' && url.hostname === '-' && url.pathname === '/index.html' &&
+      url.searchParams.get('initialRoute') !== '/avatar-overlay';
+  } catch { return false; }
+}
+
+export async function attachRenderer({ target, endpoint, javascript, css, usage, testOrigin = '', onClosed = () => {} }) {
+  if (!allowedTarget(target, testOrigin)) throw new Error('Unsupported Codex page.');
+  const socketUrl = new URL(target.webSocketDebuggerUrl);
+  if (socketUrl.port !== new URL(endpoint).port) throw new Error('Unexpected DevTools port.');
+  const cdp = new CDP(socketUrl.href);
+  const suffix = randomBytes(12).toString('hex');
+  const binding = '__prismNative_' + suffix, callback = '__prismReply_' + suffix;
+  const contexts = new Set(), downloads = new Map();
+  let closed = false, scriptId, frame;
+  cdp.on('closed', () => { for (const controller of downloads.values()) controller.abort(); contexts.clear(); closed = true; onClosed(); });
+  const expectedLocation = testOrigin ? `u.origin===${JSON.stringify(testOrigin)}&&u.pathname==='/preview/index.html'`
+    : "u.protocol==='app:'&&u.hostname==='-'&&u.pathname==='/index.html'";
+  const expression = `(()=>{if(window.top!==window.self)return;const u=new URL(location.href);if(!(${expectedLocation})||u.searchParams.get('initialRoute')==='/avatar-overlay')return;const start=()=>{try{globalThis.__prismStandalone?.dispose?.();const old=globalThis[Symbol.for('codex-tweaks.prism-local.runtime')];if(typeof old==='function')old();if(document.querySelector('[data-codex-tweaks-prism-root]'))return;const s=document.createElement('style');s.id='prism-standalone-style';s.textContent=${JSON.stringify(css)};document.head.append(s);globalThis.__prismStandaloneConfig=${JSON.stringify({binding,callback})};${javascript}\n}catch(error){globalThis.__prismStandaloneBootError=String(error?.message||'startup-error');document.getElementById('prism-standalone-style')?.remove();}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();})()`;
+  cdp.on('Runtime.executionContextCreated', ({ context }) => {
+    if (context.auxData?.isDefault && context.auxData.frameId === frame &&
+      (context.origin === (testOrigin || 'app://-'))) contexts.add(context.id);
+  });
+  cdp.on('Runtime.executionContextDestroyed', ({ executionContextId }) => contexts.delete(executionContextId));
+  cdp.on('Runtime.executionContextsCleared', () => contexts.clear());
+  cdp.on('Runtime.bindingCalled', async event => {
+    if (event.name !== binding || !contexts.has(event.executionContextId) || typeof event.payload !== 'string' || event.payload.length > 1024) return;
+    let request;
+    try { request = JSON.parse(event.payload); } catch { return; }
+    if (!Number.isSafeInteger(request.id) || request.id < 1) return;
+    const response = { id: request.id };
+    try {
+      if (request.method === 'usage.snapshot') response.result = await usage.loadSnapshot();
+      else if (request.method === 'wallpaper.random') {
+        const { category, requestId } = request.params || {};
+        if (!/^[a-f0-9-]{36}$/.test(requestId || '') || downloads.has(requestId) || downloads.size >= 2) throw new Error('Invalid request.');
+        const controller = new AbortController(); downloads.set(requestId, controller);
+        try { response.result = await fetchRandomWallpaper({ category, signal: controller.signal }); }
+        finally { downloads.delete(requestId); }
+      } else if (request.method === 'wallpaper.cancel') {
+        const controller = downloads.get(request.params?.requestId); controller?.abort();
+        response.result = { cancelled: Boolean(controller) };
+      } else throw new Error('Unsupported operation.');
+    } catch { response.error = '操作未完成，请检查 Prism 连接后重试；现有数据和壁纸已保留。'; }
+    if (!closed && contexts.has(event.executionContextId)) await cdp.send('Runtime.evaluate', {
+      expression: `globalThis[${JSON.stringify(callback)}]?.(${JSON.stringify(response)})`, contextId: event.executionContextId,
+    });
+  });
+  try {
+    await cdp.send('Page.enable');
+    const tree = await cdp.send('Page.getFrameTree'); frame = tree.frameTree.frame.id;
+    await cdp.send('Runtime.enable');
+    await cdp.send('Runtime.addBinding', { name: binding });
+    const registered = await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: expression }); scriptId = registered.identifier;
+    const result = await cdp.send('Runtime.evaluate', { expression, returnByValue: true });
+    if (result.exceptionDetails) throw new Error('Prism injection failed.');
+    const check = await cdp.send('Runtime.evaluate', { expression: 'Boolean(globalThis.__prismStandalone)', returnByValue: true });
+    if (!check.result?.value) throw new Error('Prism is already active in another host, or the page is still loading.');
+    return {
+      cdp,
+      async notifyUsage() { if (!closed) await cdp.send('Runtime.evaluate', { expression: "document.dispatchEvent(new Event('prism:usage-updated'))" }); },
+      async dispose() {
+        if (closed) return;
+        for (const controller of downloads.values()) controller.abort();
+        try {
+          if (scriptId) await cdp.send('Page.removeScriptToEvaluateOnNewDocument', { identifier: scriptId });
+          await cdp.send('Runtime.evaluate', { expression: 'globalThis.__prismStandalone?.dispose?.()' });
+          await cdp.send('Runtime.removeBinding', { name: binding });
+        } finally { cdp.close(); }
+      },
+    };
+  } catch (error) {
+    if (scriptId) await cdp.send('Page.removeScriptToEvaluateOnNewDocument', { identifier: scriptId }).catch(() => {});
+    cdp.close(); throw error;
+  }
+}

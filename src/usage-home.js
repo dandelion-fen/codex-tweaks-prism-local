@@ -199,6 +199,10 @@ export function createHomeUsage({ loadSnapshot, onOpenDetails, document: doc = g
     } else message.removeAttribute("title");
   }
   function render() {
+    const native = snapshot?.collectedBy === "prism-native";
+    refreshButton.title = native ? "立即扫描本机 Codex 日志并更新统计" : "重新读取 CodexBar 本地缓存，不会启动用量扫描";
+    cacheHelp.textContent = native ? "Prism 会自动继续扫描本地用量；点击刷新可立即重试，无需启动其他统计软件。"
+      : "请先在 CodexBar 更新本地用量，再刷新此面板。面板刷新只读取缓存，不会启动扫描。";
     if (disposed) return;
     element.setAttribute("aria-busy", String(loading));
     refreshButton.disabled = loading;
@@ -257,6 +261,7 @@ export function createHomeUsage({ loadSnapshot, onOpenDetails, document: doc = g
     events.abort(); element.remove(); snapshot = null;
   }
 
+  listen(doc, "prism:usage-updated", () => { if (!loading) void refresh(); });
   updateModels(); render();
   return { element, refresh, dispose };
 }

@@ -1,0 +1,112 @@
+import path from 'node:path';
+import { readFile, mkdir, writeFile } from 'node:fs/promises';
+import { spawn } from 'node:child_process';
+import { createInterface } from 'node:readline';
+import { createNativeUsage, defaultDataDir } from './native-usage.js';
+import { allowedTarget, attachRenderer } from './injector.js';
+import { importExistingPrices } from './pricing.js';
+
+const root = path.dirname(process.argv[1]);
+const usage = createNativeUsage();
+const sessions = new Map();
+let endpoint = '', enabled = true, scanning = false, exiting = false, polling = false;
+const lifecycle = new AbortController();
+const status = (kind, message) => console.log(JSON.stringify({ kind, message }));
+
+async function scan() {
+  if (scanning) return;
+  scanning = true;
+  try {
+    const value = await usage.loadSnapshot();
+    const today = new Intl.DateTimeFormat('sv-SE', { timeZone: value.timezone }).format(new Date());
+    const total = (value.days.find(day => day.date === today)?.models || []).reduce((sum, row) => sum + row.totalTokens, 0);
+    status('usage', `今日已收集 ${total.toLocaleString('zh-CN')} Token${value.coverage?.pendingFiles ? '，历史仍在补扫' : value.incomplete ? '，部分旧日志不完整' : ''}。`);
+    for (const session of sessions.values()) await session.notifyUsage().catch(() => {});
+    return value;
+  } catch { status('warning', '本机用量扫描未完成；请检查本地日志权限后重试。'); }
+  finally { scanning = false; }
+}
+async function prepareConnection() {
+  if (process.platform !== 'win32') throw new Error('当前独立加载器仅支持 Windows。');
+  const result = await new Promise((resolve, reject) => {
+    const child = spawn('powershell.exe', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', path.join(root, 'connect-windows.ps1')],
+      { windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'], signal: lifecycle.signal });
+    let output = '';
+    const timer = setTimeout(() => { child.kill(); reject(new Error('Codex 启动连接超时。')); }, 40000);
+    child.stdout.on('data', chunk => { if (output.length < 32768) output += chunk.toString('utf8'); });
+    child.stderr.on('data', () => {});
+    child.on('error', () => { clearTimeout(timer); reject(new Error('无法启动 Windows 连接器。')); });
+    child.on('exit', () => {
+      clearTimeout(timer);
+      try { resolve(JSON.parse(output.trim().replace(/^\uFEFF/, ''))); }
+      catch { reject(new Error('Windows 连接器未返回有效状态。')); }
+    });
+  });
+  if (!result.ok) throw new Error(result.message || '请先退出 Codex Tweaks，再由 Prism 打开 Codex。');
+  const url = new URL(result.endpoint);
+  if (url.protocol !== 'http:' || url.hostname !== '127.0.0.1' || !['9335', '9346'].includes(url.port)) throw new Error('连接器返回了无效端口。');
+  endpoint = url.origin;
+}
+let assets;
+async function poll() {
+  if (!enabled || !endpoint || polling || exiting) return;
+  polling = true;
+  try {
+    const response = await fetch(endpoint + '/json/list', { signal: AbortSignal.timeout(2000), redirect: 'error' });
+    const targets = await response.json();
+    if (!Array.isArray(targets) || targets.length > 100) throw new Error('invalid-targets');
+    const ids = new Set(targets.map(target => target.id));
+    for (const [id, session] of sessions) if (!ids.has(id)) { sessions.delete(id); await session.dispose().catch(() => {}); }
+    for (const target of targets) {
+      if (!allowedTarget(target) || sessions.has(target.id)) continue;
+      const session = await attachRenderer({ target, endpoint, ...assets, usage, onClosed: () => sessions.delete(target.id) });
+      sessions.set(target.id, session);
+      status('connected', 'Prism 已连接 Codex：主题、壁纸、会话工具与内置统计可用。');
+    }
+  } catch { if (!sessions.size) status('waiting', '等待 Codex 连接；若旧版 Prism 仍在运行，请先退出 Codex Tweaks。'); }
+  finally { polling = false; }
+}
+async function disconnect() {
+  for (const session of sessions.values()) await session.dispose().catch(() => {});
+  sessions.clear();
+}
+async function connect() {
+  try { await prepareConnection(); enabled = true; await poll(); }
+  catch (error) { status('waiting', error.message); }
+}
+async function main() {
+  await mkdir(defaultDataDir(), { recursive: true });
+  const pricing = path.join(defaultDataDir(), 'pricing.json');
+  try { await readFile(pricing); }
+  catch { await writeFile(pricing, JSON.stringify({ version: 1, models: {} }, null, 2), { flag: 'wx', mode: 0o600 }).catch(() => {}); }
+  try {
+    if (await importExistingPrices({dataDir:defaultDataDir(),onlyIfEmpty:true})) status('prices','已迁移已有本地参考价，后续由 Prism 自己保存。');
+  } catch { /* Optional migration never blocks token collection. */ }
+  if (process.argv.includes('--scan')) { await scan(); return; }
+  assets = { javascript: await readFile(path.join(root, 'renderer.js'), 'utf8'), css: await readFile(path.join(root, 'renderer.css'), 'utf8') };
+  status('starting', 'Prism 独立版启动；本地采集不依赖 CodexBar。');
+  const pollTimer = setInterval(() => void poll(), 2500);
+  const scanTimer = setInterval(() => void scan(), 30000);
+  const input = createInterface({ input: process.stdin });
+  input.on('line', async line => {
+    if (line.length > 128) return;
+    let value; try { value = JSON.parse(line); } catch { return; }
+    if (value.action === 'scan') await scan();
+    else if (value.action === 'connect') await connect();
+    else if (value.action === 'import-prices') {
+      try { status('prices',await importExistingPrices({dataDir:defaultDataDir()}) ? '已有本地参考价已导入。' : '未找到可导入的参考价。'); await scan(); }
+      catch { status('prices','参考价导入未完成；Token 统计仍可使用。'); }
+    }
+    else if (value.action === 'pause') { enabled = false; await disconnect(); status('paused', '视觉增强已停止，Codex 继续运行。'); }
+    else if (value.action === 'exit') await quit();
+  });
+  async function quit() {
+    if (exiting) return;
+    exiting = true; lifecycle.abort(); clearInterval(pollTimer); clearInterval(scanTimer); input.close(); await disconnect(); process.exit(0);
+  }
+  input.on('close', () => void quit());
+  process.on('SIGINT', () => void quit()); process.on('SIGTERM', () => void quit());
+  await scan();
+  if (!exiting) await connect();
+}
+main().catch(() => { status('error', 'Prism 启动失败，请确认便携文件夹完整且数据目录可写。'); process.exitCode = 1; });
