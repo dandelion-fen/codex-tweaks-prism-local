@@ -1,13 +1,13 @@
-# Install Prism Standalone 0.9.0-alpha.5
+# Install Prism Standalone 0.9.0-alpha.6
 
 **Windows x64 preview. Codex is the only external application required.** Prism includes its own runtime, loader, tray app and native statistics collector. Open the extracted EXE; the runtime is included.
 
 ## 1. Download and extract
 
-Open the [alpha.5 release](https://github.com/dandelion-fen/prism-for-codex/releases/tag/v0.9.0-alpha.5) and download:
+Open the [alpha.6 release](https://github.com/dandelion-fen/prism-for-codex/releases/tag/v0.9.0-alpha.6) and download:
 
-- **Prism-Standalone-0.9.0-alpha.5-win-x64.zip** — runnable folder, runtime, English/Chinese guides, legal notices and corresponding source.
-- **Prism-Standalone-0.9.0-alpha.5-win-x64.zip.sha256** — checksum for that ZIP.
+- **Prism-Standalone-0.9.0-alpha.6-win-x64.zip** — runnable folder, runtime, English/Chinese guides, legal notices and corresponding source.
+- **Prism-Standalone-0.9.0-alpha.6-win-x64.zip.sha256** — checksum for that ZIP.
 
 Extract the entire ZIP into a permanent folder. Keep **Prism.exe**, **app/** and **runtime/** together. Run it from the extracted folder.
 
@@ -29,7 +29,7 @@ Open the extracted **Prism.exe**.
 
 New launches use **127.0.0.1:9346**. An existing **9335** connection is reused only after checking listener ownership. Prism does not force-close your active chat.
 
-Confirm **0.9.0-alpha.5**, **已连接 Codex**, and working palette/chart/shuffle buttons in Codex.
+Confirm **0.9.0-alpha.6**, **已连接 Codex**, and working palette/chart/shuffle buttons in Codex.
 
 ![Current control center](../images/standalone-control-center.png)
 
@@ -52,7 +52,7 @@ The title bar supports drag, resize, maximize and minimize. X hides the app to i
 
 ![Prism connected window and expanded activity in actual use](../images/windows-live-prism-control-center.png)
 
-*Owner-supplied crop of the alpha.4 window, provided on 2026-12-08. It shows a connected state, Today tokens and expanded activity with an incomplete-history warning. These are real captured values. For this installation, check alpha.5; the synthetic full-window image above shows the current build.*
+*Owner-supplied crop of the alpha.4 window, provided on 2026-12-08. It shows a connected state, Today tokens and expanded activity with an incomplete-history warning. These are real captured values. For this installation, check alpha.6; the synthetic full-window image above demonstrates the dashboard layout.*
 
 ## Native usage and reference prices
 

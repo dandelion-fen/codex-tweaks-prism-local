@@ -1,5 +1,14 @@
 # Third-Party Notices
 
+## Pixel companion subset (2026-12-10)
+
+The bundled cat/Clawd pixel parts and palettes in **src/mascot-art.js** are adapted from **RMvdesi / Obsidian Prism**, **dual-mascot-rig.js**, snapshot **f7568cea57672d0d51dcee96d4f2e52b4a87601e**:
+https://github.com/RMvdesi/obsidian-prism/blob/f7568cea57672d0d51dcee96d4f2e52b4a87601e/dual-mascot-rig.js
+
+Copyright (C) 2026 RMvdesi. The upstream pixel foundation credits Copyright (c) 2026 0DNANCY (agy-claude-style); its MIT notice is retained in THIRD_PARTY_NOTICES.md.
+
+Modified 2026-12-10: a bounded bundled sprite subset, local pose compositor and independent Codex attachment/drag/input/lifecycle adapter. The combined derivative remains GPL-3.0-only and retains visible source attribution in settings. Upstream ecosystem/Antigravity host code is not included in this subset. No third-party model brand endorsement is implied.
+
 ## Prism standalone visual identity (2026-12-08)
 
 The faceted Prism icon in `standalone/Brand.cs`, its SVG counterpart under

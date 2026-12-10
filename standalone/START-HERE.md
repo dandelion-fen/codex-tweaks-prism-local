@@ -1,6 +1,8 @@
 # Prism for Codex — Standalone Windows Preview
 
-Version **0.9.0-alpha.5**, Windows x64. This local build adds verified official Standard reference prices without requiring an imported catalog. It retains the alpha.3 daily historical costs, redesigned alpha.2 window/icon and independent loader/collector from alpha.1.
+Version **0.9.0-alpha.6**, Windows x64. This local build adds verified official Standard reference prices without requiring an imported catalog. It retains the alpha.3 daily historical costs, redesigned alpha.2 window/icon and independent loader/collector from alpha.1.
+
+**New in alpha.6:** the purple pixel cat and orange Clawd sit above the composer. Open **外观 → 像素小伙伴** to disable them, choose one/both or adjust size. Click to pet; drag to reposition. They rest when idle and respect reduced motion. See the bundled Wiki source under **source/docs/wiki/Pixel-Companions.md**.
 
 ## Redesigned control window
 

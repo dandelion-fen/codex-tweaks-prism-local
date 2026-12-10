@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.0-alpha.6 — Pixel companions — 2026-12-10
+
+- Add a bundled purple cat and orange Clawd above the visible Codex composer, adapted from the credited Obsidian Prism sprite subset.
+- Add petting, gaze, typing/work poses, bounded group dragging/keyboard placement, persistent size/mode/position and a decorative mode.
+- Stop companion animation for idle sleep, reduced motion, blur/visibility, pause and cleanup; temporarily yield to dialogs/menus.
+- Add configuration/geometry and browser regressions, English Wiki instructions and a small synthetic preview capture.
+- Preserve existing wallpaper/settings stores, native collection and the 2026-12-08 reference-price snapshot.
+
 ## Repository identity — 2026-12-08
 
 - Publish the project as **dandelion-fen/prism-for-codex** and align repository, guide, image and download links.

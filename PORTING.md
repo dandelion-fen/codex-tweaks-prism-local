@@ -27,6 +27,12 @@ Upstream snapshot: `f9294d6bb617ed45a1830b441ac5e1ca2795d6b7`.
 
 ## Current Prism application
 
+### Pixel companion adaptation — 2026-12-10
+
+The cat/Clawd parts and palette subset in **src/mascot-art.js** derive from Obsidian Prism **dual-mascot-rig.js** at **f7568cea57672d0d51dcee96d4f2e52b4a87601e** (RMvdesi, with the credited 0DNANCY pixel foundation). The art file records the modified date and GPL-3.0-only attribution. This is a small local compositor, not the complete upstream rig.
+
+**src/mascots.js**, **mascot-layout.js** and **mascots.css** implement the independent Codex attachment, top-rail group drag/keyboard control, input-event reaction, configuration persistence and power lifecycle. They reuse Prism's existing visible native activity adapter and reduced-motion policy. No upstream Antigravity host/global modules, multi-species ecosystem, remote assets or new runtime dependencies are imported.
+
 Prism adds its own native Windows control window, original application icon, bundled runtime, verified loopback connection, incremental token collector and official reference-price snapshot under standalone/. The shared renderer supplies themes, effects, wallpapers/history, message tools and daily/model statistics.
 
 The current native collector is independent of the aggregate compatibility reader listed above. It retains numeric/hashed indexes and exposes day/model summaries. Settings and image storage remain in the Codex origin.

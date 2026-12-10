@@ -11,6 +11,7 @@
 | Optical field | Glyph/refraction field, pointer aura, wakes, click ripples | Dedicated local canvas; bounded rendering and 2D fallback |
 | Spectral edge | Composer rim, local glass light, pointer reflection | Main composer only; not every window edge |
 | Motion | Upstream-derived spring curves, pause/idle/visibility behavior | Reduced motion and reduced transparency are respected |
+| Pixel companions | Purple cat + orange Clawd, petting, bounded group drag, typing response, size/mode/position settings | Main/new-chat composer; motion/power/idle handling; no upstream multi-species ecosystem |
 | Task beams | Composer perimeter and sidebar sweep/pulse; five palettes | Reads verified visible activity indicators; no guessed invisible state |
 | Local wallpaper | PNG/JPEG/WebP; position, fit, opacity, blur, dimming | Static images only; bounded file/pixel size |
 | Random wallpaper | User-requested [Alcy](https://t.alcy.cc/) download; six categories, cancel, restore local | Network only on request; third-party availability and rights apply |
@@ -22,7 +23,7 @@
 
 ## Deliberately absent capabilities
 
-This release does not add account switching, quota automation, proxy/SSH/WSL management, a context-capacity bottle, model period tables, thought translation, pixel companions, video/GIF wallpapers, remote fonts/scripts, or Antigravity file/browser commands.
+This release does not add account switching, quota automation, proxy/SSH/WSL management, a context-capacity bottle, model period tables, thought translation, video/GIF wallpapers, remote fonts/scripts, or Antigravity file/browser commands.
 
 It does not replace Codex's send, attachment, permission, branch, or model-selection workflows. It does not provide hidden request-level data or fabricate missing session/message/request counts.
 
@@ -43,6 +44,7 @@ It does not replace Codex's send, attachment, permission, branch, or model-selec
 - **0.9.0-alpha.3:** known historical subtotals and daily reference-cost rows.
 - **0.9.0-alpha.4:** verified official Standard price snapshot, visible build/source/date and updated standalone-first publication.
 
-- **0.9.0-alpha.5 (current):** Prism-focused guides, release descriptions, application branding and status messages.
+- **0.9.0-alpha.5:** Prism-focused guides, release descriptions, application branding and status messages.
+- **0.9.0-alpha.6 (current):** bundled pixel cat/Clawd with a local Codex composer adapter, interactions, preferences and power lifecycle.
 
 For source-by-source attribution and earlier validation notes, see `PORTING.md`, `NOTICE`, and `LOCAL_NOTICES.md` in the main repository. Historical preview tests are separate from live-client acceptance.

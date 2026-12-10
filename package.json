@@ -1,8 +1,8 @@
 {
   "name": "ct-prism-local",
-  "version": "0.9.0-alpha.5",
+  "version": "0.9.0-alpha.6",
   "private": true,
-  "description": "Prism Standalone for Codex: native Windows dashboard, themes, Alcy wallpaper history, local token collection and official reference costs.",
+  "description": "Prism for Codex: standalone Windows dashboard, pixel cat and Clawd, themes, Alcy wallpaper history, local token collection and reference costs.",
   "type": "module",
   "license": "GPL-3.0-only",
   "keywords": [
@@ -26,6 +26,7 @@
     "test:usage-history-cost": "node tests/usage-history-cost.cjs",
     "test:random": "node tests/random-wallpaper.cjs",
     "test:history": "node tests/wallpaper-history.cjs",
+    "test:mascots": "node tests/mascots.cjs",
     "test:runtime-install": "node tests/runtime-install.cjs",
     "preview": "node scripts/preview-server.cjs",
     "docs:screenshots": "node scripts/docs-screenshots.cjs",

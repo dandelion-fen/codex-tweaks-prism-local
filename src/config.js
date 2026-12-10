@@ -1,5 +1,6 @@
 /* Palette values adapted from Obsidian Prism by RMvdesi, GPL-3.0-only.
  * Modified 2026-12-06: isolated Codex palette/config adapter and legacy migration.
+ * Modified 2026-12-10: validated companion preferences with existing-config migration.
  * Upstream: f9294d6bb617ed45a1830b441ac5e1ca2795d6b7, style.css.
  */
 export const DEFAULT_CONFIG = Object.freeze({
@@ -11,6 +12,7 @@ export const DEFAULT_CONFIG = Object.freeze({
   continuousAmbient: false, rimLight: true, rimStrength: 70,
   composerBeam: true, sidebarBeam: true, beamPalette: "gemini", beamSpeed: 100,
   sidebarStyle: "sweep",
+  mascots: true, mascotInteractive: true, mascotMode: "duo", mascotSize: 3, mascotPosition: 80,
   randomCategory: "pc",
   facets: true, conversationOpacity: 90, wallpaperEnabled: true, paused: false,
 });
@@ -59,6 +61,7 @@ const NUMBER_RANGES = Object.freeze({
   positionX: [0, 100], positionY: [0, 100], imageOpacity: [0, 100],
   ambientIntensity: [0, 100], conversationOpacity: [0, 100], pointerStrength: [0, 100],
   rimStrength: [0, 100], beamSpeed: [25, 200],
+  mascotSize: [2, 4], mascotPosition: [0, 100],
 });
 
 export function normalizeConfig(input) {
@@ -77,6 +80,7 @@ export function normalizeConfig(input) {
   if (["subtle", "standard", "ultra"].includes(source.motionLevel)) result.motionLevel = source.motionLevel;
   if (["gemini", "aurora", "colorful", "neon", "accent"].includes(source.beamPalette)) result.beamPalette = source.beamPalette;
   if (["sweep", "pulse-inner", "pulse-outside"].includes(source.sidebarStyle)) result.sidebarStyle = source.sidebarStyle;
+  if (["duo", "cat", "clawd"].includes(source.mascotMode)) result.mascotMode = source.mascotMode;
   if (["pc", "fj", "moe", "ys", "miku", "mp"].includes(source.randomCategory)) result.randomCategory = source.randomCategory;
   for (const [key, [minimum, maximum]] of Object.entries(NUMBER_RANGES)) {
     if (typeof source[key] === "number" && Number.isFinite(source[key])) {
@@ -84,8 +88,9 @@ export function normalizeConfig(input) {
     }
   }
   for (const key of ["motion", "wallpaperEnabled", "paused", "optics", "facets", "pointerEffects",
-    "continuousAmbient", "rimLight", "composerBeam", "sidebarBeam"]) {
+    "continuousAmbient", "rimLight", "composerBeam", "sidebarBeam", "mascots", "mascotInteractive"]) {
     if (typeof source[key] === "boolean") result[key] = source[key];
   }
+  result.mascotSize = Math.round(result.mascotSize);
   return result;
 }

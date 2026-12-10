@@ -1,5 +1,11 @@
 # Documentation Images
 
+## Pixel companions — 2026-12-10
+
+**pixel-companions-closeup.png** is a crop captured by **tests/mascots.cjs** from the implemented alpha.6 renderer in the isolated synthetic Codex preview. The purple cat and orange Clawd show their petting/heart pose above the composer. The workspace text is a fixture; no live chat, account, key, real usage index or downloaded wallpaper is used. It is not a live-client acceptance screenshot.
+
+The pixel artwork derives from Obsidian Prism's credited cat/Clawd subset; see **src/mascot-art.js**, **PORTING.md**, **NOTICE** and **LOCAL_NOTICES.md**. The combined project remains GPL-3.0-only. This small PNG is embedded directly; the earlier large owner-supplied screenshots continue using lightweight linked WebP previews.
+
 ## Owner-supplied live Prism captures — 2026-12-08
 
 The project owner supplied these three screenshots as documentation material on 2026-12-08. They are copied byte-for-byte, with no cropping, retouching, replaced numbers or relabeled version text:

@@ -22,6 +22,10 @@ Appearance settings use localStorage and images/history use IndexedDB in the Cod
 
 Requesting a new random wallpaper contacts **[Alcy](https://t.alcy.cc/)**, which can observe the request and IP address. Saved history is browsed/restored locally. Wallpaper artwork keeps its respective owners' rights.
 
+## Pixel companions
+
+Companion artwork is bundled. This decoration observes input events inside the recognized composer and pointer coordinates without reading or retaining input values, keys or chat text. It uses recognized visible activity indicators for a work pose. Preferences save in the existing local configuration store; it makes no network requests or additional filesystem access.
+
 ## Loaded-message tools
 
 Search/export accesses the visible user/assistant messages already loaded in the current page. It does not retrieve every stored conversation, unloaded history, attachment files or hidden tool outputs. Exported content should be handled as private user data.

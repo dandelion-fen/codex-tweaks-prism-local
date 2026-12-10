@@ -1,9 +1,10 @@
-**Prism for Codex · alpha.5**
+**Prism for Codex · alpha.6**
 
 - [Home](Home)
-- [Install Prism alpha.5](Standalone)
+- [Install Prism alpha.6](Standalone)
 - [Daily Use and Updates](Daily-Use)
 - [Usage and Controls](Usage)
+- [Pixel Cat and Clawd](Pixel-Companions)
 - [Usage Statistics and Prices](Usage-Statistics)
 - [Live Screenshots](Screenshots)
 - [Wallpapers and History](Wallpapers)

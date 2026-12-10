@@ -1,4 +1,4 @@
-# Daily Use — Prism Standalone 0.9.0-alpha.5
+# Daily Use — Prism Standalone 0.9.0-alpha.6
 
 ## Start
 
@@ -6,11 +6,12 @@ Open **Prism.exe**, or a shortcut pointing to the current extracted EXE. Leave P
 
 If Codex is closed, Prism attempts to launch it with a local connection. If Codex is running without a usable connection, save work and fully quit Codex before using **连接 Codex**. An existing verified connection can be reused without restarting Codex.
 
-Check **0.9.0-alpha.5** and **已连接 Codex**. See [Standalone](Standalone.md) for all startup states.
+Check **0.9.0-alpha.6** and **已连接 Codex**. See [Standalone](Standalone.md) for all startup states.
 
 ## Use the controls
 
 - Palette → **外观**: choose a theme, opacity, glass and motion.
+- **外观 → 像素小伙伴**: choose the cat/Clawd, click to pet or drag to reposition. See [companion controls](Pixel-Companions.md).
 - **背景 → 选择图片**: choose a local raster wallpaper.
 - Shuffle: download one image from [Alcy](https://t.alcy.cc/). Hover or use its arrow to restore saved thumbnails offline.
 - Chart → **Prism 用量统计**: Today/date/model filters, official reference costs and daily history.
@@ -39,4 +40,4 @@ The toolbar's pause button controls visual treatment. The native control window'
 
 A new ZIP does not update an already-running process. Use a shortcut to the current Prism EXE. Do not clear Codex browser storage; existing themes and wallpaper history are reused.
 
-The latest release is [alpha.5](https://github.com/dandelion-fen/prism-for-codex/releases/tag/v0.9.0-alpha.5). There is no self-updater or automatic Windows login-startup installation.
+The latest release is [alpha.6](https://github.com/dandelion-fen/prism-for-codex/releases/tag/v0.9.0-alpha.6). There is no self-updater or automatic Windows login-startup installation.

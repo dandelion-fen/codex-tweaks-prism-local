@@ -46,6 +46,10 @@ Pointer light and ripples are painted above the background image. They do not wa
 
 ![Appearance control center](../images/settings.png)
 
+## Pixel companions
+
+Open **外观 → 像素小伙伴**. Use **显示像素小伙伴** to turn the feature on/off, **伙伴组合** to choose both/cat/Clawd, and the size/position sliders to adjust their appearance. Click a companion for a heart; drag either horizontally to reposition the whole group. **允许抚摸和拖动** off makes the decoration ignore pointer hits. See [Pixel Companions](Pixel-Companions.md) for keyboard controls, sleep behavior, reduced motion, troubleshooting and source credits.
+
 ## Set a local wallpaper
 
 1. Open **Background / 背景 → Choose image / 选择图片** and select a local PNG, JPEG, or WebP image. Keep **Show background image / 显示背景图片** on.

@@ -1,4 +1,5 @@
-/* Modified 2026-12-06: Prism visual port for Codex; see NOTICE and PORTING.md. */
+/* Modified 2026-12-06: Prism visual port for Codex; see NOTICE and PORTING.md.
+ * Modified 2026-12-10: configurable bundled pixel companions and lifecycle. */
 import "./style.css";
 import { createElement, Palette, Image as ImageIcon, SlidersHorizontal, X, Upload,
   Pause, Play, Trash2, RotateCcw, Download, Check, Sparkles, BarChart3, Shuffle, ChevronDown, History } from "lucide";
@@ -16,6 +17,7 @@ import { createHomeUsageHost } from "./home-usage-host.js";
 import { emptyUsageSnapshot } from "./usage-data.js";
 import { requestRandomWallpaper } from "./random-wallpaper-client.js";
 import { createCaptionBacking } from "./caption-backing.js";
+import { createMascots } from "./mascots.js";
 
 const KEY = "codex-tweaks:prism-local:v1";
 const RUNTIME = Symbol.for("codex-tweaks.prism-local.runtime");
@@ -79,6 +81,7 @@ export function activate({ api, onCleanup, node, usageSource, wallpaperSource } 
   document.body.append(root);
   const captionBacking = createCaptionBacking();
   const surfaceEffects = createSurfaceEffects(root);
+  const mascots = createMascots(root, { onPosition: mascotPosition => update({ mascotPosition }) });
   const conversationTools = createConversationTools({root: document, notify, closeDialog});
   const dock = element("div", "pl-dock");
   const openButton = iconButton(Palette, "Prism Local 外观", openDialog, "pl-open");
@@ -175,6 +178,8 @@ export function activate({ api, onCleanup, node, usageSource, wallpaperSource } 
       composerBeam: state.composerBeam, sidebarBeam: state.sidebarBeam, beamPalette: state.beamPalette,
       beamSpeed: state.beamSpeed / 100, sidebarStyle: state.sidebarStyle,
       rimLight: state.rimLight, rimStrength: state.rimStrength / 100});
+    mascots.update({enabled: active && state.mascots, motion: state.motion,
+      interactive: state.mascotInteractive, mode: state.mascotMode, size: state.mascotSize, position: state.mascotPosition});
     layer.hidden = !active;
     captionBacking.update();
     photo.hidden = !objectURL || !state.wallpaperEnabled;
@@ -430,7 +435,13 @@ export function activate({ api, onCleanup, node, usageSource, wallpaperSource } 
         button.addEventListener("click", () => update({motionLevel: level})); levels.append(button);
       }
       optical.append(levels);
-      content.append(themes, accents, material, optical);
+      const companions = section("像素小伙伴");
+      companions.append(toggle("mascots", "显示像素小伙伴"), toggle("mascotInteractive", "允许抚摸和拖动"),
+        select("mascotMode", "伙伴组合", [["duo", "小喵 + 小蟹"], ["cat", "只显示小喵"], ["clawd", "只显示小蟹"]]),
+        range("mascotSize", "伙伴像素大小", 2, 4, " px"),
+        range("mascotPosition", "伙伴在输入框上沿的位置", 0, 100, "%"),
+        element("p", "pl-about", "点击冒爱心，拖动任一伙伴可移动整组；输入时陪伴，空闲约 30 秒后休息。关闭轻量动态效果或启用减少动态时静止显示。"));
+      content.append(themes, accents, companions, material, optical);
     } else if (activeTab === "background") {
       const source = section("背景图片");
       preview = element("div", "pl-preview");
@@ -513,7 +524,7 @@ export function activate({ api, onCleanup, node, usageSource, wallpaperSource } 
       reset.append(element("span", "", "恢复默认外观"));
       config.append(row, reset);
       const pause = section("运行状态"); pause.append(toggle("paused", "暂停全部视觉效果"));
-      const about = section("Prism for Codex 0.8.1");
+      const about = section("Prism for Codex 0.9.0-alpha.6");
       about.append(element("p", "pl-about", "Unofficial Codex port · GPL-3.0-only"));
       const credit = element("a", "pl-credit", "Obsidian Prism · RMvdesi");
       credit.href = "https://github.com/RMvdesi/obsidian-prism";
@@ -646,7 +657,7 @@ export function activate({ api, onCleanup, node, usageSource, wallpaperSource } 
     randomRequest?.abort();
     wallpaperHistory.dispose();
     observer.disconnect(); motionPreference.removeEventListener("change", scheduleSync); if (frame) cancelAnimationFrame(frame);
-    closeDialog(); homeUsage.dispose(); usageDashboard.dispose(); conversationTools.dispose(); surfaceEffects.dispose(); optics.dispose(); captionBacking.dispose(); root.remove(); layer.remove();
+    closeDialog(); homeUsage.dispose(); usageDashboard.dispose(); conversationTools.dispose(); mascots.dispose(); surfaceEffects.dispose(); optics.dispose(); captionBacking.dispose(); root.remove(); layer.remove();
     if (objectURL) URL.revokeObjectURL(objectURL);
     for (const [key, value] of attrs) { if (value === null) html.removeAttribute(key); else html.setAttribute(key, value); }
     for (const [key, [value, priority]] of variables) {

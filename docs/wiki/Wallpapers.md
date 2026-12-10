@@ -21,7 +21,7 @@ Hover opens a compact expansion panel near the button. The floating toolbar is u
 
 [![Prism saved-wallpaper history in the actual Windows workspace](../images/windows-live-prism-wallpaper-history-preview.webp)](../images/windows-live-prism-wallpaper-history.png)
 
-*Owner-supplied alpha.4 capture, provided on 2026-12-08. It shows 29 saved records at capture time, the current-picture marker and the Alcy source credit. The current guide uses alpha.5. The adjacent seven-day statistics are real partial values; wallpaper and thumbnail artwork retain their original rights.*
+*Owner-supplied alpha.4 capture, provided on 2026-12-08. It shows 29 saved records at capture time, the current-picture marker and the Alcy source credit. The current guide uses alpha.6. The adjacent seven-day statistics are real partial values; wallpaper and thumbnail artwork retain their original rights.*
 
 The panel shows a thumbnail, name, saved time, and current-image marker. The newest successful random result is first. Repeated identical image bytes are deduplicated. Selecting a record changes the wallpaper; it does not download a new random result or replace your saved original local picture.
 
