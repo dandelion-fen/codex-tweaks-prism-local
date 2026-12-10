@@ -54,6 +54,20 @@ async function main() {
     await page.screenshot({ path: path.join(artifacts, "companions-closeup.png"),
       clip: { x: cropped.x, y: cropped.y - 84, width: cropped.width, height: Math.min(cropped.height + 90, 900 - cropped.y + 84) } });
     console.log("PASS visible pixel companions, transparent overlay and click-to-pet");
+    const rail = await stage.boundingBox();
+    await page.locator(".pl-dock").evaluate((node, rail) => {
+      node.style.cssText = "position:fixed!important;left:" + (rail.x + 50) + "px!important;top:" + (rail.y + 12) +
+        "px!important;right:auto!important;bottom:auto!important";
+    }, rail);
+    await page.waitForFunction(() => {
+      const s = document.querySelector(".pl-mascots").getBoundingClientRect();
+      const d = document.querySelector(".pl-dock").getBoundingClientRect();
+      return s.right <= d.left - 5 || s.left >= d.right + 5;
+    });
+    await page.getByRole("button", { name: "展开随机壁纸记录", exact: true }).click();
+    await page.keyboard.press("Escape");
+    await page.locator(".pl-dock").evaluate(node => node.removeAttribute("style"));
+    console.log("PASS companion avoidance keeps toolbar history arrow clickable at the same rail height");
 
     // Real hit testing must still reach Codex controls and preserve its input.
     const input = page.getByRole("textbox", { name: "预览输入框", exact: true });

@@ -5,7 +5,7 @@
  */
 import "./mascots.css";
 import { drawMascot, MASCOT_GRID } from "./mascot-art.js";
-import { companionLayout } from "./mascot-layout.js";
+import { companionLayout, avoidCompanionObstacles } from "./mascot-layout.js";
 import { COMPOSER_SELECTOR, visibleBounds, readHostActivity } from "./host-state.js";
 import { prefersReducedMotion } from "./motion.js";
 
@@ -114,6 +114,7 @@ export function createMascots(root, { onPosition } = {}) {
   function position() {
     if (!composer?.isConnected) return;
     layout = companionLayout(composer.getBoundingClientRect(), { width: view.innerWidth, height: view.innerHeight }, options);
+    layout = avoidCompanionObstacles(layout, [...doc.querySelectorAll(".pl-dock")].map(node => visibleBounds(node)));
     if (!layout) { hide(); return; }
     stage.style.left = layout.left + "px"; stage.style.top = layout.top + "px";
     stage.style.width = layout.width + "px"; stage.style.height = layout.height + "px";
@@ -173,9 +174,11 @@ export function createMascots(root, { onPosition } = {}) {
       node.querySelector?.('[role="dialog"], [role="menu"]'));
   }
   const observer = new view.MutationObserver(records => {
-    if (records.some(record => root.contains(record.target)
+    if (records.some(record => record.target.closest?.(".pl-dock") ||
+      [...record.addedNodes, ...record.removedNodes].some(node => node.nodeType === 1 && node.matches?.(".pl-dock")) ||
+      (root.contains(record.target)
       ? record.type === "childList" && [...record.addedNodes, ...record.removedNodes].some(overlayNode)
-      : record.type !== "childList" || [...record.addedNodes, ...record.removedNodes].some(node => node.nodeType === 1))) schedule();
+      : record.type !== "childList" || [...record.addedNodes, ...record.removedNodes].some(node => node.nodeType === 1)))) schedule();
   });
   observer.observe(doc.body, { subtree: true, childList: true, attributes: true,
     attributeFilter: ["data-sidebar-indicator", "aria-current", "hidden", "aria-hidden", "aria-modal", "open", "class", "style"] });

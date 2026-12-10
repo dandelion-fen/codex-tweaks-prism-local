@@ -45,6 +45,7 @@ It does not replace Codex's send, attachment, permission, branch, or model-selec
 - **0.9.0-alpha.4:** verified official Standard price snapshot, visible build/source/date and updated standalone-first publication.
 
 - **0.9.0-alpha.5:** Prism-focused guides, release descriptions, application branding and status messages.
-- **0.9.0-alpha.6 (current):** bundled pixel cat/Clawd with a local Codex composer adapter, interactions, preferences and power lifecycle.
+- **0.9.0-alpha.6:** bundled pixel cat/Clawd with a local Codex composer adapter, interactions, preferences and power lifecycle.
+- **0.9.0-alpha.7 (current):** toolbar collision avoidance found by Linux browser CI, with geometry and history-arrow hit-target regressions.
 
 For source-by-source attribution and earlier validation notes, see `PORTING.md`, `NOTICE`, and `LOCAL_NOTICES.md` in the main repository. Historical preview tests are separate from live-client acceptance.

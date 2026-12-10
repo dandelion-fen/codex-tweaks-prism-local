@@ -20,3 +20,19 @@ export function companionLayout(rect, viewport, { size = 3, mode = "duo", positi
     minimumLeft: rect.left + padding,
   };
 }
+
+// Keep real pointer targets clear even when an inline toolbar has a lower
+// stacking context than our detached fixed overlay.
+export function avoidCompanionObstacles(layout, obstacles = [], margin = 6) {
+  if (!layout) return null;
+  const blockers = obstacles.filter(rect => rect && [rect.left, rect.right, rect.top, rect.bottom].every(Number.isFinite) &&
+    rect.right > rect.left && rect.bottom > rect.top &&
+    layout.top < rect.bottom + margin && layout.top + layout.height > rect.top - margin);
+  const minimum = layout.minimumLeft, maximum = minimum + layout.travel;
+  const candidates = [layout.left, minimum, maximum,
+    ...blockers.flatMap(rect => [rect.left - layout.width - margin, rect.right + margin])];
+  const left = candidates.filter(x => x >= minimum && x <= maximum &&
+    blockers.every(rect => x + layout.width <= rect.left - margin || x >= rect.right + margin))
+    .sort((a, b) => Math.abs(a - layout.left) - Math.abs(b - layout.left))[0];
+  return left === undefined ? null : { ...layout, left };
+}

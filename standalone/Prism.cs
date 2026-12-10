@@ -56,7 +56,7 @@ namespace PrismStandalone {
     }
 
     public sealed class PrismWindow : Form {
-        public const string Version="0.9.0-alpha.6";
+        public const string Version="0.9.0-alpha.7";
         private static readonly Color Canvas=Color.FromArgb(15,18,26), Surface=Color.FromArgb(22,27,38),
             Border=Color.FromArgb(40,48,64), Ink=Color.FromArgb(234,239,249), Muted=Color.FromArgb(147,159,182),
             Accent=Color.FromArgb(155,171,255), Green=Color.FromArgb(112,218,180), Amber=Color.FromArgb(234,188,119);

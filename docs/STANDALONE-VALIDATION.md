@@ -1,10 +1,10 @@
-# Standalone 0.9.0-alpha.6 validation — 2026-12-10
+# Standalone 0.9.0-alpha.7 validation — 2026-12-10
 
-The current publication uses **0.9.0-alpha.6**, adding pixel companions. Companion acceptance uses an isolated synthetic Codex workspace; it is separate from the alpha.4 historical live-client reference below.
+The current publication uses **0.9.0-alpha.7**, adding pixel companions. Companion acceptance uses an isolated synthetic Codex workspace; it is separate from the alpha.4 historical live-client reference below.
 
 ## Passed checks
 
-- **129 shared + 12 standalone unit tests**: companion configuration migration/rail geometry plus token/calendar/model summaries, partial prices, genuine zero estimates, cumulative repeats, fork history, restarts/incremental offsets, partial writes, resets, byte budgets, source replacement/deletion, cancellation, junction rejection, private-text exclusion and optional local-price migration.
+- **130 shared + 12 standalone unit tests**: companion configuration migration/rail geometry plus token/calendar/model summaries, partial prices, genuine zero estimates, cumulative repeats, fork history, restarts/incremental offsets, partial writes, resets, byte budgets, source replacement/deletion, cancellation, junction rejection, private-text exclusion and optional local-price migration.
 - Companion browser regression covers actual canvas pixels, petting, gaze/typing, verified working/waiting indicators, native input/send/attachment hit targets, saved drag/keyboard position, settings/reload, thread/home/narrow layouts, decorative mode, reduced motion, blur, idle sleep/wake, visibility, pause, missing composer and cleanup. No external requests or page errors are allowed.
 - Official-price tests cover six exact IDs, priority over outdated local rates, preserved local catalogs, no arbitrary alias matching and historical calculations without a local catalog. Unknown identifiers remain unpriced.
 - Historical-cost browser regression covers known subtotals, daily known/partial/unknown/zero costs, date/model filters, 30-date pagination, narrow windows and cleanup without external requests.

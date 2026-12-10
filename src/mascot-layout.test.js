@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { companionLayout } from "./mascot-layout.js";
+import { companionLayout, avoidCompanionObstacles } from "./mascot-layout.js";
 import { DEFAULT_CONFIG, normalizeConfig } from "./config.js";
 
 test("companions migrate without discarding themes, wallpaper or pause and validate imported settings", () => {
@@ -40,4 +40,14 @@ test("missing, clipped and invalid composer geometry hides companions instead of
     { ...rect, width: 60 }, { ...rect, height: 400 }, { ...rect, top: NaN }, { ...rect, left: Infinity }]) {
     assert.equal(companionLayout(invalid, viewport), null);
   }
+});
+
+test("inline dock targets take precedence over companion placement regardless of stacking contexts", () => {
+  const layout = companionLayout({ left: 20, top: 600, width: 340, height: 160 }, { width: 390, height: 844 });
+  const dock = { left: 180, right: 350, top: 550, bottom: 590 };
+  const moved = avoidCompanionObstacles(layout, [dock]);
+  assert(moved); assert(moved.left + moved.width <= dock.left - 6);
+  assert.equal(avoidCompanionObstacles(layout, [{ left: 0, right: 390, top: 500, bottom: 650 }]), null);
+  assert.deepEqual(avoidCompanionObstacles(layout, [{ left: 0, right: 390, top: 10, bottom: 20 }]), layout);
+  assert.deepEqual(avoidCompanionObstacles(layout, []), layout);
 });

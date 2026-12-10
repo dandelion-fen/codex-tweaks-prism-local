@@ -1,7 +1,7 @@
-**Prism for Codex · alpha.6**
+**Prism for Codex · alpha.7**
 
 - [Home](Home)
-- [Install Prism alpha.6](Standalone)
+- [Install Prism alpha.7](Standalone)
 - [Daily Use and Updates](Daily-Use)
 - [Usage and Controls](Usage)
 - [Pixel Cat and Clawd](Pixel-Companions)

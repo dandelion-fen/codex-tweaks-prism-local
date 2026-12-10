@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0-alpha.7 — Companion toolbar avoidance — 2026-12-10
+
+- Fix a narrow-home stacking-context collision found by Linux CI: companion hit targets now avoid visible Prism toolbar bounds.
+- Hide the group when no rail space is available; keep the saved preferred position for later layouts.
+- Add geometry and actual history-arrow hit-target regressions and retain the original alpha.6 release assets.
+
 ## 0.9.0-alpha.6 — Pixel companions — 2026-12-10
 
 - Add a bundled purple cat and orange Clawd above the visible Codex composer, adapted from the credited Obsidian Prism sprite subset.
