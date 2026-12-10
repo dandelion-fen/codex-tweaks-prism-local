@@ -132,7 +132,7 @@ export function createMascots(root, { onLayout } = {}) {
         if (moved) saveLayout();
       });
       const cancel = () => {
-        if (drag?.button === button) { actor.suppressClick = true; options = drag.original; stopDrag(); schedule(); }
+        if (drag?.button === button) { actor.suppressClick = true; options = drag.original; stopDrag(); position(); paint(); }
       };
       button.addEventListener("pointercancel", cancel); button.addEventListener("lostpointercapture", cancel);
       button.addEventListener("keydown", event => {
