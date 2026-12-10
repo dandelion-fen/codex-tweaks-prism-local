@@ -5,7 +5,7 @@ const { build } = require('esbuild');
 const { createHash } = require('node:crypto');
 const root = path.resolve(__dirname, '..');
 const out = process.env.PRISM_STANDALONE_OUT ? path.resolve(process.env.PRISM_STANDALONE_OUT)
-  : path.join(root, 'dist', 'Prism-Standalone-0.9.0-alpha.7-win-x64');
+  : path.join(root, 'dist', 'Prism-Standalone-0.9.0-alpha.8-win-x64');
 async function main() {
   if (process.platform !== 'win32' || process.arch !== 'x64') throw new Error('This portable target requires Windows x64.');
   const app = path.join(out, 'app'); fs.mkdirSync(app, { recursive:true });
@@ -13,6 +13,7 @@ async function main() {
   await build({entryPoints:[path.join(root,'standalone/host.js')],bundle:true,format:'cjs',platform:'node',target:'node24',charset:'utf8',outfile:path.join(app,'host.cjs')});
   const helper = fs.readFileSync(path.join(root,'standalone/connect-windows.ps1'),'utf8');
   fs.writeFileSync(path.join(app,'connect-windows.ps1'),'\ufeff'+helper,'utf8');
+  fs.writeFileSync(path.join(app,'update-windows.ps1'),'\ufeff'+fs.readFileSync(path.join(root,'standalone/update-windows.ps1'),'utf8').replace(/^\uFEFF/,''),'utf8');
   const runtime = path.join(out,'runtime'); fs.mkdirSync(runtime,{recursive:true});
   const node = fs.readFileSync(process.execPath);
   const checksum = createHash('sha256').update(node).digest('hex');
@@ -52,7 +53,7 @@ async function main() {
   fs.copyFileSync(path.join(root,'standalone/START-HERE.md'),path.join(out,'START-HERE.md'));
   fs.copyFileSync(path.join(root,'standalone/快速开始.md'),path.join(out,'快速开始.md'));
   fs.copyFileSync(path.join(root,'standalone/Import-Existing-Prices.ps1'),path.join(out,'Import-Existing-Prices.ps1'));
-  fs.writeFileSync(path.join(out,'BUILD-INFO.json'),JSON.stringify({version:'0.9.0-alpha.7',nodeVersion:process.version,nodeSha256:checksum,dependenciesAtRuntime:['Windows .NET Framework','bundled Node runtime'],externalAppsRequired:['Codex desktop'],sourceDirectory:'source'},null,2));
+  fs.writeFileSync(path.join(out,'BUILD-INFO.json'),JSON.stringify({version:'0.9.0-alpha.8',nodeVersion:process.version,nodeSha256:checksum,dependenciesAtRuntime:['Windows .NET Framework','bundled Node runtime'],externalAppsRequired:['Codex desktop'],sourceDirectory:'source'},null,2));
   console.log(out);
 }
 main().catch(error=>{console.error(error.message);process.exit(1);});

@@ -2,9 +2,9 @@
 
 **A standalone Windows companion for Codex Desktop: themes, glass effects, pixel companions, Alcy wallpaper history, conversation tools and local usage statistics.**
 
-**Current version: 0.9.0-alpha.7 · Windows x64 preview**
+**Current version: 0.9.0-alpha.8 · Windows x64 preview**
 
-**[Download alpha.7](https://github.com/dandelion-fen/prism-for-codex/releases/tag/v0.9.0-alpha.7) · [Installation guide](https://github.com/dandelion-fen/prism-for-codex/wiki/Standalone) · [中文快速开始](standalone/快速开始.md) · [Wiki](https://github.com/dandelion-fen/prism-for-codex/wiki)**
+**[Download alpha.8](https://github.com/dandelion-fen/prism-for-codex/releases/tag/v0.9.0-alpha.8) · [Installation guide](https://github.com/dandelion-fen/prism-for-codex/wiki/Standalone) · [中文快速开始](standalone/快速开始.md) · [Wiki](https://github.com/dandelion-fen/prism-for-codex/wiki)**
 
 Prism includes its own loader, tray application, Node runtime and native local token collector. **Install Codex, then extract the Prism portable folder and open Prism.exe. Its runtime is included.** Codex keeps its existing sign-in/API configuration.
 
@@ -12,19 +12,21 @@ Prism includes its own loader, tray application, Node runtime and native local t
 
 [![Prism running in the Windows Codex workspace](docs/images/windows-live-prism-overview-preview.webp)](docs/images/windows-live-prism-overview.png)
 
-*Owner-supplied live capture from Prism alpha.4, provided on 2026-12-08. It shows a wallpaper, glass surfaces and the seven-day usage overview. The visible amounts are real, partial local statistics and known reference-cost estimates, not a bill. Current installation instructions use alpha.7; earlier panel labels in this capture may differ. Wallpaper artwork retains its original rights.*
+*Owner-supplied live capture from Prism alpha.4, provided on 2026-12-08. It shows a wallpaper, glass surfaces and the seven-day usage overview. The visible amounts are real, partial local statistics and known reference-cost estimates, not a bill. Current installation instructions use alpha.8; earlier panel labels in this capture may differ. Wallpaper artwork retains its original rights.*
 
 ## Install in five steps
 
-1. Download **[Prism-Standalone-0.9.0-alpha.7-win-x64.zip](https://github.com/dandelion-fen/prism-for-codex/releases/download/v0.9.0-alpha.7/Prism-Standalone-0.9.0-alpha.7-win-x64.zip)**. The release includes a SHA256 checksum.
+1. Download **[Prism-Standalone-0.9.0-alpha.8-win-x64.zip](https://github.com/dandelion-fen/prism-for-codex/releases/download/v0.9.0-alpha.8/Prism-Standalone-0.9.0-alpha.8-win-x64.zip)**. The release includes a SHA256 checksum.
 2. Extract **the entire ZIP** into a permanent folder. Keep **Prism.exe**, **app/** and **runtime/** together. Run the extracted EXE.
 3. Exit any older Prism using **退出 Prism**. The window X only hides it in the tray. Keep existing settings and pictures.
 4. Open **Prism.exe**. If Codex is closed, Prism attempts to launch and connect. If Codex already has a verified local connection, it can reuse it. If Codex is running without a usable connection, save work and fully exit Codex before clicking **连接 Codex**. Prism does not force-close an active chat.
-5. Confirm **0.9.0-alpha.7** in the control window, **已连接 Codex**, and working palette/chart/shuffle controls inside Codex.
+5. Confirm **0.9.0-alpha.8** in the control window, **已连接 Codex**, and working palette/chart/shuffle controls inside Codex.
 
 **Upgrading:** replace desktop, Start-menu and pinned shortcuts with links to the new EXE. An old shortcut can keep launching alpha.1/alpha.2 even after you downloaded the new ZIP. Check the version in the control window and usage dialog. No daily compilation or installation is required.
 
 ## What Prism includes
+
+- **Update button:** the native window and tray check GitHub releases. You choose whether to download, verify and restart Prism/Codex; later in-app updates retain the installed path with rollback support. [Update tutorial](docs/wiki/Updates.md).
 
 - **Pixel companions:** a purple little cat and orange Clawd above the composer; click to pet, drag to reposition, choose either/both and adjust size. See the [companion guide](docs/wiki/Pixel-Companions.md).
 
@@ -63,7 +65,7 @@ Wallpaper history retains up to **30 distinct pictures / 64 MiB**, with the orig
 
 ![Pixel cat and Clawd above the composer](docs/images/pixel-companions-closeup.png)
 
-*Implemented alpha.7 renderer in an isolated synthetic workspace. Click-to-pet hearts are shown; this is not a live-client acceptance capture.*
+*Implemented alpha.8 renderer in an isolated synthetic workspace. Click-to-pet hearts are shown; this is not a live-client acceptance capture.*
 
 Open **外观 → 像素小伙伴** to choose the companions, their size and position. Click to pet; drag either to move the group. They react to typing without reading input text, rest after about 30 idle seconds, and respect reduced motion and background suspension. Disable **允许抚摸和拖动** for a decorative display, or **显示像素小伙伴** to hide them. [Full controls and limits](docs/wiki/Pixel-Companions.md).
 
@@ -98,12 +100,13 @@ The private numeric index is **%LOCALAPPDATA%/Prism for Codex/Standalone/usage-v
 | **活动记录** | Expand/collapse recent activity |
 | **使用说明** | Open the bundled guide |
 | **退出 Prism** | Stop Prism and remove its enhancement; keep Codex running |
+| **检查更新 / 更新至 VERSION** | Check releases; confirm verified download, in-place update and restart of Prism/Codex |
 
-Closing the window keeps Prism in the tray. Existing Codex settings and wallpaper storage are reused; do not clear Codex site data to update.
+Closing the window keeps Prism in the tray. Existing Codex settings and wallpaper storage are reused; do not clear Codex site data to update. **Alpha.4–alpha.7 require a one-time manual upgrade to alpha.8 to obtain the updater.** Then use **检查更新** in the native footer/tray. Finish tasks and save drafts before confirming the automatic Prism/Codex restart; the visible activity guard cannot establish that every hidden task is idle. [Verification, backups and recovery](docs/wiki/Updates.md).
 
 ![Prism native control window with activity expanded](docs/images/windows-live-prism-control-center.png)
 
-*Owner-supplied crop of the alpha.4 native window, showing its connected state, Today tokens, collection warning and expanded activity. These are real captured values; the warning means historical collection is incomplete. The current download remains alpha.7.*
+*Owner-supplied crop of the alpha.4 native window, showing its connected state, Today tokens, collection warning and expanded activity. These are real captured values; the warning means historical collection is incomplete. The current download remains alpha.8.*
 
 ## Guides and validation
 
@@ -111,9 +114,9 @@ Closing the window keeps Prism in the tray. Existing Codex settings and wallpape
 - [Live screenshot gallery](docs/wiki/Screenshots.md)
 - [Daily use](docs/wiki/Daily-Use.md), [controls](docs/wiki/Usage.md), [statistics and prices](docs/wiki/Usage-Statistics.md)
 - [Troubleshooting](docs/wiki/Troubleshooting.md), [FAQ](docs/wiki/FAQ.md), [privacy](docs/wiki/Privacy-and-Permissions.md)
-- [Release notes](docs/RELEASE_NOTES-0.9.0-alpha.7.md), [changelog](CHANGELOG.md), [validation](docs/STANDALONE-VALIDATION.md)
+- [Release notes](docs/RELEASE_NOTES-0.9.0-alpha.8.md), [changelog](CHANGELOG.md), [validation](docs/STANDALONE-VALIDATION.md)
 
-**Validated:** 130 shared + 12 standalone unit tests, companion/history/Today browser regressions, independent CDP injection/RPC/reload/cleanup and native layout checks at 100/125/150/200%. Alpha.6 companions are tested in an isolated synthetic Codex workspace. Alpha.4 was previously verified in the actual reference Codex installation on **127.0.0.1:9346**, with a numeric estimate and historical daily cost rows. Reference host: **Windows x64, Codex 26.1201.5006.0**. This remains an unsigned preview; other Codex builds, ARM64, macOS and Linux are not established by that earlier check.
+**Validated:** 130 shared + 20 standalone unit tests, companion/history/Today browser regressions, independent CDP injection/RPC/reload/cleanup and native layout checks at 100/125/150/200%. Alpha.6 companions are tested in an isolated synthetic Codex workspace. Alpha.4 was previously verified in the actual reference Codex installation on **127.0.0.1:9346**, with a numeric estimate and historical daily cost rows. Reference host: **Windows x64, Codex 26.1201.5006.0**. This remains an unsigned preview; other Codex builds, ARM64, macOS and Linux are not established by that earlier check.
 
 ## Build from source
 
@@ -127,10 +130,11 @@ npm run build:preview
 npm run test:mascots
 npm run test:usage-history-cost
 npm run build:standalone
+npm run test:update-windows
 npm run test:standalone-browser
 ```
 
-Output: **dist/Prism-Standalone-0.9.0-alpha.7-win-x64/**. The build verifies the bundled Node binary's upstream SHA256 and includes its license and corresponding source. Browser tests use an isolated Chrome profile. The development checkout's **.npmrc** requires **--include=dev** for development dependencies.
+Output: **dist/Prism-Standalone-0.9.0-alpha.8-win-x64/**. The build verifies the bundled Node binary's upstream SHA256 and includes its license and corresponding source. Browser tests use an isolated Chrome profile. The development checkout's **.npmrc** requires **--include=dev** for development dependencies.
 
 Do not rebuild over a running EXE. Set **PRISM_STANDALONE_OUT** to another output directory or stop that copy. **npm run package:release** builds a corresponding-source ZIP, not the portable executable; use the standalone build for the runnable folder.
 

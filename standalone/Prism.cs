@@ -56,11 +56,12 @@ namespace PrismStandalone {
     }
 
     public sealed class PrismWindow : Form {
-        public const string Version="0.9.0-alpha.7";
+        public const string Version="0.9.0-alpha.8";
         private static readonly Color Canvas=Color.FromArgb(15,18,26), Surface=Color.FromArgb(22,27,38),
             Border=Color.FromArgb(40,48,64), Ink=Color.FromArgb(234,239,249), Muted=Color.FromArgb(147,159,182),
             Accent=Color.FromArgb(155,171,255), Green=Color.FromArgb(112,218,180), Amber=Color.FromArgb(234,188,119);
-        private readonly PrismAction connectButton,pauseButton,scanButton,directoryButton,pricesButton,guideButton,logButton,exitButton;
+        private readonly PrismAction connectButton,pauseButton,scanButton,directoryButton,pricesButton,guideButton,logButton,exitButton,updateButton;
+        private ToolStripMenuItem updateMenuItem;
         private readonly PrismAction minimizeButton,maximizeButton,closeButton;
         private readonly NotifyIcon tray;
         private readonly ToolTip tips=new ToolTip();
@@ -78,6 +79,9 @@ namespace PrismStandalone {
         private int logOffset;
         private RectangleF toolsArea;
         private DateTime noticeUntil;
+        private string updateState="idle",updateVersion="",updateDetail="启动后会检查一次新版，下载和重启需要你的确认。",updateAck="";
+        private bool updateHandoff;
+        private string updateNotified="";
         private readonly System.Windows.Forms.Timer noticeTimer=new System.Windows.Forms.Timer();
         [DllImport("dwmapi.dll")]private static extern int DwmSetWindowAttribute(IntPtr hwnd,int attr,ref int value,int size);
         [DllImport("user32.dll")]private static extern bool ReleaseCapture();
@@ -97,6 +101,7 @@ namespace PrismStandalone {
             guideButton=Tile("使用说明","book","安装、功能与常见问题",delegate{OpenGuide();});
             logButton=Action("活动记录","chevron",delegate{showLog=!showLog;UpdateControls();},false,true);
             exitButton=Action("退出 Prism","exit",delegate{Exit();},false,true);
+            updateButton=Action("检查更新","refresh",delegate{CheckOrInstallUpdate();},false,true);
             minimizeButton=Action("","minimize",delegate{WindowState=FormWindowState.Minimized;},false,true);minimizeButton.AccessibleName="最小化";
             maximizeButton=Action("","maximize",delegate{ToggleMaximize();},false,true);maximizeButton.AccessibleName="最大化";
             closeButton=Action("","close",delegate{Close();},false,true);closeButton.AccessibleName="关闭到托盘";
@@ -104,13 +109,18 @@ namespace PrismStandalone {
             tips.SetToolTip(pauseButton,"暂停会移除 Codex 内的增强界面；恢复时重新连接。");
             var menu=new ContextMenuStrip{BackColor=Surface,ForeColor=Ink,ShowImageMargin=false};
             menu.Items.Add("打开 Prism",null,delegate{Restore();});menu.Items.Add("刷新用量",null,delegate{Send("scan");});
+            updateMenuItem=new ToolStripMenuItem("检查更新");updateMenuItem.Click+=delegate{Restore();CheckOrInstallUpdate();};menu.Items.Add(updateMenuItem);
             menu.Items.Add(new ToolStripSeparator());menu.Items.Add("退出 Prism",null,delegate{Exit();});
             tray=new NotifyIcon{Text="Prism for Codex",Icon=Icon??SystemIcons.Application,Visible=!preview,ContextMenuStrip=menu};
             tray.DoubleClick+=delegate{Restore();};
+            tray.BalloonTipClicked+=delegate{Restore();};
             FormClosing+=delegate(object sender,FormClosingEventArgs e){if(!closing&&!preview){e.Cancel=true;Hide();}};
             Shown+=delegate{if(!preview)StartBackend();};
             noticeTimer.Interval=1000;noticeTimer.Tick+=delegate{if(notice.Length>0&&DateTime.Now>noticeUntil){notice="";noticeTimer.Stop();Invalidate();}};
             UpdateControls();
+            string[] args=Environment.GetCommandLineArgs();int ackIndex=Array.IndexOf(args,"--update-ack");
+            if(ackIndex>=0&&ackIndex+1<args.Length)updateAck=args[ackIndex+1];
+            if(Array.IndexOf(args,"--update-rolled-back")>=0)ShowNotice("更新未完成，已恢复之前的 Prism。详情见数据目录 updates 中的更新记录。");
         }
         protected override void OnLoad(EventArgs e) {
             base.OnLoad(e);scale=DeviceDpi/96F;ClientSize=new Size((int)(860*scale),(int)(620*scale));
@@ -131,6 +141,7 @@ namespace PrismStandalone {
             float split=(inner-16)*.59F;Position(scanButton,m+split-78,258,62,28);
             float tile=(inner-24)/3;Position(directoryButton,m,446,tile,78);Position(pricesButton,m+tile+12,446,tile,78);Position(guideButton,m+2*(tile+12),446,tile,78);
             Position(logButton,w-154,408,126,30);Position(exitButton,w-146,h-48,118,30);
+            Position(updateButton,w-356,h-48,196,30);
             Position(minimizeButton,w-128,8,36,28);Position(maximizeButton,w-88,8,36,28);Position(closeButton,w-48,8,36,28);
             toolsArea=new RectangleF(m,446,inner,Math.Max(78,h-530));
             directoryButton.Visible=pricesButton.Visible=guideButton.Visible=!showLog;
@@ -140,9 +151,16 @@ namespace PrismStandalone {
             connectButton.Text=busy?"正在连接…":connected?"重新连接":"连接 Codex";connectButton.AccessibleName=connectButton.Text;connectButton.Enabled=!busy;
             pauseButton.Text=connectionState=="paused"?"恢复增强":"暂停增强";pauseButton.Glyph=connectionState=="paused"?"play":"pause";pauseButton.AccessibleName=pauseButton.Text;
             pauseButton.Enabled=connected||connectionState=="paused";
+            scanButton.Enabled=true;
             logButton.Text=showLog?"收起记录":"活动记录";logButton.Glyph=showLog?"up":"chevron";logButton.AccessibleName=logButton.Text;
             AccessibleDescription=TitleForState()+"。今日 Token "+(total.HasValue?total.Value.ToString("N0"):"尚未采集");
             tips.SetToolTip(connectButton,connectionDetail);LayoutActions();Invalidate();
+            bool updateBusy=updateState=="update-checking"||updateState=="update-downloading"||updateHandoff;
+            updateButton.Text=updateHandoff?"正在重启…":updateState=="update-downloading"?"下载校验中…":updateState=="update-checking"?"检查中…":updateVersion.Length>0?"更新至 "+updateVersion:"检查更新";
+            updateButton.AccessibleName=updateButton.Text;updateButton.Enabled=!updateBusy;
+            updateButton.Primary=updateVersion.Length>0;tips.SetToolTip(updateButton,updateDetail);
+            if(updateMenuItem!=null){updateMenuItem.Text=updateButton.Text;updateMenuItem.Enabled=updateButton.Enabled;}
+            if(updateState=="update-downloading"||updateHandoff){connectButton.Enabled=pauseButton.Enabled=scanButton.Enabled=false;}
         }
         private string TitleForState(){switch(connectionState){case"connected":return"已连接 Codex";case"paused":return"视觉增强已暂停";case"error":case"stopped":return"后台连接已停止";case"waiting":return"等待连接 Codex";default:return"正在连接 Codex";}}
         private string DetailForState(){switch(connectionState){case"connected":return"主题、壁纸和会话工具已就绪";case"paused":return"Codex 继续运行，可随时恢复增强";case"waiting":return"请检查 Codex 状态，再重新连接";case"error":case"stopped":return"请重新打开 Prism 后再试";default:return"正在准备你的工作台，请稍候";}}
@@ -174,7 +192,7 @@ namespace PrismStandalone {
             TextAt(g,notice.Length>0?notice:"所有功能均在 Prism 内管理，无需打开其他辅助程序。",11,FontStyle.Regular,new RectangleF(m,Math.Max(542,h-76),inner-4,24),notice.Length>0?Accent:Muted);
             using(var pen=new Pen(Border))g.DrawLine(pen,m,h-58,w-m,h-58);
             using(var dot=new SolidBrush(Color.FromArgb(95,115,148)))g.FillEllipse(dot,m,h-32,5,5);
-            TextAt(g,"仅在本机运行  ·  关闭窗口后驻留托盘",10.5F,FontStyle.Regular,new RectangleF(m+13,h-39,inner-146,24),Muted);
+            TextAt(g,"关闭窗口后驻留托盘",10.5F,FontStyle.Regular,new RectangleF(m+13,h-39,inner-350,24),Muted);
             using(var outline=new Pen(Border))using(var shape=PrismBrand.Rounded(new RectangleF(.5F,.5F,w-1,h-1),17))g.DrawPath(outline,shape);
         }
         private void DrawLog(Graphics g,RectangleF bounds) {
@@ -215,6 +233,8 @@ namespace PrismStandalone {
         private void StartBackend() {
             try {backend=new Process();backend.StartInfo=new ProcessStartInfo(Path.Combine(root,"runtime","node.exe"),"\""+Path.Combine(root,"app","host.cjs")+"\""){
                     UseShellExecute=false,CreateNoWindow=true,RedirectStandardInput=true,RedirectStandardOutput=true,RedirectStandardError=true,WorkingDirectory=root,StandardOutputEncoding=Encoding.UTF8,StandardErrorEncoding=Encoding.UTF8};
+                backend.StartInfo.Arguments+=" --ui-pid "+Process.GetCurrentProcess().Id;
+                if(updateAck.Length>0&&updateAck.IndexOf('"')<0)backend.StartInfo.Arguments+=" --update-ack \""+updateAck+"\"";
                 backend.OutputDataReceived+=delegate(object sender,DataReceivedEventArgs e){if(e.Data!=null)Receive(e.Data);};backend.ErrorDataReceived+=delegate{};
                 backend.EnableRaisingEvents=true;backend.Exited+=delegate{Receive("{\"kind\":\"stopped\",\"message\":\"Prism 后台已停止。\"}");};
                 backend.Start();backend.BeginOutputReadLine();backend.BeginErrorReadLine();
@@ -225,7 +245,17 @@ namespace PrismStandalone {
         private void ApplyEvent(Dictionary<string,object> value) {
             if(!value.ContainsKey("kind")||!value.ContainsKey("message"))return;
             string kind=Convert.ToString(value["kind"]),message=Convert.ToString(value["message"]);
-            if(kind=="usage") {total=Count(value,"todayTokens");input=Count(value,"inputTokens");output=Count(value,"outputTokens");
+            if(kind.StartsWith("update-",StringComparison.Ordinal)) {
+                updateState=kind;updateDetail=message;
+                if(value.ContainsKey("updateVersion"))updateVersion=Convert.ToString(value["updateVersion"]);
+                if(kind=="update-available"&&!preview&&updateVersion.Length>0&&updateNotified!=updateVersion){
+                    updateNotified=updateVersion;tray.ShowBalloonTip(7000,"Prism 有新版本","发现 "+updateVersion+"。点击打开窗口，再选择更新并重启。",ToolTipIcon.Info);
+                }
+                if(kind=="update-current")updateVersion="";
+                if(kind=="update-available"||kind=="update-error"||kind=="update-current"||kind=="update-checking"||kind=="update-downloading")ShowNotice(message);
+                if(kind=="update-restarting"){updateHandoff=true;UpdateControls();if(!preview)BeginInvoke((MethodInvoker)delegate{Exit();});}
+            }
+            else if(kind=="usage") {total=Count(value,"todayTokens");input=Count(value,"inputTokens");output=Count(value,"outputTokens");
                 partial=value.ContainsKey("incomplete")&&Convert.ToBoolean(value["incomplete"]);usageError=false;
                 DateTime time;scannedAt=value.ContainsKey("scannedAt")&&DateTime.TryParse(Convert.ToString(value["scannedAt"]),null,DateTimeStyles.RoundtripKind,out time)?time:DateTime.Now;
                 scanNote=partial?"部分旧日志缺少完整基线；仍展示已收集的用量。":"已扫描本机的用量事件。";
@@ -237,6 +267,13 @@ namespace PrismStandalone {
             tips.SetToolTip(scanButton,scanNote);UpdateControls();
         }
         private void ShowNotice(string message){notice=message;noticeUntil=DateTime.Now.AddSeconds(12);noticeTimer.Start();Invalidate();}
+        private void CheckOrInstallUpdate(){
+            if(preview){ShowNotice("界面预览：更新不会联网、安装或重启程序。");return;}
+            if(!updateButton.Enabled)return;
+            if(updateVersion.Length==0){Send("check-update");return;}
+            if(MessageBox.Show(this,"将下载并校验 Prism "+updateVersion+"，随后自动退出并重启 Prism 和 Codex。\n\n请先保存未发送内容并完成正在执行的任务。更新会保留原程序路径、设置、壁纸及本地统计，并备份旧版文件。\n\n是否继续更新并重启？","Prism 更新",MessageBoxButtons.YesNo,MessageBoxIcon.Information,MessageBoxDefaultButton.Button2)!=DialogResult.Yes)return;
+            Send("install-update");
+        }
         private void Send(string action){if(preview){ShowNotice("界面预览：此处不会连接真实 Codex。");return;}try{if(backend!=null&&!backend.HasExited){backend.StandardInput.WriteLine("{\"action\":\""+action+"\"}");backend.StandardInput.Flush();}}catch{ShowNotice("后台未连接，请重新打开 Prism。");}}
         private void Exit(){if(closing)return;closing=true;Send("exit");noticeTimer.Stop();try{if(backend!=null&&!backend.HasExited&&!backend.WaitForExit(5000))backend.Kill();}catch{}tray.Visible=false;tray.Dispose();Application.Exit();}
         protected override void Dispose(bool disposing){if(disposing){noticeTimer.Dispose();tips.Dispose();tray.Dispose();}base.Dispose(disposing);}
@@ -254,6 +291,14 @@ namespace PrismStandalone {
             SetPreview("paused");if(pauseButton.Text!="恢复增强")throw new Exception("Paused controls are inconsistent.");
             showLog=true;UpdateControls();if(directoryButton.Visible)throw new Exception("Log panel did not replace shortcut tiles.");
             showLog=false;SetPreview("connected");
+            ApplyEvent(new Dictionary<string,object>{{"kind","update-available"},{"message","示例新版可用"},{"updateVersion","0.9.0-alpha.99"}});
+            if(connectionState!="connected"||!updateButton.Enabled||updateButton.Text.IndexOf("alpha.99")<0)throw new Exception("Update notification changed connection state or has no action.");
+            ApplyEvent(new Dictionary<string,object>{{"kind","update-downloading"},{"message","示例下载进度"}});
+            if(updateButton.Enabled||connectionState!="connected")throw new Exception("Update download state is inconsistent.");
+            if(connectButton.Enabled||pauseButton.Enabled)throw new Exception("Update must not race native connect/pause commands.");
+            ApplyEvent(new Dictionary<string,object>{{"kind","update-error"},{"message","示例更新失败，旧版保留"}});
+            if(!updateButton.Enabled||connectionState!="connected")throw new Exception("Update retry state is inconsistent.");
+            ApplyEvent(new Dictionary<string,object>{{"kind","update-current"},{"message","示例：已是最新版"}});
         }
         [STAThread]public static void Main(string[] args) {
             bool previewMode=Array.IndexOf(args,"--render-preview")>=0;

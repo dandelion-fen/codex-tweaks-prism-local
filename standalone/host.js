@@ -6,6 +6,7 @@ import { createNativeUsage, defaultDataDir } from './native-usage.js';
 import { allowedTarget, attachRenderer } from './injector.js';
 import { importExistingPrices } from './pricing.js';
 import { OFFICIAL_PRICE_DATE } from './official-prices.js';
+import { createUpdater, acknowledgeUpdate } from './updates.js';
 
 const root = path.dirname(process.argv[1]);
 const usage = createNativeUsage();
@@ -13,6 +14,8 @@ const sessions = new Map();
 let endpoint = '', enabled = true, scanning = false, exiting = false, polling = false, connecting = false;
 const lifecycle = new AbortController();
 const status = (kind, message, details = {}) => console.log(JSON.stringify({ kind, message, ...details }));
+const option = name => { const index = process.argv.indexOf(name); return index >= 0 ? process.argv[index + 1] : ''; };
+let updater, updating = false;
 
 async function scan() {
   if (scanning) return;
@@ -71,6 +74,7 @@ async function poll() {
       } });
       sessions.set(target.id, session);
       status('connected', 'Prism 已连接 Codex：主题、壁纸、会话工具与内置统计可用。');
+      await acknowledgeUpdate(option('--update-ack'), path.dirname(root));
     }
   } catch { if (!sessions.size) status('waiting', '等待 Codex 连接；请确认本机连接可用后点击重新连接。'); }
   finally { polling = false; }
@@ -105,10 +109,32 @@ async function main() {
   const pollTimer = setInterval(() => void poll(), 2500);
   const scanTimer = setInterval(() => void scan(), 30000);
   const input = createInterface({ input: process.stdin });
+  const build = JSON.parse(await readFile(path.join(path.dirname(root), 'BUILD-INFO.json'), 'utf8'));
+  updater = createUpdater({ root: path.dirname(root), dataDir: defaultDataDir(), version: build.version,
+    uiPid: Number(option('--ui-pid')), status, signal: lifecycle.signal });
+  let updateTimer;
   input.on('line', async line => {
     if (line.length > 128) return;
     let value; try { value = JSON.parse(line); } catch { return; }
-    if (value.action === 'scan') await scan();
+    if (updating && value.action !== 'exit') return;
+    if (value.action === 'check-update') await updater.check();
+    else if (value.action === 'install-update') {
+      updating = true;
+      try {
+        const plan = await updater.prepare();
+        if (!plan) return;
+        // Check all attached pages just before restart, without transferring any chat text.
+        if (!sessions.size) throw new Error('请先连接 Codex，再安装更新，以便确认任务状态。');
+        for (const session of sessions.values()) {
+          if (await session.isBusy()) throw new Error('Codex 仍有任务执行或等待确认，请完成任务后再次点击更新。');
+        }
+        await updater.launch(plan);
+        status('update-restarting', '更新已校验，正在退出并重启 Prism 与 Codex。');
+      } catch (error) {
+        status('update-error', /^(请先|Codex|更新)/.test(error.message || '') ? error.message : '更新重启未完成，当前程序已保留。');
+      } finally { updating = false; }
+    }
+    else if (value.action === 'scan') await scan();
     else if (value.action === 'connect') await connect();
     else if (value.action === 'import-prices') {
       try { status('prices',await importExistingPrices({dataDir:defaultDataDir()}) ? '已有本地参考价已导入。' : '未找到可导入的参考价。'); await scan(); }
@@ -119,11 +145,12 @@ async function main() {
   });
   async function quit() {
     if (exiting) return;
-    exiting = true; lifecycle.abort(); clearInterval(pollTimer); clearInterval(scanTimer); input.close(); await disconnect(); process.exit(0);
+    exiting = true; lifecycle.abort(); clearInterval(pollTimer); clearInterval(scanTimer); clearTimeout(updateTimer); input.close(); await disconnect(); process.exit(0);
   }
   input.on('close', () => void quit());
   process.on('SIGINT', () => void quit()); process.on('SIGTERM', () => void quit());
   await scan();
   if (!exiting) await connect();
+  if (!exiting) updateTimer = setTimeout(() => void updater.check(), 5000);
 }
 main().catch(() => { status('error', 'Prism 启动失败，请确认便携文件夹完整且数据目录可写。'); process.exitCode = 1; });

@@ -12,6 +12,12 @@ Prism reads raw local log bytes under **CODEX_HOME/sessions** and **archived_ses
 
 The index **%LOCALAPPDATA%/Prism for Codex/Standalone/usage-v1.json** stores numeric counters, model names, offsets and hashed identifiers. Only day/model aggregates reach the renderer. Scans run at startup, refresh and every 30 seconds. Deleting source logs removes their contribution on a later scan.
 
+## Update checks and confirmed installation
+
+After startup, Prism reads the public **dandelion-fen/prism-for-codex** releases API once; the manual button can check again. GitHub sees the request/IP address and ordinary updater user-agent. No GitHub token, Codex API key, relay setting, chat or usage index is sent. Downloading assets is a separate operation after native confirmation.
+
+Confirmed installation uses a bundled local PowerShell worker to verify/extract the release, retain a previous-folder backup, replace the portable application and restart Prism/Codex. It first requests normal Codex window close; if verified package processes remain, that confirmed restart may stop them. The activity check covers recognized visible indicators, so save drafts and finish hidden work yourself. Replacement/startup failures attempt rollback. See [Updates](Updates.md).
+
 ## Reference prices
 
 The official Standard reference snapshot is bundled and requires no network price request or account lookup. Optional local rates remain in **pricing.json**. Existing local files are preserved. Unknown model IDs remain separately unpriced; reference estimates are not account balances or provider invoices.

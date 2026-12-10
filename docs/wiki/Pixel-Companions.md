@@ -2,7 +2,7 @@
 
 **Available in Prism 0.9.0-alpha.6.** The purple cat and orange Clawd sit on the upper edge of the Codex composer. They are included in Prism; download the current portable build and reconnect once. They require no separate extension, image download or API key.
 
-**Use alpha.7 or newer:** it fixes an alpha.6 narrow-home collision with the wallpaper-history arrow. Companions move away from the visible Prism toolbar and hide temporarily if there is no free rail space.
+**Use the current release:** alpha.7 fixed an alpha.6 narrow-home collision with the wallpaper-history arrow. Companions move away from the visible Prism toolbar and hide temporarily if there is no free rail space.
 
 ![Pixel companions above the Codex composer](../images/pixel-companions-closeup.png)
 
@@ -40,7 +40,7 @@ Turn **允许抚摸和拖动** off for a purely decorative display. The companio
 - Settings dialogs and menus temporarily hide the companions. They return after those surfaces close.
 - The group follows the recognized main/new-chat composer when navigating, scrolling or resizing. It does not replace Codex input, send, attachment or model controls.
 
-If nothing appears, confirm **alpha.7** in the Prism window and statistics dialog, close settings/menus, restore visual effects and check **显示像素小伙伴**. Older running builds do not acquire the feature simply because a new ZIP was extracted. Exit the old Prism through **退出 Prism**, open the new EXE and correct old shortcuts. A future Codex layout change can require an updated adapter.
+If nothing appears, confirm **alpha.8** in the Prism window and statistics dialog, close settings/menus, restore visual effects and check **显示像素小伙伴**. Older running builds do not acquire the feature simply because a new ZIP was extracted. Exit the old Prism through **退出 Prism**, open the new EXE and correct old shortcuts. A future Codex layout change can require an updated adapter.
 
 ## Source and local behavior
 

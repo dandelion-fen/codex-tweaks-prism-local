@@ -66,6 +66,13 @@ export async function attachRenderer({ target, endpoint, javascript, css, usage,
     if (!check.result?.value) throw new Error('Prism is already active in another host, or the page is still loading.');
     return {
       cdp,
+      async isBusy() {
+        if (closed) throw new Error('Codex 连接已断开，请重新连接后更新。');
+        const response = await cdp.send('Runtime.evaluate', { returnByValue: true, expression:
+          "(()=>{const visible=n=>!!n.getClientRects().length&&!n.closest('[hidden],[aria-hidden=\"true\"]')&&getComputedStyle(n).visibility!=='hidden';return [...document.querySelectorAll('[data-sidebar-indicator=\"working\"],[data-sidebar-indicator=\"approval\"],[data-sidebar-indicator=\"input\"],button[aria-label=\"Stop\"],button[aria-label=\"Stop generating\"],button[aria-label=\"停止\"],button[aria-label=\"停止生成\"]')].some(visible)})()" });
+        if (response.exceptionDetails || typeof response.result?.value !== 'boolean') throw new Error('Codex 任务状态检查失败，请稍后重试更新。');
+        return response.result.value;
+      },
       async notifyUsage() { if (!closed) await cdp.send('Runtime.evaluate', { expression: "document.dispatchEvent(new Event('prism:usage-updated'))" }); },
       async dispose() {
         if (closed) return;

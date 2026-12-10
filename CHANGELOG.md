@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.9.0-alpha.8 — Confirmed in-app updates — 2026-12-10
+
+- Add native footer/tray update controls and one public GitHub metadata check after startup.
+- Offer newer complete Windows releases; download/install/Prism-and-Codex restart requires native confirmation.
+- Verify GitHub/adjacent SHA256, extract a bounded validated payload, preserve the executable path and retain the old folder.
+- Add visible-task deferral, startup acknowledgement and rollback/reopen on replacement/startup failure.
+- Keep update/connection/Today states separate and document first-upgrade, network access, restart behavior and recovery.
+- Test downloads/origins/version selection, native states, CDP guard and isolated Windows process/swap/rollback paths.
+
 ## 0.9.0-alpha.7 — Companion toolbar avoidance — 2026-12-10
 
 - Fix a narrow-home stacking-context collision found by Linux CI: companion hit targets now avoid visible Prism toolbar bounds.

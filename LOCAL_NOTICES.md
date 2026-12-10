@@ -1,5 +1,9 @@
 # Third-Party Notices
 
+## Confirmed Prism update workflow (2026-12-10)
+
+The native update controls, GitHub release/download verification in **standalone/updates.js**, and Windows staging/restart/rollback worker in **standalone/update-windows.ps1** are original additions under the combined project's GPL-3.0-only terms. They add no runtime dependency or bundled third-party executable beyond the existing runtime. The public GitHub Releases API and installed Windows facilities are used; no account or API relay settings are imported into update requests.
+
 ## Pixel companion subset (2026-12-10)
 
 The bundled cat/Clawd pixel parts and palettes in **src/mascot-art.js** are adapted from **RMvdesi / Obsidian Prism**, **dual-mascot-rig.js**, snapshot **f7568cea57672d0d51dcee96d4f2e52b4a87601e**:

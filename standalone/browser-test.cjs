@@ -7,7 +7,7 @@ const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright');
 
 const root = path.resolve(__dirname,'..');
-const standaloneOut = process.env.PRISM_STANDALONE_OUT || path.join(root,'dist/Prism-Standalone-0.9.0-alpha.7-win-x64');
+const standaloneOut = process.env.PRISM_STANDALONE_OUT || path.join(root,'dist/Prism-Standalone-0.9.0-alpha.8-win-x64');
 const artifactDir = path.join(root,'tests/artifacts/standalone');
 async function listen(server) { await new Promise((resolve,reject)=>{ server.once('error',reject); server.listen(0,'127.0.0.1',resolve); }); return server.address().port; }
 async function main() {
@@ -56,6 +56,11 @@ async function main() {
       days:[{date:new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(new Date()),models:[{model:'fixture-model',inputTokens:100,cachedInputTokens:50,outputTokens:20,costUsd:2.05}]}]};
     session=await attachRenderer({target:targets.find(t=>t.url.startsWith(origin)),endpoint:'http://127.0.0.1:'+debugPort,javascript,css,testOrigin:origin,usage:{async loadSnapshot(){calls.push('snapshot');return mock;}}});
     await page.waitForSelector('[data-codex-tweaks-prism-root]',{state:'attached'});
+    assert.equal(await session.isBusy(),false);
+    await page.evaluate(()=>document.querySelector('.sidebar-item[aria-current="page"]').setAttribute('data-sidebar-indicator','working'));
+    assert.equal(await session.isBusy(),true);
+    await page.evaluate(()=>document.querySelector('.sidebar-item[aria-current="page"]').removeAttribute('data-sidebar-indicator'));
+    assert.equal(await session.isBusy(),false);
     await page.waitForFunction(()=>document.querySelector('.pl-mascots')?.hidden===false);
     assert.equal(await page.locator('.pl-mascot').count(),2);
     await page.getByRole('button',{name:'抚摸小喵',exact:true}).click();
@@ -66,7 +71,7 @@ async function main() {
     await page.getByRole('button',{name:'Prism 用量统计',exact:true}).click();
     await page.waitForFunction(()=>document.querySelector('.pl-usage-message')?.textContent.includes('Prism 内置采集'));
     assert.ok(calls.length>=1);
-    assert.equal(await page.locator('.pl-usage-build').innerText(),'0.9.0-alpha.7');
+    assert.equal(await page.locator('.pl-usage-build').innerText(),'0.9.0-alpha.8');
     assert.match(await page.locator('.pl-usage-pricing').innerText(),/官方 Standard/);
     assert.equal(await page.locator('.pl-usage-metric-value').nth(2).innerText(),'$2.05');
     assert.equal(await page.locator('.pl-usage-daily tbody tr').count(),1);
@@ -90,7 +95,7 @@ async function main() {
     assert.equal(await page.locator('#prism-standalone-style').count(),0);
     await page.reload();assert.equal(await page.locator('[data-codex-tweaks-prism-root]').count(),0);
     assert.deepEqual(errors,[]);
-    console.log('PASS independent CDP injection, bundled pixel companions/petting, native usage RPC, themes, homepage Today, reload reinjection and complete cleanup; no page errors.');
+    console.log('PASS independent CDP injection, update busy-state guard, bundled pixel companions/petting, native usage RPC, themes, homepage Today, reload reinjection and complete cleanup; no page errors.');
   } finally {
     if(session)await session.dispose().catch(()=>{});
     if(browser)await browser.close().catch(()=>{});

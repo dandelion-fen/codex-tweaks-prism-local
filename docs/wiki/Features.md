@@ -4,6 +4,7 @@
 | --- | --- | --- |
 | Standalone loader | Prism.exe, tray controls, bundled runtime and own local Codex bridge | Windows x64 alpha; validate each Codex build |
 | Native dashboard | Dark card layout, custom title bar, activity toggle, version label and original Prism icon | X hides to tray; exit fully before upgrading |
+| In-app updates | Startup/manual check, explicit download/restart confirmation, verified portable swap and rollback | Windows x64; public alpha releases included; save work before confirming Codex restart |
 | Reference costs | Six verified official Standard entries, partial known subtotals and daily cost history | Current-price reference estimate; unsupported IDs remain unpriced |
 | Native collection | Incremental local token events, 30-second/start/manual scans and fork deduplication | Standalone only; missing historic baselines remain partial; no account or billing API |
 | Palettes | Four upstream-derived palettes plus automatic mode | Native host structure and fonts differ from Antigravity; no pixel-identical claim |
@@ -46,6 +47,7 @@ It does not replace Codex's send, attachment, permission, branch, or model-selec
 
 - **0.9.0-alpha.5:** Prism-focused guides, release descriptions, application branding and status messages.
 - **0.9.0-alpha.6:** bundled pixel cat/Clawd with a local Codex composer adapter, interactions, preferences and power lifecycle.
-- **0.9.0-alpha.7 (current):** toolbar collision avoidance found by Linux browser CI, with geometry and history-arrow hit-target regressions.
+- **0.9.0-alpha.7:** toolbar collision avoidance found by Linux browser CI, with geometry and history-arrow hit-target regressions.
+- **0.9.0-alpha.8 (current):** native/tray update entry, user-confirmed download/verification, in-place replacement, automatic Prism/Codex restart and rollback.
 
 For source-by-source attribution and earlier validation notes, see `PORTING.md`, `NOTICE`, and `LOCAL_NOTICES.md` in the main repository. Historical preview tests are separate from live-client acceptance.
