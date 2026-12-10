@@ -1,17 +1,21 @@
-# Standalone 0.9.0-alpha.8 validation — 2026-12-10
+# Standalone 0.9.0-alpha.9 validation — 2026-12-10
 
-The current publication uses **0.9.0-alpha.8**, adding confirmed in-app updates and retaining pixel companions. Updater/process and companion acceptance use isolated fixtures; they are separate from the alpha.4 historical live-client reference below.
+The current publication uses **0.9.0-alpha.9**, adding independent companion dragging, head stacking/carry/dismount and local seasonal decorations, while retaining confirmed updates. Updater/process and companion acceptance use isolated fixtures; they are separate from the alpha.4 historical live-client reference below.
 
 ## Passed checks
 
-- **130 shared + 20 standalone unit tests**: companion configuration migration/rail geometry plus token/calendar/model summaries, partial prices, genuine zero estimates, cumulative repeats, fork history, restarts/incremental offsets, partial writes, resets, byte budgets, source replacement/deletion, cancellation, junction rejection, private-text exclusion and optional local-price migration.
-- Companion browser regression covers actual canvas pixels, petting, gaze/typing, verified working/waiting indicators, native input/send/attachment hit targets, saved drag/keyboard position, settings/reload, thread/home/narrow layouts, decorative mode, reduced motion, blur, idle sleep/wake, visibility, pause, missing composer and cleanup. No external requests or page errors are allowed.
+- **135 shared + 20 standalone unit tests**: companion configuration migration/rail/tower/head-drop geometry and all calendar months plus token/calendar/model summaries, partial prices, genuine zero estimates, cumulative repeats, fork history, restarts/incremental offsets, partial writes, resets, byte budgets, source replacement/deletion, cancellation, junction rejection, private-text exclusion and optional local-price migration.
+- Companion browser regression covers actual canvas pixels, petting, gaze/typing, verified working/waiting indicators, native input/send/attachment hit targets, independent drag, stationary partner, both stack orders, target feedback, carry/dismount, pointer cancellation, saved drag/keyboard/stack position, automatic/manual/off seasons, settings/reload, thread/home/narrow layouts, decorative mode, reduced motion, blur, idle sleep/wake, visibility, pause, missing composer and cleanup. No external requests or page errors are allowed.
 - Updater tests cover release/SemVer selection, approved origins, bounded streaming, SHA256/checksum mismatch, native update-button states and the CDP busy-state guard. Windows tests use generated dummy executables to exercise real process waiting, exact-path stop, replacement and startup acknowledgement; synthetic startup failures restore the previous directory. ZIP traversal/duplicates/runtime tampering are rejected before replacement. The user's real Codex is not restarted by these tests.
 - Official-price tests cover six exact IDs, priority over outdated local rates, preserved local catalogs, no arbitrary alias matching and historical calculations without a local catalog. Unknown identifiers remain unpriced.
 - Historical-cost browser regression covers known subtotals, daily known/partial/unknown/zero costs, date/model filters, 30-date pagination, narrow windows and cleanup without external requests.
 - Existing Today/home/detail/import regressions and standalone CDP injection/RPC/reload/reinjection/disposal passed, without page errors.
 - Native compilation/render/state checks passed at **100%, 125%, 150% and 200%**. Price notifications do not replace connection status; repeated events and pause/log states remain consistent.
 - The bundled official **Node 24.14.0 Windows x64** binary matches SHA256 **63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088**. Full runtime license and corresponding source are included.
+
+## Alpha.9 local checks — 2026-12-10
+
+The listed 155 unit tests, expanded companion browser suite, wallpaper history, historical-cost, standalone CDP/RPC/busy-state/reload/cleanup, clean runtime installation, and native render checks at 100/125/150/200 percent passed locally. The local deployment retains the existing portable installation path; development/build output remains separate. Live widget metadata confirmed alpha.9, two companions, winter decoration, a snow ridge/particle layer and the native bridge without a startup error. The Codex listener process remained unchanged. This metadata check does not claim that every gesture was exercised in the live client; those gestures were verified in isolated browser tests.
 
 ## Actual reference installation
 

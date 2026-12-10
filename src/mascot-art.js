@@ -51,7 +51,7 @@ const cat = {
   paws: part(12, 4, "ss*2"),
 };
 
-export function drawMascot(context, { kind = "cat", pose = "idle", tick = 0, look = 0 } = {}) {
+export function drawMascot(context, { kind = "cat", pose = "idle", tick = 0, look = 0, season = "off", hasRider = false } = {}) {
   if (!context) return;
   const palette = palettes[kind] || palettes.cat;
   const isCat = kind !== "clawd";
@@ -64,6 +64,26 @@ export function drawMascot(context, { kind = "cat", pose = "idle", tick = 0, loo
       context.fillRect(2 + sprite.x + (mirror ? row.length - 1 - x : x) + dx, 8 + sprite.y + y + dy, 1, 1);
     }));
   }
+  function accessories(dy = 0) {
+    function pixel(color, x, y, width = 1, height = 1) {
+      context.fillStyle = color; context.fillRect(x, y + dy, width, height);
+    }
+    if (season === "winter") {
+      // Local compact winter outfit: snow caps and scarf below the eye line.
+      pixel("#e8f3ff", 4, isCat ? 7 : 8, 2); pixel("#e8f3ff", 14, isCat ? 7 : 8, 2);
+      pixel("#cc4f45", 4, 14, 12); pixel("#e8b64a", 12, 14); pixel("#cc4f45", 13, 15, 2, 2);
+      if (!isCat && !hasRider && pose !== "pet") {
+        pixel("#b3312a", 7, 5, 6, 2); pixel("#e34c58", 8, 4, 4);
+        pixel("#fbf8f1", 4, 7, 12); pixel("#fbf8f1", 13, 5, 2, 2);
+      }
+    } else if (season === "spring") {
+      pixel("#76ad78", 17, 13, 1, 4); pixel("#f4a8c9", 16, 11, 3, 3); pixel("#ffe7a1", 17, 12);
+    } else if (season === "summer") {
+      pixel("#78b887", 18, 12, 1, 5); pixel("#a6d885", 16, 12, 2, 2); pixel("#a6d885", 18, 10, 2, 2);
+    } else if (season === "autumn") {
+      pixel("#986044", 18, 13, 1, 4); pixel("#dc995b", 16, 10, 3, 3); pixel("#e6b56c", 17, 9);
+    }
+  }
   const blink = tick % 47 >= 44, beat = Math.floor(tick / 3) % 2;
   if (pose === "sleep") {
     if (isCat) {
@@ -71,7 +91,7 @@ export function drawMascot(context, { kind = "cat", pose = "idle", tick = 0, loo
     } else {
       paint(shared.legs); paint(shared.body); paint(shared.left); paint(shared.right); paint(shared.shut);
     }
-    paint(shared.sleep);
+    accessories(); paint(shared.sleep);
     return;
   }
   const bounce = pose === "pet" && beat ? -1 : 0;
@@ -84,5 +104,6 @@ export function drawMascot(context, { kind = "cat", pose = "idle", tick = 0, loo
   paint(eyes, blink || pose === "pet" ? 0 : Math.sign(look), bounce);
   if (!isCat) { paint(shared.left, 0, bounce); paint(shared.right, 0, bounce); }
   if (isCat && (pose === "typing" || pose === "working")) paint(cat.paws, beat, bounce - beat);
+  accessories(bounce);
   if (pose === "pet") paint(shared.heart, 0, bounce);
 }

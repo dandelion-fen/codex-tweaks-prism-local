@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.0-alpha.9 — Head stacking and seasonal companions — 2026-12-10
+
+- Move each companion independently, drop either onto the other’s head, carry the rider by dragging its base, and drag the rider away to unstack.
+- Persist each resolved position and stack order; add keyboard Up/Down plus settings alternatives, cancel recovery, headroom and toolbar avoidance.
+- Add local-month automatic/manual/off seasonal decorations: winter snowfall, composer snow ridge and outfits; spring flowers/petals, summer sprouts/fireflies and autumn leaves.
+- Keep reduced-motion static decorations; suspend animation on blur, idle, hide, pause and disposal. No new network or input-text access.
+- Expand geometry/config/calendar and real browser pointer/stack/season/lifecycle regressions and document the new controls.
+
 ## 0.9.0-alpha.8 — Confirmed in-app updates — 2026-12-10
 
 - Add native footer/tray update controls and one public GitHub metadata check after startup.

@@ -11,7 +11,7 @@ https://github.com/RMvdesi/obsidian-prism/blob/f7568cea57672d0d51dcee96d4f2e52b4
 
 Copyright (C) 2026 RMvdesi. The upstream pixel foundation credits Copyright (c) 2026 0DNANCY (agy-claude-style); its MIT notice is retained in THIRD_PARTY_NOTICES.md.
 
-Modified 2026-12-10: a bounded bundled sprite subset, local pose compositor and independent Codex attachment/drag/input/lifecycle adapter. The combined derivative remains GPL-3.0-only and retains visible source attribution in settings. Upstream ecosystem/Antigravity host code is not included in this subset. No third-party model brand endorsement is implied.
+Modified 2026-12-10: a bounded bundled sprite subset, local pose compositor and independent Codex attachment/drag/input/lifecycle adapter. The combined derivative remains GPL-3.0-only and retains visible source attribution in settings. Alpha.9 adds locally implemented two-actor stacking/carry/dismount and seasonal effects, informed by the upstream stacking behavior and `src/runtime/mascot-winter-decor.js` / `holiday-snow-enhancer.js` at the same snapshot. Its compact outfit drawing, particles, calendar mapping and composer ridge are local code; the upstream Antigravity holiday hooks and multi-species ecosystem are not included. No third-party model brand endorsement is implied.
 
 ## Prism standalone visual identity (2026-12-08)
 

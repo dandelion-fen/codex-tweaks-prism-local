@@ -1,49 +1,67 @@
 # Pixel Companions — Little Cat and Clawd
 
-**Available in Prism 0.9.0-alpha.6.** The purple cat and orange Clawd sit on the upper edge of the Codex composer. They are included in Prism; download the current portable build and reconnect once. They require no separate extension, image download or API key.
+**Prism 0.9.0-alpha.9** includes a purple cat and orange Clawd above the Codex composer, with independent dragging, head stacking and seasonal decorations. No extra extension, image download or API key is needed.
 
-**Use the current release:** alpha.7 fixed an alpha.6 narrow-home collision with the wallpaper-history arrow. Companions move away from the visible Prism toolbar and hide temporarily if there is no free rail space.
+![Stacked companions and winter snow](../images/pixel-companions-winter-stacked.png)
 
-![Pixel companions above the Codex composer](../images/pixel-companions-closeup.png)
+*Implemented alpha.9 renderer in an isolated synthetic Codex preview: the cat sits on Clawd's head above a winter snow ridge. This automated capture is separate from live-client verification.*
 
-*Implemented alpha.6 renderer in the isolated synthetic Codex preview. Click-to-pet hearts are visible. This is an automated browser capture, not a live-client acceptance screenshot.*
-
-## Turn them on and choose a companion
+## Enable and configure
 
 1. Open the palette button **Prism Local 外观**.
-2. Stay on **Appearance / 外观** and find **Pixel companions / 像素小伙伴** near the top of the middle column.
-3. Keep **Show pixel companions / 显示像素小伙伴** on. Choose **伙伴组合**: **小喵 + 小蟹** for both, **只显示小喵** for the cat, or **只显示小蟹** for Clawd.
-4. Set **伙伴像素大小** from 2–4 px per sprite cell. The default is 3 px. Adjust **伙伴在输入框上沿的位置** to place the group from left to right.
-5. Close the settings. The companions return above the visible composer; settings save automatically.
+2. In **Appearance / 外观**, find **像素小伙伴**.
+3. Keep **显示像素小伙伴** on. **伙伴组合** selects both, just the cat or just Clawd.
+4. **伙伴像素大小** changes pixel scale from 2–4 px. **伙伴在输入框上沿的位置** repositions the arrangement and resets the two saved individual positions.
+5. **伙伴叠放** selects **并排**, **小喵在小蟹头上** or **小蟹在小喵头上**. This also offers a mouse-free way to stack them.
+6. **季节装饰** selects automatic, off, or a specific season. Close settings to see the result. Settings save locally and participate in configuration export/import.
 
-They are enabled by default, including when upgrading an existing configuration. Your theme, wallpaper and other existing choices are retained. Turning **显示像素小伙伴** off hides both immediately; no restart or rebuild is required.
+Existing themes, wallpapers, pause settings and the previous group position are retained. Individual positions initialize from that position until either is moved. Turning the feature off hides both immediately.
 
-## Pet, move and type
+## Pet, drag, stack and unstack
 
 | Action | Result |
 | --- | --- |
-| Click either companion, or focus it and press Enter/Space | A short happy pose and pixel heart |
-| Drag either companion horizontally | Move the whole group along the composer rail; release to save the position |
-| Focus a companion and press Left/Right | Move the group in 5% steps |
-| Home / End while a companion has keyboard focus | Move to the left/right end of the rail |
-| Type normally in Codex | Brief typing/paw reaction; Prism does not read or retain the text for this feature |
-| Leave it idle for about 30 seconds | Resting pose; its animation timer stops until interaction wakes it |
+| Click a companion, or focus it and press Enter/Space | Happy pose and a pixel heart |
+| Drag one horizontally, then release | Move that companion along the rail; the other stays in place where safe |
+| Lift one and place its feet near the other companion's head | The target glows; release to stack the held companion on top |
+| Drag the lower companion in a stack | Carry both together |
+| Drag the upper companion away and release away from the head | Unstack; it returns to the composer rail at the new horizontal position |
+| Left/Right with a companion focused | Move it in 5% steps; in a stack, move the base and rider together |
+| Home/End with a companion focused | Move toward the corresponding rail edge, with collision avoidance |
+| Up with a companion focused | Put it on the other companion's head |
+| Down with a companion focused | Separate the pair |
+| Pointer cancel, lost capture or window blur during a drag | Cancel the unfinished move and restore the preceding arrangement |
 
-The gaze follows the pointer horizontally. A recognized visible native **working** indicator adds a small work animation; unknown or hidden activity is treated conservatively. This is a decorative reaction, not a new telemetry source.
+Both stack orders and individual positions survive normal reloads. Placement stays within the visible composer and yields to Prism's toolbar. Narrow composers may reduce the scale or show only the cat; insufficient vertical room temporarily displays them separately. Your preferred stack can return when enough space is available. This supports two companions; it does not promise the upstream multi-species physics system.
 
-Turn **允许抚摸和拖动** off for a purely decorative display. The companions then ignore pointer hits and leave the keyboard tab order. Dragging is limited to the top rail, so the group stays within the composer. On very narrow composers Prism reduces the pixel size and may show only the cat.
+Turn **允许抚摸和拖动** off for decorative display. Companions then ignore pointer hits and leave the keyboard tab order. Seasonal snow and particles always pass clicks through to Codex controls.
+
+## Seasonal decorations
+
+**跟随季节** uses the local computer's month, with a Northern Hemisphere mapping. This is a visual calendar choice, not a weather service or geolocation feature. Choose a season manually for another hemisphere or your preferred look.
+
+| Season | Automatic months | Decorations |
+| --- | --- | --- |
+| Spring / 春 | March–May | Small flowers and drifting pink petals |
+| Summer / 夏 | June–August | Green sprouts and soft firefly-like lights |
+| Autumn / 秋 | September–November | Warm leaves and drifting leaf particles |
+| Winter / 冬 | December–February | Local snowfall above the composer, a snow ridge along its top, snow caps/scarves and a Clawd winter hat |
+| Off / 关闭 | Explicit selection | Usual companion artwork without seasonal additions |
+
+The lower companion's winter hat yields to a rider so it does not overlap the stack. Petting hearts remain visible. Decorations are bundled and make no external requests.
 
 ## Motion, visibility and recovery
 
-- **轻量动态效果** off, the native Codex reduced-motion choice or your system reduced-motion preference leaves a static companion image.
-- Background/blurred windows suspend companion animation. Hidden pages, pause and fully clipped or missing composers hide the group.
-- Settings dialogs and menus temporarily hide the companions. They return after those surfaces close.
-- The group follows the recognized main/new-chat composer when navigating, scrolling or resizing. It does not replace Codex input, send, attachment or model controls.
+- Typing causes a brief paw reaction; only the input event is observed, never text or keystrokes. Gaze follows the pointer horizontally. Recognized visible working indicators add a small work pose.
+- After about 30 idle seconds the companions rest and animation timers stop, including snowfall. Interaction wakes them.
+- **轻量动态效果** off or reduced motion leaves static companions and static seasonal decorations. Blur suspends animation.
+- Hidden pages, visual pause, missing or clipped composers, and open settings/dialogs temporarily hide companions and decorations.
+- Navigation, scroll and resize reattach them to the visible main/new-chat composer. Input, send, attachment and model controls remain available.
 
-If nothing appears, confirm **alpha.8** in the Prism window and statistics dialog, close settings/menus, restore visual effects and check **显示像素小伙伴**. Older running builds do not acquire the feature simply because a new ZIP was extracted. Exit the old Prism through **退出 Prism**, open the new EXE and correct old shortcuts. A future Codex layout change can require an updated adapter.
+If controls are missing, confirm **0.9.0-alpha.9** in the Prism window and usage dialog. Extracting a ZIP does not replace an older running instance. Exit the old Prism through **退出 Prism**, open the new EXE and correct old shortcuts. From alpha.8 onward the confirmed in-app updater retains the installation path. A future Codex layout change can require an adapter update.
 
 ## Source and local behavior
 
-The bundled pixel parts and palettes are adapted from [Obsidian Prism by RMvdesi](https://github.com/RMvdesi/obsidian-prism/blob/f7568cea57672d0d51dcee96d4f2e52b4a87601e/dual-mascot-rig.js), retaining its GPL-3.0-only attribution and the credited 0DNANCY pixel foundation. The Codex positioning, bounded group drag, persistence, input-event response and animation lifecycle are implemented locally in Prism for Codex.
+Bundled pixel parts/palettes are adapted from [Obsidian Prism by RMvdesi](https://github.com/RMvdesi/obsidian-prism/blob/f7568cea57672d0d51dcee96d4f2e52b4a87601e/dual-mascot-rig.js), retaining GPL-3.0-only attribution and the credited 0DNANCY pixel foundation. Upstream stacking and winter modules informed the behavior. Codex positioning, independent two-actor drag/stack/carry/dismount, persistence, calendar mapping, compact seasonal drawing and animation lifecycle are implemented locally. See **LOCAL_NOTICES.md** for the referenced snapshot.
 
-This compact adaptation includes the cat and Clawd; it does not import the upstream multi-species ecosystem, stacking physics or other Antigravity host modules. It downloads no assets or scripts, reads no input values or chat text, and makes no API requests. Its few preferences use the existing configuration store and participate in normal settings import/export.
+Companions load no upstream host scripts, read no input values or chat text, and send no API requests. Wallpaper and usage features retain their separately documented behavior.

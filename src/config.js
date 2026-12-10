@@ -13,6 +13,7 @@ export const DEFAULT_CONFIG = Object.freeze({
   composerBeam: true, sidebarBeam: true, beamPalette: "gemini", beamSpeed: 100,
   sidebarStyle: "sweep",
   mascots: true, mascotInteractive: true, mascotMode: "duo", mascotSize: 3, mascotPosition: 80,
+  mascotCatPosition: null, mascotClawdPosition: null, mascotStack: "none", mascotSeason: "auto",
   randomCategory: "pc",
   facets: true, conversationOpacity: 90, wallpaperEnabled: true, paused: false,
 });
@@ -62,6 +63,7 @@ const NUMBER_RANGES = Object.freeze({
   ambientIntensity: [0, 100], conversationOpacity: [0, 100], pointerStrength: [0, 100],
   rimStrength: [0, 100], beamSpeed: [25, 200],
   mascotSize: [2, 4], mascotPosition: [0, 100],
+  mascotCatPosition: [0, 100], mascotClawdPosition: [0, 100],
 });
 
 export function normalizeConfig(input) {
@@ -81,6 +83,8 @@ export function normalizeConfig(input) {
   if (["gemini", "aurora", "colorful", "neon", "accent"].includes(source.beamPalette)) result.beamPalette = source.beamPalette;
   if (["sweep", "pulse-inner", "pulse-outside"].includes(source.sidebarStyle)) result.sidebarStyle = source.sidebarStyle;
   if (["duo", "cat", "clawd"].includes(source.mascotMode)) result.mascotMode = source.mascotMode;
+  if (["none", "cat-on-clawd", "clawd-on-cat"].includes(source.mascotStack)) result.mascotStack = source.mascotStack;
+  if (["auto", "off", "spring", "summer", "autumn", "winter"].includes(source.mascotSeason)) result.mascotSeason = source.mascotSeason;
   if (["pc", "fj", "moe", "ys", "miku", "mp"].includes(source.randomCategory)) result.randomCategory = source.randomCategory;
   for (const [key, [minimum, maximum]] of Object.entries(NUMBER_RANGES)) {
     if (typeof source[key] === "number" && Number.isFinite(source[key])) {

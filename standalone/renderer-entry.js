@@ -23,7 +23,7 @@ const invoke = (method, params) => new Promise((resolve, reject) => {
 });
 cleanup = activate({ node: { invoke }, usageSource: { loadSnapshot: () => invoke('usage.snapshot') } });
 globalThis.__prismStandalone = {
-  version: '0.9.0-alpha.8',
+  version: '0.9.0-alpha.9',
   dispose() {
     if (stopped) return;
     stopped = true; cleanup?.();

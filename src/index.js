@@ -81,7 +81,7 @@ export function activate({ api, onCleanup, node, usageSource, wallpaperSource } 
   document.body.append(root);
   const captionBacking = createCaptionBacking();
   const surfaceEffects = createSurfaceEffects(root);
-  const mascots = createMascots(root, { onPosition: mascotPosition => update({ mascotPosition }) });
+  const mascots = createMascots(root, { onLayout: patch => update(patch) });
   const conversationTools = createConversationTools({root: document, notify, closeDialog});
   const dock = element("div", "pl-dock");
   const openButton = iconButton(Palette, "Prism Local 外观", openDialog, "pl-open");
@@ -179,7 +179,9 @@ export function activate({ api, onCleanup, node, usageSource, wallpaperSource } 
       beamSpeed: state.beamSpeed / 100, sidebarStyle: state.sidebarStyle,
       rimLight: state.rimLight, rimStrength: state.rimStrength / 100});
     mascots.update({enabled: active && state.mascots, motion: state.motion,
-      interactive: state.mascotInteractive, mode: state.mascotMode, size: state.mascotSize, position: state.mascotPosition});
+      interactive: state.mascotInteractive, mode: state.mascotMode, size: state.mascotSize, position: state.mascotPosition,
+      catPosition: state.mascotCatPosition, clawdPosition: state.mascotClawdPosition,
+      stack: state.mascotStack, season: state.mascotSeason});
     layer.hidden = !active;
     captionBacking.update();
     photo.hidden = !objectURL || !state.wallpaperEnabled;
@@ -235,7 +237,10 @@ export function activate({ api, onCleanup, node, usageSource, wallpaperSource } 
     try { localStorage.setItem(KEY, JSON.stringify(state)); return true; }
     catch { notify("设置无法保存：本地存储不可用。当前效果仅在本次会话中保留。", true); return false; }
   }
-  function update(patch) { state = normalizeConfig({...state, ...patch}); const saved = persist(); sync(); return saved; }
+  function update(patch) {
+    if (Object.hasOwn(patch, "mascotPosition")) patch = { mascotCatPosition: null, mascotClawdPosition: null, ...patch };
+    state = normalizeConfig({...state, ...patch}); const saved = persist(); sync(); return saved;
+  }
   function scheduleSync() {
     if (!disposed && !frame) frame = requestAnimationFrame(() => { frame = 0; sync(); });
   }
@@ -440,7 +445,9 @@ export function activate({ api, onCleanup, node, usageSource, wallpaperSource } 
         select("mascotMode", "伙伴组合", [["duo", "小喵 + 小蟹"], ["cat", "只显示小喵"], ["clawd", "只显示小蟹"]]),
         range("mascotSize", "伙伴像素大小", 2, 4, " px"),
         range("mascotPosition", "伙伴在输入框上沿的位置", 0, 100, "%"),
-        element("p", "pl-about", "点击冒爱心，拖动任一伙伴可移动整组；输入时陪伴，空闲约 30 秒后休息。关闭轻量动态效果或启用减少动态时静止显示。"));
+        select("mascotStack", "伙伴叠放", [["none", "并排"], ["cat-on-clawd", "小喵在小蟹头上"], ["clawd-on-cat", "小蟹在小喵头上"]]),
+        select("mascotSeason", "季节装饰", [["auto", "跟随季节"], ["off", "关闭"], ["spring", "春 · 花与花瓣"], ["summer", "夏 · 绿芽与萤光"], ["autumn", "秋 · 落叶"], ["winter", "冬 · 飘雪与积雪"]]),
+        element("p", "pl-about", "点击冒爱心；单独拖动伙伴，放到另一位头顶可叠放，拖动上层可拆开。方向键左右移动，上/下键叠放或拆开。跟随季节使用本机月份（12–2 月为冬季）。空闲休息；减少动态时保留静态装饰。"));
       content.append(themes, accents, companions, material, optical);
     } else if (activeTab === "background") {
       const source = section("背景图片");
@@ -524,7 +531,7 @@ export function activate({ api, onCleanup, node, usageSource, wallpaperSource } 
       reset.append(element("span", "", "恢复默认外观"));
       config.append(row, reset);
       const pause = section("运行状态"); pause.append(toggle("paused", "暂停全部视觉效果"));
-      const about = section("Prism for Codex 0.9.0-alpha.8");
+      const about = section("Prism for Codex 0.9.0-alpha.9");
       about.append(element("p", "pl-about", "Unofficial Codex port · GPL-3.0-only"));
       const credit = element("a", "pl-credit", "Obsidian Prism · RMvdesi");
       credit.href = "https://github.com/RMvdesi/obsidian-prism";

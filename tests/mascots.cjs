@@ -23,7 +23,7 @@ async function main() {
       window.__mascotPaints = 0;
       const clear = CanvasRenderingContext2D.prototype.clearRect;
       CanvasRenderingContext2D.prototype.clearRect = function(...args) {
-        if (this.canvas.closest(".pl-mascot")) window.__mascotPaints++;
+        if (this.canvas.closest(".pl-mascots")) window.__mascotPaints++;
         return clear.apply(this, args);
       };
     });
@@ -60,9 +60,10 @@ async function main() {
         "px!important;right:auto!important;bottom:auto!important";
     }, rail);
     await page.waitForFunction(() => {
-      const s = document.querySelector(".pl-mascots").getBoundingClientRect();
       const d = document.querySelector(".pl-dock").getBoundingClientRect();
-      return s.right <= d.left - 5 || s.left >= d.right + 5;
+      return [...document.querySelectorAll('.pl-mascot')].every(node => {
+        const r = node.getBoundingClientRect(); return r.right <= d.left - 5 || r.left >= d.right + 5;
+      });
     });
     await page.getByRole("button", { name: "展开随机壁纸记录", exact: true }).click();
     await page.keyboard.press("Escape");
@@ -88,28 +89,98 @@ async function main() {
     await page.waitForFunction(() => document.querySelector(".pl-mascots").dataset.activity === "idle");
     console.log("PASS verified native working/waiting indicators and conservative idle fallback");
 
-    const beforeDrag = await stage.boundingBox(), box = await cat.boundingBox();
+    const crab = page.getByRole("button", { name: "抚摸小蟹", exact: true });
+    const beforeDrag = await cat.boundingBox(), box = beforeDrag, crabBefore = await crab.boundingBox();
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
     await page.mouse.down(); await page.mouse.move(box.x - 180, box.y + box.height / 2, { steps: 8 }); await page.mouse.up();
-    const afterDrag = await stage.boundingBox();
+    const afterDrag = await cat.boundingBox();
     assert(afterDrag.x < beforeDrag.x - 60);
-    const saved = await page.evaluate(key => JSON.parse(localStorage.getItem(key)).mascotPosition, key);
+    assert(Math.abs((await crab.boundingBox()).x - crabBefore.x) < 1);
+    const saved = await page.evaluate(key => JSON.parse(localStorage.getItem(key)).mascotCatPosition, key);
     assert(saved >= 0 && saved < 80);
     await cat.focus(); await page.keyboard.press("End");
-    assert.equal(await page.evaluate(key => JSON.parse(localStorage.getItem(key)).mascotPosition, key), 100);
+    assert((await page.evaluate(key => JSON.parse(localStorage.getItem(key)).mascotCatPosition, key)) >= 90);
     await page.keyboard.press("Home");
-    assert.equal(await page.evaluate(key => JSON.parse(localStorage.getItem(key)).mascotPosition, key), 0);
-    console.log("PASS bounded dragging and keyboard position persistence");
+    assert.equal(await page.evaluate(key => JSON.parse(localStorage.getItem(key)).mascotCatPosition, key), 0);
+    console.log("PASS independent bounded dragging, stationary partner and keyboard persistence");
+
+    async function dragToHead(rider, base, baseKind) {
+      const r = await rider.boundingBox(), b = await base.boundingBox();
+      const scale = r.width / 20;
+      await page.mouse.move(r.x + r.width / 2, r.y + r.height / 2); await page.mouse.down();
+      await page.mouse.move(b.x + r.width / 2, b.y + (baseKind === 'cat' ? 7 : 8) * scale - 18 * scale + r.height / 2, { steps: 10 });
+      assert.equal(await base.getAttribute('data-drop-target'), 'true');
+      await page.mouse.up();
+    }
+    await dragToHead(cat, crab, 'clawd');
+    assert.equal(await stage.getAttribute('data-stack'), 'cat-on-clawd');
+    const stackedCat = await cat.boundingBox(), stackedCrab = await crab.boundingBox();
+    assert(Math.abs(stackedCat.x - stackedCrab.x) < 1);
+    assert(Math.abs(stackedCat.y + 54 - stackedCrab.y - 24) < 1);
+    await page.reload(); await visible();
+    assert.equal(await stage.getAttribute('data-stack'), 'cat-on-clawd');
+    const carry = await crab.boundingBox(), riderBefore = await cat.boundingBox();
+    await page.mouse.move(carry.x + carry.width / 2, carry.y + carry.height / 2); await page.mouse.down();
+    await page.mouse.move(carry.x - 110, carry.y + carry.height / 2, { steps: 8 }); await page.mouse.up();
+    const carried = await cat.boundingBox();
+    assert(carried.x < riderBefore.x - 60); assert.equal(await stage.getAttribute('data-stack'), 'cat-on-clawd');
+    const dismount = await cat.boundingBox(), baseBefore = await crab.boundingBox();
+    await page.mouse.move(dismount.x + dismount.width / 2, dismount.y + dismount.height / 2); await page.mouse.down();
+    await page.mouse.move(dismount.x + 180, baseBefore.y + dismount.height / 2, { steps: 8 }); await page.mouse.up();
+    assert.equal(await stage.getAttribute('data-stack'), 'none');
+    assert(Math.abs((await cat.boundingBox()).y - (await crab.boundingBox()).y) < 1);
+    await dragToHead(crab, cat, 'cat');
+    assert.equal(await stage.getAttribute('data-stack'), 'clawd-on-cat');
+    await page.screenshot({path: path.join(artifacts, 'companions-winter-stacked.png'),
+      clip: {x:cropped.x,y:cropped.y-120,width:cropped.width,height:cropped.height+125}});
+    await crab.focus(); await page.keyboard.press('ArrowDown');
+    assert.equal(await stage.getAttribute('data-stack'), 'none');
+    await page.keyboard.press('ArrowUp'); assert.equal(await stage.getAttribute('data-stack'), 'clawd-on-cat');
+    await page.keyboard.press('ArrowDown');
+    console.log('PASS both head-stack orders, head-target feedback, carrying, dismount, reload and accessible stack controls');
+
+    // Cancelling a captured pointer must restore the prior arrangement and never save a half-drag.
+    const cancelBefore = await cat.boundingBox(), savedBefore = await page.evaluate(key => localStorage.getItem(key), key);
+    await page.mouse.move(cancelBefore.x + 30, cancelBefore.y + 25); await page.mouse.down();
+    await page.mouse.move(cancelBefore.x - 80, cancelBefore.y - 60, {steps: 4});
+    await cat.dispatchEvent('pointercancel', {pointerId:1}); await page.mouse.up();
+    await page.waitForFunction(() => !document.querySelector('[data-dragging]'));
+    assert.equal(await page.evaluate(key => localStorage.getItem(key), key), savedBefore);
+    assert(Math.abs((await cat.boundingBox()).x - cancelBefore.x) < 1);
+    console.log('PASS pointer cancellation restores arrangement without saving transient state');
+
+    await page.clock.setSystemTime(new Date(2026, 11, 10, 12));
+    await configure({mascotSeason:'auto',mascotStack:'cat-on-clawd'}); await visible();
+    assert.equal(await stage.getAttribute('data-season'), 'winter');
+    assert(await page.locator('.pl-season-ridge').isVisible());
+    assert.equal(await page.locator('.pl-season-particles').evaluate(node => getComputedStyle(node).pointerEvents), 'none');
+    const weatherFrame = () => page.locator('.pl-season-particles').evaluate(node => node.toDataURL());
+    const snow = await weatherFrame(); await page.clock.fastForward(1000); assert.notEqual(await weatherFrame(), snow);
+    await page.screenshot({path:path.join(artifacts,'companions-winter-stacked.png'),
+      clip:{x:cropped.x,y:cropped.y-120,width:cropped.width,height:cropped.height+125}});
+    for (const [month,season] of [[2,'spring'],[5,'summer'],[8,'autumn']]) {
+      await page.clock.setSystemTime(new Date(2026, month, 10, 12));
+      await configure({mascotSeason:'auto'}); await visible(); assert.equal(await stage.getAttribute('data-season'),season);
+      assert(await page.locator('.pl-season-ridge').isHidden());
+    }
+    await configure({mascotSeason:'winter'}); await visible(); assert.equal(await stage.getAttribute('data-season'),'winter');
+    await configure({mascotSeason:'off'}); await visible();
+    assert(await page.locator('.pl-season-ridge').isHidden()); assert(await page.locator('.pl-season-particles').isHidden());
+    await configure({mascotSeason:'winter',mascotStack:'none'}); await visible();
+    console.log('PASS automatic local-month seasons, winter ridge, moving snowfall, explicit override and off without hit interception');
 
     await page.getByRole("button", { name: "Prism Local 外观", exact: true }).click();
     await page.waitForFunction(() => document.querySelector(".pl-mascots").hidden);
     await page.getByRole("switch", { name: "显示像素小伙伴", exact: true }).uncheck();
     await page.getByRole("switch", { name: "显示像素小伙伴", exact: true }).check();
+    await page.getByLabel('伙伴叠放', {exact:true}).selectOption('cat-on-clawd');
+    await page.getByLabel('季节装饰', {exact:true}).selectOption('spring');
     await page.getByLabel("伙伴组合", { exact: true }).selectOption("cat");
     await page.getByRole("button", { name: "关闭外观设置", exact: true }).click();
     await visible(); assert.equal(await page.locator(".pl-mascot").count(), 1);
     await page.reload(); await visible();
     assert.equal(await page.locator(".pl-mascot").count(), 1);
+    assert.equal(await stage.getAttribute('data-season'),'spring'); assert.equal(await stage.getAttribute('data-stack'),'none');
     console.log("PASS settings/dialog yield, single cat and reload persistence");
 
     await page.evaluate(() => window.__prism.showHome(true));
@@ -134,12 +205,13 @@ async function main() {
     console.log("PASS new-chat attachment, narrow viewport and mobile controls");
 
     await page.setViewportSize({ width: 1280, height: 900 });
-    await configure({ mascotMode: "duo", mascotInteractive: false, mascotPosition: 80 });
+    await configure({ mascotMode: "duo", mascotInteractive: false, mascotPosition: 80, mascotStack:'none',mascotSeason:'winter' });
     await visible();
     assert.equal(await page.locator(".pl-mascot").first().evaluate(node => getComputedStyle(node).pointerEvents), "none");
     assert.equal(await page.locator(".pl-mascot").first().getAttribute("tabindex"), "-1");
     await configure({ mascotInteractive: true, motion: false }); await visible();
     const still = await frames(); await page.clock.fastForward(4000); assert.deepEqual(await frames(), still);
+    const stillWeather = await weatherFrame(); await page.clock.fastForward(4000); assert.equal(await weatherFrame(), stillWeather);
     await configure({ motion: true }); await visible();
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.waitForFunction(() => document.querySelector(".pl-mascots").dataset.pose === "idle");

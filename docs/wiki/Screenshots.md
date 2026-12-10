@@ -1,6 +1,6 @@
 # Prism in Actual Use
 
-The project owner supplied these three Windows captures on **2026-12-08**. They show **Prism alpha.4**, while the current download and installation guide use **alpha.8**. The images preserve the original labels, version and values; they have not been retouched to resemble a newer build.
+The project owner supplied these three Windows captures on **2026-12-08**. They show **Prism alpha.4**, while the current download and installation guide use **alpha.9**. The images preserve the original labels, version and values; they have not been retouched to resemble a newer build.
 
 The workspace and wallpaper-history images use lightweight previews. **Click either image to open its unchanged, full-resolution PNG.**
 
@@ -26,6 +26,6 @@ Wallpaper and thumbnail artwork retain their original rights. Publishing a scree
 
 This owner-provided crop shows **0.9.0-alpha.4**, **已连接 Codex**, the Today token count, automatic collection and expanded recent activity. Its Today value and the workspace's seven-day totals are different selections. The incomplete-history warning remains visible.
 
-To install the current version, use [Installation](Installation.md) and check **0.9.0-alpha.8** in the control window and statistics dialog. The [full setup guide](Standalone.md) also includes a native dashboard render with clearly labeled synthetic counts.
+To install the current version, use [Installation](Installation.md) and check **0.9.0-alpha.9** in the control window and statistics dialog. The [full setup guide](Standalone.md) also includes a native dashboard render with clearly labeled synthetic counts.
 
 See [image provenance](https://github.com/dandelion-fen/prism-for-codex/blob/main/docs/images/README.md) for the distinction between these live captures and generated test images.

@@ -12,7 +12,8 @@
 | Optical field | Glyph/refraction field, pointer aura, wakes, click ripples | Dedicated local canvas; bounded rendering and 2D fallback |
 | Spectral edge | Composer rim, local glass light, pointer reflection | Main composer only; not every window edge |
 | Motion | Upstream-derived spring curves, pause/idle/visibility behavior | Reduced motion and reduced transparency are respected |
-| Pixel companions | Purple cat + orange Clawd, petting, bounded group drag, typing response, size/mode/position settings | Main/new-chat composer; motion/power/idle handling; no upstream multi-species ecosystem |
+| Pixel companions | Purple cat + orange Clawd, petting, independent drag, head stacking/carry/dismount, typing response, size/mode/position settings | Main/new-chat composer; motion/power/idle handling; no upstream multi-species ecosystem |
+| Seasonal companions | Local-month automatic or manual season; winter snow ridge/fall/outfits, spring petals, summer sprouts/fireflies, autumn leaves | Northern Hemisphere month mapping; visual decoration rather than weather data; motion suspends with companions |
 | Task beams | Composer perimeter and sidebar sweep/pulse; five palettes | Reads verified visible activity indicators; no guessed invisible state |
 | Local wallpaper | PNG/JPEG/WebP; position, fit, opacity, blur, dimming | Static images only; bounded file/pixel size |
 | Random wallpaper | User-requested [Alcy](https://t.alcy.cc/) download; six categories, cancel, restore local | Network only on request; third-party availability and rights apply |
@@ -48,6 +49,8 @@ It does not replace Codex's send, attachment, permission, branch, or model-selec
 - **0.9.0-alpha.5:** Prism-focused guides, release descriptions, application branding and status messages.
 - **0.9.0-alpha.6:** bundled pixel cat/Clawd with a local Codex composer adapter, interactions, preferences and power lifecycle.
 - **0.9.0-alpha.7:** toolbar collision avoidance found by Linux browser CI, with geometry and history-arrow hit-target regressions.
-- **0.9.0-alpha.8 (current):** native/tray update entry, user-confirmed download/verification, in-place replacement, automatic Prism/Codex restart and rollback.
+- **0.9.0-alpha.8:** native/tray update entry, user-confirmed download/verification, in-place replacement, automatic Prism/Codex restart and rollback.
+
+- **0.9.0-alpha.9:** independent companion dragging, both stack orders, carry/dismount, persistent layouts and local seasonal decorations.
 
 For source-by-source attribution and earlier validation notes, see `PORTING.md`, `NOTICE`, and `LOCAL_NOTICES.md` in the main repository. Historical preview tests are separate from live-client acceptance.
