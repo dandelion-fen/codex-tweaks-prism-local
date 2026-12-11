@@ -4,10 +4,18 @@
 
 ## 1. Download and extract
 
+Follow the [illustrated installation and feature tour](Illustrated-Guide.md) for all ten new screenshots.
+
 Open the [alpha.11 release](https://github.com/dandelion-fen/prism-for-codex/releases/tag/v0.9.0-alpha.11) and download:
 
 - **Prism-Standalone-0.9.0-alpha.11-win-x64.zip** — runnable folder, runtime, English/Chinese guides, legal notices and corresponding source.
 - **Prism-Standalone-0.9.0-alpha.11-win-x64.zip.sha256** — checksum for that ZIP.
+
+Choose the runnable **win-x64.zip**, rather than **Source** or GitHub's automatic **Source code** archive.
+
+[![Download entry highlighted on the project page](../images/install-download-entry-20261211-preview.webp)](../images/install-download-entry-20261211.png)
+
+*Owner-supplied download-entry screenshot, provided on 2026-12-11. It retains alpha.10 text; the current ZIP above is alpha.11.*
 
 Extract the entire ZIP into a permanent folder. Keep **Prism.exe**, **app/** and **runtime/** together. Run it from the extracted folder.
 
@@ -18,6 +26,10 @@ Exit older Prism through **退出 Prism**. The window X only hides it in the tra
 ## 3. Start and connect
 
 Open the extracted **Prism.exe**.
+
+[![Extracted Prism folder and the executable to open](../images/install-prism-exe-20261211-preview.webp)](../images/install-prism-exe-20261211.png)
+
+*The owner's red arrow marks the launch EXE. Keep all supplied files together, including **app/** and **runtime/**.*
 
 | Current state | Action | Expected result |
 | --- | --- | --- |
@@ -50,9 +62,9 @@ Confirm **0.9.0-alpha.11**, **已连接 Codex**, and working palette/chart/shuff
 
 The title bar supports drag, resize, maximize and minimize. X hides the app to its tray; double-click the tray icon to reopen. Price notifications do not replace the connection status.
 
-![Prism connected window and expanded activity in actual use](../images/windows-live-prism-control-center.png)
+[![Prism alpha.11 connected window with Today tokens and automatic collection](../images/windows-live-prism-control-center-alpha11-20261211-preview.webp)](../images/windows-live-prism-control-center-alpha11-20261211.png)
 
-*Owner-supplied crop of the alpha.4 window, provided on 2026-12-08. It shows a connected state, Today tokens and expanded activity with an incomplete-history warning. These are real captured values. For this installation, check alpha.11; the synthetic full-window image above demonstrates the dashboard layout.*
+*Owner-supplied alpha.11 native window, provided on 2026-12-11. It shows connected status, real Today counts, automatic collection and the incomplete-history warning. The synthetic full-window image above demonstrates the same layout with fixture values.*
 
 ## Native usage and reference prices
 

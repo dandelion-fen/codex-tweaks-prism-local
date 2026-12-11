@@ -2,9 +2,9 @@
 
 **Available in Prism 0.9.0-alpha.10.** The toolbar has a dedicated left drag handle and a right minimize button. The minimized Prism icon remains available for expansion and dragging.
 
-![Moved toolbar in a synthetic workspace](../images/toolbar-movable.png)
+[![Owner-supplied actual toolbar with drag and minimize tooltips](../images/windows-live-prism-toolbar-20261211-preview.webp)](../images/windows-live-prism-toolbar-20261211.png)
 
-*Automated capture of the implemented alpha.10 UI in an isolated synthetic workspace. This is separate from live-client verification.*
+*Owner-supplied crop, provided on 2026-12-11. From left: drag handle, appearance, usage, shuffle, history arrow, pause and minimize. The minimized entry is shown separately below in a labeled synthetic capture.*
 
 ## Move it
 

@@ -4,15 +4,15 @@
 
 **Current version: 0.9.0-alpha.11 · Windows x64 preview**
 
-**[Download alpha.11](https://github.com/dandelion-fen/prism-for-codex/releases/tag/v0.9.0-alpha.11) · [Installation guide](https://github.com/dandelion-fen/prism-for-codex/wiki/Standalone) · [中文快速开始](standalone/快速开始.md) · [Wiki](https://github.com/dandelion-fen/prism-for-codex/wiki)**
+**[Download alpha.11](https://github.com/dandelion-fen/prism-for-codex/releases/tag/v0.9.0-alpha.11) · [Illustrated guide](docs/wiki/Illustrated-Guide.md) · [中文图文教程](docs/PROMOTION-AND-INSTALL.zh-CN.md) · [Wiki](https://github.com/dandelion-fen/prism-for-codex/wiki)**
 
 Prism includes its own loader, tray application, Node runtime and native local token collector. **Install Codex, then extract the Prism portable folder and open Prism.exe. Its runtime is included.** Codex keeps its existing sign-in/API configuration.
 
-*Click the workspace or wallpaper-history image to view the full-resolution original.*
+*Owner-supplied screenshots use lightweight previews. Click an image to open its unchanged, full-resolution PNG.*
 
-[![Prism running in the Windows Codex workspace](docs/images/windows-live-prism-overview-preview.webp)](docs/images/windows-live-prism-overview.png)
+[![Prism workspace with wallpaper, all-records usage overview, toolbar and stacked companions](docs/images/windows-live-prism-overview-20261211-preview.webp)](docs/images/windows-live-prism-overview-20261211.png)
 
-*Owner-supplied live capture from Prism alpha.4, provided on 2026-12-08. It shows a wallpaper, glass surfaces and the seven-day usage overview. The visible amounts are real, partial local statistics and known reference-cost estimates, not a bill. Current installation instructions use alpha.11; earlier panel labels in this capture may differ. Wallpaper artwork retains its original rights.*
+*Owner-supplied workspace capture, provided on 2026-12-11. The homepage selects all records and shows real partial local usage and known reference estimates, not a bill. Other screenshots use different selections or capture times. The incomplete-history warning remains visible; wallpaper artwork retains its original rights.*
 
 ## Install in five steps
 
@@ -21,6 +21,16 @@ Prism includes its own loader, tray application, Node runtime and native local t
 3. Exit any older Prism using **退出 Prism**. The window X only hides it in the tray. Keep existing settings and pictures.
 4. Open **Prism.exe**. If Codex is closed, Prism attempts to launch and connect. If Codex already has a verified local connection, it can reuse it. If Codex is running without a usable connection, save work and fully exit Codex before clicking **连接 Codex**. Prism does not force-close an active chat.
 5. Confirm **0.9.0-alpha.11** in the control window, **已连接 Codex**, and working palette/chart/shuffle controls inside Codex.
+
+### Find the download and launch the EXE
+
+[![GitHub download entry highlighted by the owner](docs/images/install-download-entry-20261211-preview.webp)](docs/images/install-download-entry-20261211.png)
+
+*Owner-supplied download-page crop, provided on 2026-12-11. The screenshot still says alpha.10; use the alpha.11 Windows x64 ZIP linked above. Pick the runnable **win-x64.zip**, rather than **Source** or GitHub's automatic source archive.*
+
+[![Extracted portable folder with a red arrow pointing to Prism.exe](docs/images/install-prism-exe-20261211-preview.webp)](docs/images/install-prism-exe-20261211.png)
+
+*Double-click **Prism.exe** in the fully extracted folder. Keep **app/**, **runtime/** and the remaining supplied files beside it. Do not run inside the ZIP or copy only the EXE. [Full illustrated setup and first-use guide](docs/wiki/Illustrated-Guide.md).*
 
 **Upgrading:** replace desktop, Start-menu and pinned shortcuts with links to the new EXE. An old shortcut can keep launching alpha.1/alpha.2 even after you downloaded the new ZIP. Check the version in the control window and usage dialog. No daily compilation or installation is required.
 
@@ -38,11 +48,15 @@ Prism includes its own loader, tray application, Node runtime and native local t
 - **Version/source visibility:** the usage dialog shows the loaded build and price verification date. Import notifications no longer overwrite connection status.
 - **Independent operation:** Prism manages its loader, runtime and native usage collector in one application.
 
-![Daily history and partial reference costs](docs/images/standalone-history-costs.png)
+[![Live alpha.11 usage dashboard with date/model filters and daily reference estimates](docs/images/windows-live-prism-usage-alpha11-20261211-preview.webp)](docs/images/windows-live-prism-usage-alpha11-20261211.png)
 
-*Synthetic browser regression capture of the implemented Prism statistics UI. It demonstrates known, partial, unknown and zero costs; these are not real-account amounts.*
+*Owner-supplied alpha.11 capture, provided on 2026-12-11, with **全部记录 / 全部模型** selected. The visible amounts are real partial local records and known reference estimates, not an invoice. Missing baselines, unpriced usage and pricing-date warnings remain visible.*
 
 ## Features
+
+[![Prism toolbar with dedicated drag handle and minimize control](docs/images/windows-live-prism-toolbar-20261211-preview.webp)](docs/images/windows-live-prism-toolbar-20261211.png)
+
+*Owner-supplied crop: left to right, drag handle, palette, usage chart, shuffle, history arrow, pause and minimize. The remaining Prism icon expands a minimized toolbar.*
 
 | Feature | How to use it |
 | --- | --- |
@@ -61,15 +75,21 @@ Prism includes its own loader, tray application, Node runtime and native local t
 
 Wallpaper history retains up to **30 distinct pictures / 64 MiB**, with the original local image backed up separately. Requesting a new Alcy wallpaper contacts its service; browsing/restoring saved history is offline. See [Wallpapers](docs/wiki/Wallpapers.md). The current UI is mainly Simplified Chinese; the English [control glossary](docs/wiki/Usage.md) maps the labels.
 
-[![Prism saved-wallpaper history in actual use](docs/images/windows-live-prism-wallpaper-history-preview.webp)](docs/images/windows-live-prism-wallpaper-history.png)
+[![Background settings with selected wallpaper and the built-in appearance preview](docs/images/windows-live-prism-background-20261211-preview.webp)](docs/images/windows-live-prism-background-20261211.png)
 
-*Owner-supplied alpha.4 capture: saved thumbnails, the current-picture marker and the Alcy source credit. The panel reports 29 saved pictures at capture time. The adjacent overview uses a seven-day range and explicitly incomplete historical data. Screenshot inclusion does not relicense the wallpaper or thumbnail artwork.*
+*Owner-supplied background-tab capture, provided on 2026-12-11. Choose **背景 → 选择图片** for a local picture, or scroll inside the middle column for Alcy category and layout settings. The right-hand miniature is the panel's built-in appearance preview.*
+
+[![Saved random wallpaper records with the current-picture marker](docs/images/windows-live-prism-history-20261211-preview.webp)](docs/images/windows-live-prism-history-20261211.png)
+
+*Owner-supplied history crop, provided on 2026-12-11: click shuffle for a new image; use the adjacent arrow or hover to browse saved records, then click a thumbnail to restore. The 29-picture count and saved timestamps describe the captured state. Wallpaper artwork keeps its original rights.*
 
 ## Pixel companions
 
-![Stacked pixel cat and Clawd with winter snowfall](docs/images/pixel-companions-winter-stacked.png)
+[![Pixel cat and Clawd side by side with winter decoration](docs/images/windows-live-prism-companions-20261211-preview.webp)](docs/images/windows-live-prism-companions-20261211.png)
 
-*Implemented alpha.10 renderer in an isolated synthetic workspace. Head stacking, winter outfits, snow ridge and snowfall are shown; this is not a live-client acceptance capture.*
+[![Pixel cat stacked on Clawd in the actual composer](docs/images/windows-live-prism-companions-stacked-20261211-preview.webp)](docs/images/windows-live-prism-companions-stacked-20261211.png)
+
+*Owner-supplied live crops showing separate and stacked positions, winter outfits and the snow ridge. Codex permission, project and model labels describe the captured workspace; they are not Prism installation requirements. Isolated gesture regression coverage is documented separately.*
 
 Open **外观 → 像素小伙伴** to choose the companions, their size and position. Click to pet; drag either independently. Drop it on the other’s head to stack; drag the base to carry both, or drag the rider away to unstack. **伙伴叠放** also offers both orders. **季节装饰** defaults to the local Northern Hemisphere calendar (Dec–Feb winter); choose a season manually or turn it off. Winter adds snowfall, a composer-top snow ridge and warm outfits; spring has flowers/petals, summer sprouts/fireflies and autumn leaves. They react to typing without reading input text, rest after about 30 idle seconds, and respect reduced motion and background suspension. Disable **允许抚摸和拖动** for a decorative display, or **显示像素小伙伴** to hide them. [Full controls and limits](docs/wiki/Pixel-Companions.md).
 
@@ -108,12 +128,13 @@ The private numeric index is **%LOCALAPPDATA%/Prism for Codex/Standalone/usage-v
 
 Closing the window keeps Prism in the tray. Existing Codex settings and wallpaper storage are reused; do not clear Codex site data to update. **Alpha.4–alpha.7 require a one-time manual upgrade to alpha.11 to obtain the updater.** Then use **检查更新** in the native footer/tray. Finish tasks and save drafts before confirming the automatic Prism/Codex restart; the visible activity guard cannot establish that every hidden task is idle. [Verification, backups and recovery](docs/wiki/Updates.md).
 
-![Prism native control window with activity expanded](docs/images/windows-live-prism-control-center.png)
+[![Prism alpha.11 connected control window with Today usage and automatic collection](docs/images/windows-live-prism-control-center-alpha11-20261211-preview.webp)](docs/images/windows-live-prism-control-center-alpha11-20261211.png)
 
-*Owner-supplied crop of the alpha.4 native window, showing its connected state, Today tokens, collection warning and expanded activity. These are real captured values; the warning means historical collection is incomplete. The current download remains alpha.11.*
+*Owner-supplied alpha.11 native window, provided on 2026-12-11. It shows **已连接 Codex**, Today tokens, automatic collection and the incomplete-history warning. Its Today selection and capture time differ from the all-records images above. These are actual local values, not synthetic figures or a complete invoice.*
 
 ## Guides and validation
 
+- [English illustrated installation and feature tour](docs/wiki/Illustrated-Guide.md) · [中文推广与安装图文教程](docs/PROMOTION-AND-INSTALL.zh-CN.md)
 - [Standalone setup, upgrade and recovery](docs/wiki/Standalone.md)
 - [Live screenshot gallery](docs/wiki/Screenshots.md)
 - [Daily use](docs/wiki/Daily-Use.md), [controls](docs/wiki/Usage.md), [statistics and prices](docs/wiki/Usage-Statistics.md)

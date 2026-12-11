@@ -19,13 +19,17 @@ Starting in **Prism 0.8.0**, the toolbar random button has two interactions:
 
 Hover opens a compact expansion panel near the button. The floating toolbar is usually near the bottom edge, so the panel opens above it when there is space. Move into the panel to inspect the thumbnails. You can also open **Appearance → Background / 背景 → Random records / 随机记录**.
 
-[![Prism saved-wallpaper history in the actual Windows workspace](../images/windows-live-prism-wallpaper-history-preview.webp)](../images/windows-live-prism-wallpaper-history.png)
+[![Actual saved wallpaper records, current-image marker and Alcy source](../images/windows-live-prism-history-20261211-preview.webp)](../images/windows-live-prism-history-20261211.png)
 
-*Owner-supplied alpha.4 capture, provided on 2026-12-08. It shows 29 saved records at capture time, the current-picture marker and the Alcy source credit. The current guide uses alpha.11. The adjacent seven-day statistics are real partial values; wallpaper and thumbnail artwork retain their original rights.*
+*Owner-supplied crop, provided on 2026-12-11. It shows 29 saved records at capture time; the December 8 timestamps belong to saved entries and do not identify the client version. The original source credit and storage-limit text remain visible. Wallpaper and thumbnail artwork retain their original rights.*
 
 The panel shows a thumbnail, name, saved time, and current-image marker. The newest successful random result is first. Repeated identical image bytes are deduplicated. Selecting a record changes the wallpaper; it does not download a new random result or replace your saved original local picture.
 
 ## Choose a category
+
+[![Background settings with the category control below the wallpaper preview](../images/windows-live-prism-background-20261211-preview.webp)](../images/windows-live-prism-background-20261211.png)
+
+*Owner-supplied Background-tab capture. Scroll inside the middle column to reach category, fitting, dimming and blur controls.*
 
 Open the palette button → **Background / 背景 → Random category / 图片分类**. Choosing a category alone does not make a request. Click shuffle or **Download random wallpaper / 随机换一张** to request one image.
 

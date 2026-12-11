@@ -6,18 +6,21 @@
 
 Prism combines themes, glass, wallpapers/history, conversation tools and local usage statistics in one independent application. **The runtime is bundled: extract the folder and open Prism.exe.** Install and sign in to Codex normally, then extract the full Prism portable ZIP and open **Prism.exe**.
 
-[![Prism in the actual Windows Codex workspace](../images/windows-live-prism-overview-preview.webp)](../images/windows-live-prism-overview.png)
+[![Prism workspace with all-records usage overview and stacked companions](../images/windows-live-prism-overview-20261211-preview.webp)](../images/windows-live-prism-overview-20261211.png)
 
-*Owner-supplied alpha.4 capture, provided on 2026-12-08. The seven-day overview contains real partial usage and known reference-cost estimates. Current guides/downloads use alpha.11, so some earlier labels differ. Wallpaper rights remain with their owners. See the [live screenshot gallery](Screenshots.md) for all three captures.*
+*Owner-supplied workspace capture, provided on 2026-12-11. All records are selected; values are real partial local usage and known reference estimates, not a bill. Other screenshots use different times or selections. Wallpaper rights remain with their owners. See the [live screenshot gallery](Screenshots.md) for current and historical captures.*
 
 ## New user route
 
-1. [Standalone](Standalone.md): download, extract, connect and check **0.9.0-alpha.11**.
-2. [Daily Use](Daily-Use.md): tray behavior, pause, update and old shortcuts.
-3. [Usage](Usage.md): appearance, wallpaper and conversation controls.
-4. [Usage Statistics](Usage-Statistics.md): native collection, historical daily costs and official reference prices.
-5. [Wallpapers](Wallpapers.md): Alcy downloads and offline history restoration.
-6. [Troubleshooting](Troubleshooting.md), [FAQ](FAQ.md) and [Privacy](Privacy-and-Permissions.md).
+1. [Illustrated Guide](Illustrated-Guide.md): download, launch and learn the controls with ten owner-supplied screenshots.
+2. [Standalone](Standalone.md): connection details and version checks.
+3. [Daily Use](Daily-Use.md): tray behavior, pause, update and old shortcuts.
+4. [Usage](Usage.md): appearance, wallpaper and conversation controls.
+5. [Usage Statistics](Usage-Statistics.md): native collection, historical daily costs and official reference prices.
+6. [Wallpapers](Wallpapers.md): Alcy downloads and offline history restoration.
+7. [Troubleshooting](Troubleshooting.md), [FAQ](FAQ.md) and [Privacy](Privacy-and-Permissions.md).
+
+Chinese readers: [中文推广与安装图文教程](https://github.com/dandelion-fen/prism-for-codex/blob/main/docs/PROMOTION-AND-INSTALL.zh-CN.md).
 
 ## Included in the current version
 
@@ -33,9 +36,9 @@ Prism combines themes, glass, wallpapers/history, conversation tools and local u
 - Six verified OpenAI Standard price entries, dated **2026-12-08**, with source/date and build labels in the usage dialog.
 - Four themes, optical/task effects, local wallpaper, Alcy shuffle/history and loaded-message tools.
 
-![Historical daily costs, synthetic example](../images/standalone-history-costs.png)
+[![Actual alpha.11 statistics panel with historical daily reference costs](../images/windows-live-prism-usage-alpha11-20261211-preview.webp)](../images/windows-live-prism-usage-alpha11-20261211.png)
 
-*Implemented UI using synthetic model names and amounts. Partial, unknown and known-zero costs are distinguished.*
+*Owner-supplied alpha.11 screenshot, provided on 2026-12-11. It shows real partial local usage and known reference estimates; the missing-baseline and unpriced-model warnings remain visible. These figures are not a bill.*
 
 ## Verify your installation
 

@@ -18,6 +18,14 @@ Open the chart icon **Prism 用量统计** or the homepage **打开详细用量�
 
 *Synthetic test data in the implemented UI. No private-account amounts or chat content.*
 
+## Actual alpha.11 panel
+
+[![Actual alpha.11 usage totals, cached input share and daily reference estimates](../images/windows-live-prism-usage-alpha11-20261211-preview.webp)](../images/windows-live-prism-usage-alpha11-20261211.png)
+
+*Owner-supplied screenshot, provided on 2026-12-11. **全部记录 / 全部模型** selects all recorded dates and models. The amounts are the owner's real partial local history, not an invoice. The missing-starting-baseline warning, pricing date and unpriced-model notice remain visible.*
+
+Read the top cards as selected-range tokens, cached-input share and the known reference-cost subtotal. Cached input is already part of input, so it must not be added again. The table below lists each recorded date; missing prices are excluded and partial rows remain labeled. The synthetic example above remains useful for comparing known-zero, unknown and partial states.
+
 ## Official prices
 
 Prism embeds a manually verified **2026-12-08**, **Standard / short-context** snapshot for these exact models:

@@ -1,5 +1,45 @@
 # Documentation Images
 
+## Installation and live feature captures supplied on 2026-12-11
+
+The owner supplied ten distinct screenshots for documentation and promotion: six installation/feature images and four additional images embedded in the locally edited article. Each original PNG below is copied byte-for-byte from that material. The two identical supplied wallpaper-history crops are represented by one file. No labels, numbers, notices, dates or artwork have been replaced or removed.
+
+| Original PNG stem | What it shows | Version and data context |
+| --- | --- | --- |
+| `install-download-entry-20261211` | Project-page download link with the owner's red box | The screenshot says alpha.10; current instructions link to alpha.11. |
+| `install-prism-exe-20261211` | Extracted portable folder with the owner's arrow pointing to Prism.exe | A launch-entry illustration, without asserting a build number from the image. |
+| `windows-live-prism-toolbar-20261211` | Toolbar with drag handle, palette, usage, shuffle, history, pause and minimize | Original tooltips and surrounding workspace crop remain visible; no visible build label. |
+| `windows-live-prism-background-20261211` | Actual Background settings with a selected wallpaper | The right miniature is the panel's built-in appearance preview; no visible build label. |
+| `windows-live-prism-history-20261211` | Saved-wallpaper thumbnails, current-picture marker and Alcy credit | 29 saved pictures at capture time. December 8 entry timestamps are saved-record dates, not a client version. |
+| `windows-live-prism-usage-alpha11-20261211` | Actual usage dashboard showing alpha.11, date/model filters and daily rows | All records/all models selected. Real partial local usage and known reference estimates, with missing-baseline, unpriced-model and pricing-date notices retained. Not an invoice, balance or complete account history. |
+| `windows-live-prism-overview-20261211` | Workspace, homepage usage overview, toolbar and stacked companions | All records selected. Real partial local usage and estimates; capture time and selection differ from the native Today window and detailed dashboard. No visible build number. |
+| `windows-live-prism-control-center-alpha11-20261211` | Actual alpha.11 native window with connected state, Today tokens and automatic collection | Real local Today counts and incomplete-history notice; not the all-records selection used by the workspace picture. |
+| `windows-live-prism-companions-20261211` | Pixel companions sitting side by side above the composer with winter decoration | Original workspace/model/permission labels remain visible and are not installation requirements. No visible Prism version. |
+| `windows-live-prism-companions-stacked-20261211` | Cat sitting on Clawd's head above the composer | Actual supplied stack arrangement, with no asserted version label; not a recording of every gesture. |
+
+The `20261211` suffix identifies the date the owner supplied the documentation material, rather than a claim about when every pictured record or UI capture was created.
+
+### Lightweight previews and unchanged originals
+
+README, the illustrated guides and Wiki embed the corresponding `-preview.webp` files and link them to the PNG originals. Previews retain the full composition, resize proportionally to at most 1600 pixels wide without enlargement, and use lossy WebP. Small text and figures can be inspected in the full-resolution original.
+
+| PNG stem | Original bytes | Preview dimensions | Preview bytes |
+| --- | ---: | --- | ---: |
+| `install-download-entry-20261211` | 165,011 | 1600 × 571 | 85,572 |
+| `install-prism-exe-20261211` | 96,952 | 1174 × 831 | 82,142 |
+| `windows-live-prism-toolbar-20261211` | 190,805 | 840 × 293 | 12,290 |
+| `windows-live-prism-background-20261211` | 1,136,282 | 1600 × 1088 | 60,876 |
+| `windows-live-prism-history-20261211` | 711,870 | 848 × 1062 | 77,064 |
+| `windows-live-prism-usage-alpha11-20261211` | 537,195 | 1600 × 853 | 51,774 |
+| `windows-live-prism-overview-20261211` | 1,877,904 | 1600 × 863 | 62,556 |
+| `windows-live-prism-control-center-alpha11-20261211` | 155,322 | 1279 × 911 | 47,666 |
+| `windows-live-prism-companions-20261211` | 120,273 | 1290 × 250 | 11,992 |
+| `windows-live-prism-companions-stacked-20261211` | 137,209 | 1340 × 286 | 13,532 |
+
+The ten originals total **5,128,823 bytes**; the ten previews total **505,464 bytes**, reducing transfer for this image set by about **90%**. Recipe: Sharp **0.35.5** / libwebp **1.6.0**, `resize({ width: 1600, withoutEnlargement: true })`, then `webp({ quality: 86, effort: 6, smartSubsample: true })`. This documentation utility adds no application runtime dependency. PNG hashes were checked against the supplied originals.
+
+Visible local usage totals, record dates, project labels and the short surrounding workspace fragment are part of the owner's supplied material. No separate logs, usage index, account configuration or API-key files are included. Wallpaper and thumbnail artwork retain their respective owners' rights; the code license does not relicense that artwork. These are UI documentation images, not a wallpaper collection.
+
 ## Native updater — 2026-12-10
 
 **standalone-updates.png** is generated by the alpha.8 native EXE in **--render-preview** mode. It shows the real footer update entry and synthetic usage/connection values, without network/update/restart activity. It contains no live-account statistics or private chat. The native dashboard and update controls are project additions under GPL-3.0-only.

@@ -1,6 +1,12 @@
 # Pixel Companions — Little Cat and Clawd
 
-**Prism 0.9.0-alpha.9** includes a purple cat and orange Clawd above the Codex composer, with independent dragging, head stacking and seasonal decorations. No extra extension, image download or API key is needed.
+**Available since Prism 0.9.0-alpha.9; current release: alpha.11.** A purple cat and orange Clawd sit above the Codex composer, with independent dragging, head stacking and seasonal decorations. No extra extension, image download or API key is needed.
+
+[![Actual pixel cat and Clawd sitting side by side](../images/windows-live-prism-companions-20261211-preview.webp)](../images/windows-live-prism-companions-20261211.png)
+
+[![Actual pixel cat stacked on Clawd's head](../images/windows-live-prism-companions-stacked-20261211-preview.webp)](../images/windows-live-prism-companions-stacked-20261211.png)
+
+*Owner-supplied live crops, provided on 2026-12-11, showing separate and stacked arrangements with winter decoration. Codex permission, project and model labels describe the captured workspace and are not installation requirements. Gesture and seasonal lifecycle coverage is separately verified in isolated regressions.*
 
 ![Stacked companions and winter snow](../images/pixel-companions-winter-stacked.png)
 

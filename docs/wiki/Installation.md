@@ -4,6 +4,8 @@
 
 Prism is a desktop companion with its own control window, loader, bundled runtime and local usage collector. Install Codex and complete its normal sign-in/API setup first.
 
+For a step-by-step picture guide, start with [Illustrated Installation and Tour](Illustrated-Guide.md). Chinese readers can use the [中文图文教程](https://github.com/dandelion-fen/prism-for-codex/blob/main/docs/PROMOTION-AND-INSTALL.zh-CN.md).
+
 ## Download
 
 Open the [current release](https://github.com/dandelion-fen/prism-for-codex/releases/tag/v0.9.0-alpha.11) and download **Prism-Standalone-0.9.0-alpha.11-win-x64.zip**. A SHA256 checksum is provided alongside it.
@@ -18,9 +20,9 @@ Extract the **entire folder** into a permanent location. Keep **Prism.exe**, **a
 4. If Codex is running without a usable local connection, save work and fully exit Codex before clicking **连接 Codex**.
 5. Check **0.9.0-alpha.11**, **已连接 Codex**, and working palette/chart/shuffle controls in Codex.
 
-![Prism control window](../images/standalone-control-center.png)
+[![Prism alpha.11 control window connected to Codex](../images/windows-live-prism-control-center-alpha11-20261211-preview.webp)](../images/windows-live-prism-control-center-alpha11-20261211.png)
 
-*Implemented native UI with synthetic example counts.*
+*Owner-supplied alpha.11 capture, provided on 2026-12-11. It shows connected status, real local Today counts and automatic collection. The incomplete-history notice remains visible; the counters are not an invoice.*
 
 ## Update
 

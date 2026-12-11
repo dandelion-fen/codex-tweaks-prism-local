@@ -1,6 +1,7 @@
 **Prism for Codex · alpha.11**
 
 - [Home](Home)
+- [Illustrated Installation and Tour](Illustrated-Guide)
 - [Install Prism alpha.11](Standalone)
 - [Daily Use and Updates](Daily-Use)
 - [Check for Updates](Updates)
