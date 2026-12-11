@@ -145,3 +145,7 @@ The integration requires the normal trust review of the new Node revision;
 Node permission grants full code execution as the current user. Direct-file
 preview does not support random downloads; HTTP preview and the authorized
 Codex backend use separate local storage contexts.
+
+## Toolbar placement and native caption fix (2026-12-11)
+
+The bounded toolbar drag/minimize adapter and geometry helpers in **src/dock.js** and **src/dock-layout.js** are local GPL-3.0-only additions. They use pointer capture and public window-controls-overlay geometry without native command hooks. Alpha.10 removes the earlier high-z-index gray caption backing. Existing adapted toolbar visual styles retain their upstream attribution.

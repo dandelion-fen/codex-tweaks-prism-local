@@ -108,20 +108,8 @@
 :root[data-codex-tweaks-prism-active] :is([data-app-shell-titlebar], [data-window-titlebar]) {
   background-color: var(--pl-native-top) !important; color: var(--pl-muted); border-color: var(--pl-border);
 }
-/* This layer cannot intercept or replace the native minimize/maximize/close controls. */
-[data-codex-tweaks-prism-caption-backing] { display: none; }
-:root[data-codex-tweaks-prism-active] [data-codex-tweaks-prism-caption-backing]:not([hidden]) {
-  display: block; position: fixed; z-index: 2147483646; zoom: 1;
-  pointer-events: none; user-select: none;
-  background: #808080;
-  border-radius: 0 0 0 5px;
-}
-@media (prefers-color-scheme: light) {
-  :root[data-codex-tweaks-prism-active] [data-codex-tweaks-prism-caption-backing] { background: #d8d8d8; }
-}
-@media (prefers-color-scheme: dark) {
-  :root[data-codex-tweaks-prism-active] [data-codex-tweaks-prism-caption-backing] { background: #292929; }
-}
+/* Native minimize/maximize/close controls keep their own surface and hit testing.
+   Do not add a high-z-index rectangle over the window-controls overlay. */
 :root[data-codex-tweaks-prism-active] [data-app-shell-tab-controller] [role="tab"] {
   color: var(--pl-muted); border-color: transparent;
 }
@@ -271,6 +259,16 @@
   backdrop-filter: blur(18px) saturate(1.12); box-shadow: var(--pl-shadow, 0 8px 24px #00000040);
 }
 .pl-dock [hidden] { display: none !important; }
+.pl-dock { -webkit-app-region: no-drag; max-width: calc(100vw - 16px); box-sizing: border-box; }
+.pl-dock[data-floating="true"] { position: fixed !important; z-index: 70 !important; }
+.pl-dock-handle, .pl-dock-toggle { touch-action: none; user-select: none; -webkit-app-region: no-drag; }
+.pl-dock-handle { cursor: grab !important; opacity: .7; }
+.pl-dock[data-dragging="true"], .pl-dock[data-dragging="true"] .pl-dock-handle,
+.pl-dock[data-dragging="true"] .pl-dock-toggle { cursor: grabbing !important; }
+.pl-dock[data-dragging="true"] .pl-icon::after { display: none; }
+.pl-dock[data-collapsed="true"] > :not(.pl-dock-toggle):not(.pl-dock-notice):not([data-random-cancel]) { display: none !important; }
+.pl-dock[data-collapsed="true"] { border-radius: 12px; }
+.pl-dock[data-collapsed="true"] .pl-dock-toggle { color: var(--pl-accent); cursor: grab; }
 .pl-dock-notice {
   position: absolute; right: 0; bottom: calc(100% + 10px); width: max-content;
   max-width: min(300px, calc(100vw - 32px)); padding: 9px 12px; border-radius: 6px;

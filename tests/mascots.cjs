@@ -99,7 +99,11 @@ async function main() {
     const saved = await page.evaluate(key => JSON.parse(localStorage.getItem(key)).mascotCatPosition, key);
     assert(saved >= 0 && saved < 80);
     await cat.focus(); await page.keyboard.press("End");
-    assert((await page.evaluate(key => JSON.parse(localStorage.getItem(key)).mascotCatPosition, key)) >= 90);
+    assert((await page.evaluate(key => JSON.parse(localStorage.getItem(key)).mascotCatPosition, key)) > saved);
+    assert(await cat.evaluate(node => {
+      const cat = node.getBoundingClientRect(), dock = document.querySelector('.pl-dock').getBoundingClientRect();
+      return cat.bottom <= dock.top - 5 || cat.top >= dock.bottom + 5 || cat.right <= dock.left - 5 || cat.left >= dock.right + 5;
+    }));
     await page.keyboard.press("Home");
     assert.equal(await page.evaluate(key => JSON.parse(localStorage.getItem(key)).mascotCatPosition, key), 0);
     console.log("PASS independent bounded dragging, stationary partner and keyboard persistence");

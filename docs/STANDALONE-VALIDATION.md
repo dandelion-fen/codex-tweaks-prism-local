@@ -1,10 +1,12 @@
-# Standalone 0.9.0-alpha.9 validation — 2026-12-10
+# Standalone 0.9.0-alpha.10 validation — 2026-12-11
 
-The current publication uses **0.9.0-alpha.9**, adding independent companion dragging, head stacking/carry/dismount and local seasonal decorations, while retaining confirmed updates. Updater/process and companion acceptance use isolated fixtures; they are separate from the alpha.4 historical live-client reference below.
+The current publication uses **0.9.0-alpha.10**, removing the gray native-caption backing and adding draggable/minimizable toolbar controls. Companion stacking, seasonal decorations and confirmed updates remain available. Updater/process and companion acceptance use isolated fixtures; they are separate from the alpha.4 historical live-client reference below.
 
 ## Passed checks
 
-- **135 shared + 20 standalone unit tests**: companion configuration migration/rail/tower/head-drop geometry and all calendar months plus token/calendar/model summaries, partial prices, genuine zero estimates, cumulative repeats, fork history, restarts/incremental offsets, partial writes, resets, byte budgets, source replacement/deletion, cancellation, junction rejection, private-text exclusion and optional local-price migration.
+- Toolbar regression covers dedicated-handle drag, saved position, retained button clicks, minimized-entry drag, expansion/reload, edge clamping, keyboard/reset, cancellation, native-titlebar geometry changes, narrow-home manual/default placement, multiple pixel densities and teardown. No extra native caption backing is created; synthetic caption targets/text stay clickable and unobscured.
+
+- **138 shared + 20 standalone unit tests**: companion configuration migration/rail/tower/head-drop geometry and all calendar months plus token/calendar/model summaries, partial prices, genuine zero estimates, cumulative repeats, fork history, restarts/incremental offsets, partial writes, resets, byte budgets, source replacement/deletion, cancellation, junction rejection, private-text exclusion and optional local-price migration.
 - Companion browser regression covers actual canvas pixels, petting, gaze/typing, verified working/waiting indicators, native input/send/attachment hit targets, independent drag, stationary partner, both stack orders, target feedback, carry/dismount, pointer cancellation, saved drag/keyboard/stack position, automatic/manual/off seasons, settings/reload, thread/home/narrow layouts, decorative mode, reduced motion, blur, idle sleep/wake, visibility, pause, missing composer and cleanup. No external requests or page errors are allowed.
 - Updater tests cover release/SemVer selection, approved origins, bounded streaming, SHA256/checksum mismatch, native update-button states and the CDP busy-state guard. Windows tests use generated dummy executables to exercise real process waiting, exact-path stop, replacement and startup acknowledgement; synthetic startup failures restore the previous directory. ZIP traversal/duplicates/runtime tampering are rejected before replacement. The user's real Codex is not restarted by these tests.
 - Official-price tests cover six exact IDs, priority over outdated local rates, preserved local catalogs, no arbitrary alias matching and historical calculations without a local catalog. Unknown identifiers remain unpriced.
@@ -16,6 +18,10 @@ The current publication uses **0.9.0-alpha.9**, adding independent companion dra
 ## Alpha.9 local checks — 2026-12-10
 
 The listed 155 unit tests, expanded companion browser suite, wallpaper history, historical-cost, standalone CDP/RPC/busy-state/reload/cleanup, clean runtime installation, and native render checks at 100/125/150/200 percent passed locally. The local deployment retains the existing portable installation path; development/build output remains separate. Live widget metadata confirmed alpha.9, two companions, winter decoration, a snow ridge/particle layer and the native bridge without a startup error. The Codex listener process remained unchanged. This metadata check does not claim that every gesture was exercised in the live client; those gestures were verified in isolated browser tests.
+
+## Alpha.10 implementation and scope — 2026-12-11
+
+The local alpha.9 reference client exposed an opaque **rgb(128,128,128)** Prism caption backing with **z-index 2147483646** at the native controls region. Alpha.10 removes its DOM creation and CSS. Synthetic browser checks cover unobscured caption targets/text; these do not click actual native minimize/maximize/close controls or establish identical native colors across Windows/Codex versions. The toolbar uses public geometry to keep manual positions below a visible native titlebar, without issuing native window commands.
 
 ## Actual reference installation
 
@@ -41,6 +47,8 @@ npm test
 npm run test:standalone
 npm run build:preview
 npm run test:mascots
+npm run test:dock
+node tests/home-integration.cjs
 npm run test:history
 npm run test:usage-history-cost
 npm run build:standalone

@@ -17,7 +17,9 @@ Start with [Installation](Installation.md), then [Daily Use](Daily-Use.md). Once
 | Background tab | `背景` | Local picture, random image, positioning, dimming, blur |
 | More tab | `更多` | Task effects, message tools, statistics, and configuration |
 
-Controls normally float near the lower right. On a narrow **new-chat** screen they move below the inline usage content. Open a conversation or inspect that panel if the expected floating position is empty. If the entire Prism interface is absent, check the host connection first.
+From alpha.10, drag the left handle to reposition the toolbar, use its right minus button to minimize, and click the remaining Prism icon to expand. The minimized entry also supports dragging. Positions and minimized state save automatically; **更多 → 快捷栏 → 恢复默认位置** resets placement. See [Toolbar](Toolbar.md).
+
+Controls initially float near the lower right. On a narrow **new-chat** screen they move below the inline usage content. Open a conversation or inspect that panel if the expected floating position is empty. If the entire Prism interface is absent, check the host connection first.
 
 ![Toolbar close-up: palette, chart, shuffle, pause](../images/toolbar.png)
 
@@ -48,7 +50,7 @@ Pointer light and ripples are painted above the background image. They do not wa
 
 ## Pixel companions
 
-Open **外观 → 像素小伙伴**. Use **显示像素小伙伴** to turn the feature on/off, **伙伴组合** to choose both/cat/Clawd, and the size/position sliders to adjust their appearance. Click a companion for a heart; drag either horizontally to reposition the whole group. **允许抚摸和拖动** off makes the decoration ignore pointer hits. See [Pixel Companions](Pixel-Companions.md) for keyboard controls, sleep behavior, reduced motion, troubleshooting and source credits.
+Open **外观 → 像素小伙伴**. Use **显示像素小伙伴** to turn the feature on/off, **伙伴组合** to choose both/cat/Clawd, and the size/position sliders to adjust their appearance. Click a companion for a heart; drag companions independently, drop either onto the other’s head to stack, carry the stack by its base or drag the rider away to unstack. Choose automatic/manual seasonal decoration in the same section. **允许抚摸和拖动** off makes the decoration ignore pointer hits. See [Pixel Companions](Pixel-Companions.md) for keyboard controls, sleep behavior, reduced motion, troubleshooting and source credits.
 
 ## Set a local wallpaper
 

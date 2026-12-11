@@ -15,6 +15,7 @@ export const DEFAULT_CONFIG = Object.freeze({
   mascots: true, mascotInteractive: true, mascotMode: "duo", mascotSize: 3, mascotPosition: 80,
   mascotCatPosition: null, mascotClawdPosition: null, mascotStack: "none", mascotSeason: "auto",
   randomCategory: "pc",
+  dockCollapsed: false, dockX: null, dockY: null,
   facets: true, conversationOpacity: 90, wallpaperEnabled: true, paused: false,
 });
 
@@ -64,6 +65,7 @@ const NUMBER_RANGES = Object.freeze({
   rimStrength: [0, 100], beamSpeed: [25, 200],
   mascotSize: [2, 4], mascotPosition: [0, 100],
   mascotCatPosition: [0, 100], mascotClawdPosition: [0, 100],
+  dockX: [0, 100], dockY: [0, 100],
 });
 
 export function normalizeConfig(input) {
@@ -92,7 +94,7 @@ export function normalizeConfig(input) {
     }
   }
   for (const key of ["motion", "wallpaperEnabled", "paused", "optics", "facets", "pointerEffects",
-    "continuousAmbient", "rimLight", "composerBeam", "sidebarBeam", "mascots", "mascotInteractive"]) {
+    "continuousAmbient", "rimLight", "composerBeam", "sidebarBeam", "mascots", "mascotInteractive", "dockCollapsed"]) {
     if (typeof source[key] === "boolean") result[key] = source[key];
   }
   result.mascotSize = Math.round(result.mascotSize);

@@ -122,8 +122,11 @@ async function main() {
     await page.waitForFunction(() => document.querySelector(".pl-random-open")?.getAttribute("aria-busy") === "true");
     assert(await random.isDisabled(), "relocated dock must disable duplicate downloads");
     assert(await cancelRandom.isVisible(), "relocated dock must expose cancellation");
+    await page.getByRole('button', { name: '最小化 Prism 快捷栏', exact: true }).click();
+    assert(await cancelRandom.isVisible(), 'minimized dock must retain an active download cancel button');
     await cancelRandom.click();
     await page.waitForFunction(() => document.querySelector(".pl-random-open")?.getAttribute("aria-busy") === "false");
+    await page.getByRole('button', { name: '展开 Prism 快捷栏', exact: true }).click();
     assert(await random.isEnabled());
     assert(await cancelRandom.isHidden());
     releaseWallpaper?.();

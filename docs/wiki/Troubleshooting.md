@@ -2,7 +2,7 @@
 
 ## Check the running version
 
-The native window and statistics dialog should show **0.9.0-alpha.9**. If an older version appears, click **退出 Prism**, update all desktop/Start-menu/pinned shortcuts and open the current EXE. X only hides the window in the tray.
+The native window and statistics dialog should show **0.9.0-alpha.10**. If an older version appears, click **退出 Prism**, update all desktop/Start-menu/pinned shortcuts and open the current EXE. X only hides the window in the tray.
 
 ## Startup and connection
 
@@ -36,6 +36,12 @@ If the entire cost remains hidden, first verify the loaded version. See [Usage S
 If a picture does not appear, check **显示背景图片**, pause state, opacity and dimming. Start with a local PNG/JPEG/WebP. A failed or cancelled random request preserves the current picture.
 
 Hover over shuffle or click its arrow to view saved records. Selecting a thumbnail restores its locally stored picture. Cleared browser storage and entries evicted by the history limit cannot be reconstructed by refreshing the service.
+
+## Gray window-control area or toolbar placement
+
+Alpha.10 removes Prism’s high-z-index gray caption-backing rectangle reported in [issue #1](https://github.com/dandelion-fen/prism-for-codex/issues/1). Codex and Windows retain ownership of native minimize/maximize/close symbols, colors and actions. Verify the loaded version after updating; earlier running instances retain their old injected UI.
+
+If the toolbar covers useful content, drag its left handle or minimize it with the right minus button. Click the remaining Prism icon to expand. **更多 → 快捷栏 → 恢复默认位置**, double-clicking the handle or Home while the handle/entry is focused resets placement. It stays available while visual styling is paused. See [Toolbar](Toolbar.md).
 
 ## Appearance and task effects
 

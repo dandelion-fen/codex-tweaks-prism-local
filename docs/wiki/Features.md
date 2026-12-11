@@ -3,6 +3,7 @@
 | Area | Available | Scope / limitation |
 | --- | --- | --- |
 | Standalone loader | Prism.exe, tray controls, bundled runtime and own local Codex bridge | Windows x64 alpha; validate each Codex build |
+| Toolbar | Dedicated drag handle, minimized entry, saved position/state, keyboard movement and reset | Auto narrow-home flow before manual placement; native titlebar area excluded |
 | Native dashboard | Dark card layout, custom title bar, activity toggle, version label and original Prism icon | X hides to tray; exit fully before upgrading |
 | In-app updates | Startup/manual check, explicit download/restart confirmation, verified portable swap and rollback | Windows x64; public alpha releases included; save work before confirming Codex restart |
 | Reference costs | Six verified official Standard entries, partial known subtotals and daily cost history | Current-price reference estimate; unsupported IDs remain unpriced |
@@ -52,5 +53,7 @@ It does not replace Codex's send, attachment, permission, branch, or model-selec
 - **0.9.0-alpha.8:** native/tray update entry, user-confirmed download/verification, in-place replacement, automatic Prism/Codex restart and rollback.
 
 - **0.9.0-alpha.9:** independent companion dragging, both stack orders, carry/dismount, persistent layouts and local seasonal decorations.
+
+- **0.9.0-alpha.10:** remove the gray caption-backing rectangle; add draggable/minimizable toolbar, saved state and accessible reset.
 
 For source-by-source attribution and earlier validation notes, see `PORTING.md`, `NOTICE`, and `LOCAL_NOTICES.md` in the main repository. Historical preview tests are separate from live-client acceptance.

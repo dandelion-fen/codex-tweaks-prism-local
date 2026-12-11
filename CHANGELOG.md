@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.0-alpha.10 — Movable toolbar and native caption fix — 2026-12-11
+
+- Remove the high-z-index gray rectangle behind native window controls reported in issue #1; native controls and hit testing remain host-owned.
+- Add a dedicated toolbar drag handle, minimized Prism entry, persistent positions/state and mouse/keyboard/settings reset.
+- Clamp manual placement below a verified native titlebar area and inside the viewport after resize/expansion; retain default narrow-home flow until manual movement.
+- Keep an active wallpaper download cancellation control when minimized and update companion collision avoidance when the toolbar moves.
+- Add configuration/geometry tests and browser regressions for dragging, cancellation, reload, minimize/restore, home navigation, native overlay geometry and multiple pixel densities.
+
 ## 0.9.0-alpha.9 — Head stacking and seasonal companions — 2026-12-10
 
 - Move each companion independently, drop either onto the other’s head, carry the rider by dragging its base, and drag the rider away to unstack.

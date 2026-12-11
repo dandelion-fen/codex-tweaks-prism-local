@@ -2,7 +2,7 @@
  * Modified 2026-12-10: configurable bundled pixel companions and lifecycle. */
 import "./style.css";
 import { createElement, Palette, Image as ImageIcon, SlidersHorizontal, X, Upload,
-  Pause, Play, Trash2, RotateCcw, Download, Check, Sparkles, BarChart3, Shuffle, ChevronDown, History } from "lucide";
+  Pause, Play, Trash2, RotateCcw, Download, Check, Sparkles, BarChart3, Shuffle, ChevronDown, History, GripVertical, Minus } from "lucide";
 import { DEFAULT_CONFIG, THEMES, normalizeConfig, resolvePalette } from "./config.js";
 import { readWallpaper, saveWallpaper, saveRandomWallpaper, readLocalWallpaper, removeWallpaper, prepareWallpaper,
   readRandomHistory, restoreRandomWallpaper } from "./storage.js";
@@ -16,7 +16,7 @@ import { createHomeUsage } from "./usage-home.js";
 import { createHomeUsageHost } from "./home-usage-host.js";
 import { emptyUsageSnapshot } from "./usage-data.js";
 import { requestRandomWallpaper } from "./random-wallpaper-client.js";
-import { createCaptionBacking } from "./caption-backing.js";
+import { createDockControls } from "./dock.js";
 import { createMascots } from "./mascots.js";
 
 const KEY = "codex-tweaks:prism-local:v1";
@@ -79,11 +79,14 @@ export function activate({ api, onCleanup, node, usageSource, wallpaperSource } 
   document.body.prepend(layer);
   const optics = createOptics(canvas);
   document.body.append(root);
-  const captionBacking = createCaptionBacking();
   const surfaceEffects = createSurfaceEffects(root);
   const mascots = createMascots(root, { onLayout: patch => update(patch) });
   const conversationTools = createConversationTools({root: document, notify, closeDialog});
   const dock = element("div", "pl-dock");
+  dock.setAttribute("role", "group"); dock.setAttribute("aria-label", "Prism 快捷栏");
+  const dockHandle = iconButton(GripVertical, "拖动 Prism 快捷栏", () => {}, "pl-dock-handle");
+  dockHandle.title = "拖动调整位置；方向键移动；Home 或双击恢复默认位置";
+  const dockToggle = iconButton(Minus, "最小化 Prism 快捷栏", () => {}, "pl-dock-toggle");
   const openButton = iconButton(Palette, "Prism Local 外观", openDialog, "pl-open");
   const usageButton = iconButton(BarChart3, "Prism 用量统计", openUsage, "pl-usage-open");
   const pauseButton = iconButton(Pause, "暂停视觉效果", () => update({paused: !state.paused}));
@@ -96,11 +99,14 @@ export function activate({ api, onCleanup, node, usageSource, wallpaperSource } 
   cancelRandomButton.dataset.randomCancel = ""; cancelRandomButton.hidden = true;
   const dockNotice = element("div", "pl-dock-notice");
   dockNotice.setAttribute("role", "status"); dockNotice.hidden = true;
-  dock.append(openButton, usageButton, randomTools, cancelRandomButton, pauseButton, dockNotice);
+  dock.append(dockHandle, openButton, usageButton, randomTools, cancelRandomButton, pauseButton, dockToggle, dockNotice);
   root.append(dock);
   const wallpaperHistory = createWallpaperHistory({root, anchor: randomTools, trigger: randomButton, toggle: historyToggle,
     load: () => readRandomHistory({signal: imageOperations.signal}), apply: restoreHistoryWallpaper,
     currentId: () => wallpaper?.historyId, isBusy: () => busy});
+  const dockControls = createDockControls({ dock, handle: dockHandle, toggle: dockToggle,
+    restoreIcon: createElement(Palette, { "aria-hidden": "true" }), collapseIcon: createElement(Minus, { "aria-hidden": "true" }),
+    onChange: update, onInteract: () => wallpaperHistory.close() });
   const loadUsageSnapshot = usageSource?.loadSnapshot || (() => node?.invoke
       ? node.invoke("usage.snapshot")
       : emptyUsageSnapshot("unavailable", "Prism 统计后台未连接，请检查程序连接状态后重试。"));
@@ -118,7 +124,7 @@ export function activate({ api, onCleanup, node, usageSource, wallpaperSource } 
       const view = createHomeUsage({ loadSnapshot: loadUsageSnapshot, onOpenDetails: openUsage });
       const tools = element("div", "pl-runtime pl-home-usage-tools");
       const narrow = window.matchMedia("(max-width: 640px)");
-      const placeDock = () => (narrow.matches ? tools : root).prepend(dock);
+      const placeDock = () => { (narrow.matches ? tools : root).prepend(dock); dockControls.refresh(); };
       view.element.append(tools);
       narrow.addEventListener("change", placeDock);
       placeDock();
@@ -127,6 +133,7 @@ export function activate({ api, onCleanup, node, usageSource, wallpaperSource } 
         dispose() {
           narrow.removeEventListener("change", placeDock);
           root.prepend(dock);
+          dockControls.refresh();
           view.dispose();
         },
       };
@@ -183,7 +190,7 @@ export function activate({ api, onCleanup, node, usageSource, wallpaperSource } 
       catPosition: state.mascotCatPosition, clawdPosition: state.mascotClawdPosition,
       stack: state.mascotStack, season: state.mascotSeason});
     layer.hidden = !active;
-    captionBacking.update();
+    dockControls.update({ dockCollapsed: state.dockCollapsed, dockX: state.dockX, dockY: state.dockY });
     photo.hidden = !objectURL || !state.wallpaperEnabled;
     photo.style.backgroundImage = objectURL ? `url("${objectURL}")` : "none";
     photo.style.backgroundSize = state.fit === "tile" ? "auto 50%" : state.fit;
@@ -510,6 +517,11 @@ export function activate({ api, onCleanup, node, usageSource, wallpaperSource } 
       const conversation = section("已加载消息");
       conversationTools.mount(conversation);
       const config = section("配置");
+      const toolbar = section("快捷栏");
+      const resetDock = iconButton(RotateCcw, "恢复快捷栏默认位置", () => dockControls.reset());
+      resetDock.append(element("span", "", "恢复默认位置"));
+      toolbar.append(toggle("dockCollapsed", "最小化快捷栏"), resetDock,
+        element("p", "pl-about", "拖动快捷栏左侧手柄调整位置；点击右侧箭头收起，点击 Prism 图标展开。收起入口也可拖动。方向键移动，Home 或双击手柄恢复默认位置，位置与收起状态自动保存。"));
       const row = element("div", "pl-action-row");
       const exportButton = iconButton(Download, "导出外观配置", exportConfig); exportButton.append(element("span", "", "导出"));
       const importFile = element("input"); importFile.type = "file"; importFile.accept = ".json,application/json"; importFile.hidden = true;
@@ -531,7 +543,7 @@ export function activate({ api, onCleanup, node, usageSource, wallpaperSource } 
       reset.append(element("span", "", "恢复默认外观"));
       config.append(row, reset);
       const pause = section("运行状态"); pause.append(toggle("paused", "暂停全部视觉效果"));
-      const about = section("Prism for Codex 0.9.0-alpha.9");
+      const about = section("Prism for Codex 0.9.0-alpha.10");
       about.append(element("p", "pl-about", "Unofficial Codex port · GPL-3.0-only"));
       const credit = element("a", "pl-credit", "Obsidian Prism · RMvdesi");
       credit.href = "https://github.com/RMvdesi/obsidian-prism";
@@ -541,7 +553,7 @@ export function activate({ api, onCleanup, node, usageSource, wallpaperSource } 
       powerCredit.href = "https://github.com/WhiteBr1ck/agy-powertools";
       powerCredit.target = "_blank"; powerCredit.rel = "noopener noreferrer";
       about.append(powerCredit);
-      content.append(usage, power, conversation, config, pause, about);
+      content.append(usage, toolbar, power, conversation, config, pause, about);
     }
     sync(); setBusy(busy);
   }
@@ -664,7 +676,7 @@ export function activate({ api, onCleanup, node, usageSource, wallpaperSource } 
     randomRequest?.abort();
     wallpaperHistory.dispose();
     observer.disconnect(); motionPreference.removeEventListener("change", scheduleSync); if (frame) cancelAnimationFrame(frame);
-    closeDialog(); homeUsage.dispose(); usageDashboard.dispose(); conversationTools.dispose(); mascots.dispose(); surfaceEffects.dispose(); optics.dispose(); captionBacking.dispose(); root.remove(); layer.remove();
+    closeDialog(); homeUsage.dispose(); dockControls.dispose(); usageDashboard.dispose(); conversationTools.dispose(); mascots.dispose(); surfaceEffects.dispose(); optics.dispose(); root.remove(); layer.remove();
     if (objectURL) URL.revokeObjectURL(objectURL);
     for (const [key, value] of attrs) { if (value === null) html.removeAttribute(key); else html.setAttribute(key, value); }
     for (const [key, [value, priority]] of variables) {

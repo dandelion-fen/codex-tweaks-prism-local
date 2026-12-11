@@ -255,6 +255,7 @@ export function createMascots(root, { onLayout } = {}) {
   view.addEventListener("pointermove", pointer, { passive: true });
   doc.addEventListener("input", input, { passive: true, capture: true });
   doc.addEventListener("visibilitychange", visibility);
+  doc.addEventListener("prism:dock-moved", schedule);
   media?.addEventListener?.("change", schedule);
   return {
     update(next) { options = { ...options, ...next }; sync(); },
@@ -266,6 +267,7 @@ export function createMascots(root, { onLayout } = {}) {
       view.removeEventListener("blur", blur); view.removeEventListener("focus", focus);
       view.removeEventListener("pointermove", pointer);
       doc.removeEventListener("input", input, true); doc.removeEventListener("visibilitychange", visibility);
+      doc.removeEventListener("prism:dock-moved", schedule);
       media?.removeEventListener?.("change", schedule);
       actors.length = 0; composer = null; stage.remove();
     },
