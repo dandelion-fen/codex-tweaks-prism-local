@@ -164,8 +164,23 @@ Output: **dist/Prism-Standalone-0.9.0-alpha.11-win-x64/**. The build verifies th
 
 Do not rebuild over a running EXE. Set **PRISM_STANDALONE_OUT** to another output directory or stop that copy. **npm run package:release** builds a corresponding-source ZIP, not the portable executable; use the standalone build for the runnable folder.
 
-## Permissions and credits
+## Permissions and licensing
 
 The application runs local code as your Windows user and connects to the local Codex page through DevTools. Its bridge exposes numeric usage and fixed wallpaper operations. It does not patch Codex installation files or change account/API settings. Raw log bytes are read locally for token metadata; message bodies are discarded. See [Privacy and Permissions](docs/wiki/Privacy-and-Permissions.md).
 
 Prism is an unofficial application. The combined source is **[GPL-3.0-only](LICENSE)**. Preserve [NOTICE](NOTICE), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [LOCAL_NOTICES.md](LOCAL_NOTICES.md) for original contributor attribution and component terms. Runtime components and wallpaper artwork keep their own licenses. [Image provenance](docs/images/README.md) records synthetic and owner-supplied Prism captures.
+
+## Reference Projects and Acknowledgements
+
+Thank you to the original authors and contributors whose work provides foundations, adapted components and design references for Prism for Codex.
+
+| Project / resource | Author / contributors | Contribution to Prism for Codex |
+| --- | --- | --- |
+| **[Obsidian Prism](https://github.com/RMvdesi/obsidian-prism)** | **RMvdesi** and credited upstream contributors | The main visual foundation: adapted palettes, glass materials, optical/wave and spring-motion code, plus the cat/Clawd pixel-art subset. Codex attachment, interactions and lifecycle use local adapters. |
+| **[Agy Powertools](https://github.com/WhiteBr1ck/agy-powertools)** | **WhiteBr1ck and contributors** | Adapted composer perimeter-beam shader and sidebar animation vocabulary; reference for the independently implemented usage overview. The complete upstream application and telemetry backend are not included. |
+| [agy-claude-style](https://github.com/0DNANCY/agy-claude-style) | 0DNANCY | Underlying pixel/visual foundation credited through Obsidian Prism; its MIT notice is preserved in the upstream notices. |
+| [Lucide](https://github.com/lucide-icons/lucide) | Lucide contributors, with the credited Feather foundation | Interface icons; the component notice is retained in LOCAL_NOTICES.md. |
+| [Node.js](https://nodejs.org/) | Node.js contributors | Bundled runtime for the independent loader and local collector; its complete license accompanies the portable distribution. |
+| [栗次元 / Alcy](https://t.alcy.cc/) | Alcy service and the respective artwork rights holders | Source of user-requested random wallpapers. This is a service credit; wallpaper artwork retains its original rights. |
+
+The relationships above describe specific adaptations, dependencies or service use. Prism for Codex remains an independent, unofficial project; these credits do not imply endorsement. See [detailed acknowledgements and source mapping](docs/wiki/Acknowledgements.md), [PORTING.md](PORTING.md), [NOTICE](NOTICE), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), [LOCAL_NOTICES.md](LOCAL_NOTICES.md) and [LICENSE-AGY](LICENSE-AGY) for the recorded sources and preserved notices. Thank you also to users who contributed screenshots, issue reports and installation feedback.

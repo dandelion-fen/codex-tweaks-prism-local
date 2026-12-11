@@ -17,3 +17,4 @@
 - [Troubleshooting](Troubleshooting)
 - [Development](Development)
 - [Quick Installation](Installation)
+- [Reference Projects and Acknowledgements](Acknowledgements)

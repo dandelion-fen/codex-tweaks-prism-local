@@ -51,3 +51,12 @@ The build is an unsigned Windows x64 alpha. Other host versions and platforms ne
 ## License
 
 Prism is GPL-3.0-only. See the repository notices for contributor credits and component licenses. [Image provenance](https://github.com/dandelion-fen/prism-for-codex/blob/main/docs/images/README.md) records synthetic and owner-supplied captures. Wallpaper rights remain separate.
+
+## Reference Projects and Acknowledgements
+
+| Project | Credit |
+| --- | --- |
+| **[Obsidian Prism](https://github.com/RMvdesi/obsidian-prism) — RMvdesi** | Main theme, material, optical/motion and cat/Clawd pixel-art foundations, adapted for Codex. |
+| **[Agy Powertools](https://github.com/WhiteBr1ck/agy-powertools) — WhiteBr1ck and contributors** | Adapted composer-beam/sidebar animation work and reference for the independently implemented usage overview. |
+
+Thank you also to the credited upstream contributors, Lucide, Node.js, the Alcy wallpaper service and users providing screenshots and feedback. These are specific adaptations and references, rather than complete upstream integrations or endorsements. [Detailed acknowledgements, component credits and source records](Acknowledgements.md).

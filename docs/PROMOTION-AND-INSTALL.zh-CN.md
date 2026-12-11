@@ -222,3 +222,17 @@ Prism 希望让长时间使用的 Codex 工作区更顺手，也更有自己的�
 - **问题与建议：** [Issues](https://github.com/dandelion-fen/prism-for-codex/issues)
 
 *Prism 为非官方开源项目，使用 GPL-3.0-only 许可证。壁纸作品权利归各自权利人；随机壁纸服务会收到获取新图的网络请求。本文十张配图由项目作者提供，原始 PNG 保持不变，网页显示轻量预览；数值和界面状态以各截图拍摄时为准。*
+
+## 参考项目与致谢
+
+感谢以下项目作者和贡献者，为 Prism for Codex 提供代码基础、设计参考与配套资源。
+
+| 项目 / 资源 | 作者或贡献者 | 在本项目中的作用 |
+| --- | --- | --- |
+| **[Obsidian Prism](https://github.com/RMvdesi/obsidian-prism)** | **RMvdesi** 及其上游贡献者 | 主要视觉与代码基础：主题配色、玻璃材质、光学与波场、弹簧动效，以及小喵和小蟹的像素素材子集；由本项目适配到 Codex。 |
+| **[Agy Powertools](https://github.com/WhiteBr1ck/agy-powertools)** | **WhiteBr1ck 和贡献者** | 改编输入框边缘流光与侧栏动画表达，并参考用量界面布局；本地用量采集和对话工具由本项目独立实现。 |
+| [agy-claude-style](https://github.com/0DNANCY/agy-claude-style) | 0DNANCY | Obsidian Prism 署名记录中的底层像素与视觉基础，原有 MIT 声明继续保留。 |
+| [Lucide](https://github.com/lucide-icons/lucide) / [Node.js](https://nodejs.org/) | 相应项目贡献者 | 分别提供界面图标和独立运行所需的随包运行时。 |
+| [栗次元 / Alcy](https://t.alcy.cc/) | 壁纸服务及各作品权利人 | 提供用户主动请求的随机壁纸；图片作品权利归原权利人。 |
+
+上述致谢对应具体改编、参考、组件或服务使用，不表示完整集成上游全部功能，也不表示获得原作者或 OpenAI 的官方背书。完整来源映射与许可证记录见 [详细致谢](wiki/Acknowledgements.md)、[PORTING.md](../PORTING.md)、[NOTICE](../NOTICE)、[THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) 和 [LOCAL_NOTICES.md](../LOCAL_NOTICES.md)。也感谢提供截图、反馈问题和参与安装验证的用户。

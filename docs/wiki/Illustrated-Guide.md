@@ -113,3 +113,7 @@ Under **外观 → 像素小伙伴**, choose the cat/Clawd, pet them, drag indep
 Alpha.11 also offers **外观 → 界面配色 → 窗口按钮随主题适配** for the verified Windows host. It temporarily synchronizes Codex's native appearance setting and affects other Codex windows. Normal pause, automatic theme, switch-off or disconnect restores the prior mode unless a later user change takes precedence. [Compatibility and recovery](Toolbar.md#native-window-button-contrast-alpha11).
 
 X keeps Prism in the tray; **退出 Prism** exits it. **检查更新** checks releases; confirm installation only after saving drafts and finishing tasks, because that update flow restarts Prism and Codex. [Daily use](Daily-Use.md) · [Updates](Updates.md) · [Privacy](Privacy-and-Permissions.md).
+
+## Reference Projects and Acknowledgements
+
+Thanks to **[Obsidian Prism / RMvdesi](https://github.com/RMvdesi/obsidian-prism)** for the adapted theme, optical/motion and companion foundations, and **[Agy Powertools / WhiteBr1ck and contributors](https://github.com/WhiteBr1ck/agy-powertools)** for adapted task-lighting work and usage-layout references. Thanks also to the credited upstream authors, component maintainers, Alcy wallpaper service and users sharing screenshots and feedback. [Detailed scope, licenses and acknowledgements](Acknowledgements.md).
