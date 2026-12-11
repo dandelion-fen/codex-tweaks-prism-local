@@ -521,7 +521,7 @@ export function activate({ api, onCleanup, node, usageSource, wallpaperSource } 
       const resetDock = iconButton(RotateCcw, "恢复快捷栏默认位置", () => dockControls.reset());
       resetDock.append(element("span", "", "恢复默认位置"));
       toolbar.append(toggle("dockCollapsed", "最小化快捷栏"), resetDock,
-        element("p", "pl-about", "拖动快捷栏左侧手柄调整位置；点击右侧箭头收起，点击 Prism 图标展开。收起入口也可拖动。方向键移动，Home 或双击手柄恢复默认位置，位置与收起状态自动保存。"));
+        element("p", "pl-about", "拖动快捷栏左侧手柄调整位置；点击右侧减号收起，点击 Prism 图标展开。收起入口也可拖动。方向键移动，Home 或双击手柄恢复默认位置，位置与收起状态自动保存。"));
       const row = element("div", "pl-action-row");
       const exportButton = iconButton(Download, "导出外观配置", exportConfig); exportButton.append(element("span", "", "导出"));
       const importFile = element("input"); importFile.type = "file"; importFile.accept = ".json,application/json"; importFile.hidden = true;

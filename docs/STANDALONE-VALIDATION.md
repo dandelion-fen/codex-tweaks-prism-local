@@ -23,6 +23,8 @@ The listed 155 unit tests, expanded companion browser suite, wallpaper history, 
 
 The local alpha.9 reference client exposed an opaque **rgb(128,128,128)** Prism caption backing with **z-index 2147483646** at the native controls region. Alpha.10 removes its DOM creation and CSS. Synthetic browser checks cover unobscured caption targets/text; these do not click actual native minimize/maximize/close controls or establish identical native colors across Windows/Codex versions. The toolbar uses public geometry to keep manual positions below a visible native titlebar, without issuing native window commands.
 
+After the local installation was switched to alpha.10, live metadata confirmed zero Prism caption-backing elements, the drag/minimize controls, a valid native bridge and no boot error. An actual toolbar minimize/expand cycle restored its previous state. Codex's listener process remained unchanged. The installed files matched the portable payload and existing shortcuts retained the selected installation path. Native window actions were left untouched during this live check.
+
 ## Actual reference installation
 
 Reference host: **Windows x64, Codex 26.1201.5006.0**. Initial standalone migration and a later newer Codex process were verified on Prism's own **127.0.0.1:9346** listener with Prism's own loader and collector active. The connector checks listener ownership and rejects non-loopback connections.
