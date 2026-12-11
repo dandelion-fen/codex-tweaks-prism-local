@@ -25,6 +25,7 @@ npm ci --include=dev --ignore-scripts
 npm test
 npm run test:standalone
 npm run build:preview
+npm run test:native-caption
 npm run test:usage-history-cost
 npm run build:standalone
 npm run test:standalone-browser

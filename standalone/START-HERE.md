@@ -1,8 +1,10 @@
 # Prism for Codex — Standalone Windows Preview
 
-**New in alpha.10:** drag the toolbar by its left handle, minimize it using the right minus button, and click the remaining Prism icon to expand it. The minimized entry is draggable too. Positions and minimized state save locally. Use **更多 → 快捷栏 → 恢复默认位置**, double-click the handle, or press Home on the handle/entry to reset. The old gray caption-backing rectangle was removed; Codex retains its native window controls. See **source/docs/wiki/Toolbar.md**.
+**New in alpha.11:** native Windows minimize/maximize/close symbols now follow explicit Prism dark/light themes on the verified Codex build. **外观 → 界面配色 → 窗口按钮随主题适配** enables this by default. It temporarily synchronizes Codex’s appearance setting across windows and restores the previous mode on pause, automatic theme, switch-off or normal disconnection. Unknown builds keep their original native behavior. See **source/docs/wiki/Toolbar.md** for recovery and compatibility.
 
-Version **0.9.0-alpha.10**, Windows x64. This local build adds verified official Standard reference prices without requiring an imported catalog. It retains the alpha.3 daily historical costs, redesigned alpha.2 window/icon and independent loader/collector from alpha.1.
+**Introduced in alpha.10:** drag the toolbar by its left handle, minimize it using the right minus button, and click the remaining Prism icon to expand it. The minimized entry is draggable too. Positions and minimized state save locally. Use **更多 → 快捷栏 → 恢复默认位置**, double-click the handle, or press Home on the handle/entry to reset. The old gray caption-backing rectangle was removed; Codex retains its native window controls. See **source/docs/wiki/Toolbar.md**.
+
+Version **0.9.0-alpha.11**, Windows x64. This local build adds verified official Standard reference prices without requiring an imported catalog. It retains the alpha.3 daily historical costs, redesigned alpha.2 window/icon and independent loader/collector from alpha.1.
 
 **Introduced in alpha.8:** **检查更新** appears in the native footer and tray. Startup checks public GitHub release metadata once. You explicitly confirm download, verification and restart of both Prism and Codex. Updates retain the current executable path and old-folder backup, with startup acknowledgement and attempted rollback. Save drafts and finish tasks first. See **source/docs/wiki/Updates.md**. Alpha.4–alpha.7 need this one-time manual installation before the new button exists.
 

@@ -53,7 +53,7 @@ function excludedRenderer() {
     url.pathname.endsWith("/avatar-overlay-composition-surface.html");
 }
 
-export function activate({ api, onCleanup, node, usageSource, wallpaperSource } = {}) {
+export function activate({ api, onCleanup, node, usageSource, wallpaperSource, nativeAppearance } = {}) {
   if (excludedRenderer()) return;
   globalThis[RUNTIME]?.();
   const html = document.documentElement;
@@ -156,6 +156,7 @@ export function activate({ api, onCleanup, node, usageSource, wallpaperSource } 
     html.setAttribute(MODE, theme.dark ? "dark" : "light");
     html.setAttribute(PALETTE, theme.id);
     const active = !state.paused && !conflict;
+    void nativeAppearance?.update(active && state.nativeCaptionContrast && state.theme !== "system" ? (theme.dark ? "dark" : "light") : null);
     html.toggleAttribute(ACTIVE, active);
     const reduceMotion = prefersReducedMotion(document);
     html.toggleAttribute(MOTION, active && state.motion && !reduceMotion);
@@ -415,6 +416,8 @@ export function activate({ api, onCleanup, node, usageSource, wallpaperSource } 
         choices.append(button);
       });
       themes.append(choices);
+      themes.append(toggle("nativeCaptionContrast", "窗口按钮随主题适配"),
+        element("p", "pl-about", "让右上角最小化、最大化和关闭图标随深浅主题保持清晰。仅支持已验证的 Windows 客户端；启用时同步 Codex 外观设置（影响其他窗口），暂停、关闭此项或断开 Prism 后恢复。自动主题不接管。"));
       const accents = section("强调色");
       const accentModes = element("div", "pl-segmented");
       for (const [mode, label] of [["theme", "原版主题色"], ["custom", "自定义"]]) {
@@ -543,7 +546,7 @@ export function activate({ api, onCleanup, node, usageSource, wallpaperSource } 
       reset.append(element("span", "", "恢复默认外观"));
       config.append(row, reset);
       const pause = section("运行状态"); pause.append(toggle("paused", "暂停全部视觉效果"));
-      const about = section("Prism for Codex 0.9.0-alpha.10");
+      const about = section("Prism for Codex 0.9.0-alpha.11");
       about.append(element("p", "pl-about", "Unofficial Codex port · GPL-3.0-only"));
       const credit = element("a", "pl-credit", "Obsidian Prism · RMvdesi");
       credit.href = "https://github.com/RMvdesi/obsidian-prism";
@@ -683,6 +686,7 @@ export function activate({ api, onCleanup, node, usageSource, wallpaperSource } 
       if (value) html.style.setProperty(key, value, priority); else html.style.removeProperty(key);
     }
     if (globalThis[RUNTIME] === dispose) delete globalThis[RUNTIME];
+    return nativeAppearance?.dispose();
   }
   globalThis[RUNTIME] = dispose;
   if (onCleanup) onCleanup(dispose); else api?.registerCleanup?.(dispose);

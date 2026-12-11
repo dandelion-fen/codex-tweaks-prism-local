@@ -42,3 +42,20 @@ Configuration export/import includes placement and minimized state. Defaults use
 [Issue #1](https://github.com/dandelion-fen/prism-for-codex/issues/1) reported a gray minimize/maximize/close region that obscured text. The earlier renderer added an opaque gray backing with a near-maximum z-index at the native controls' location. This was confirmed in the local reference client. Alpha.10 removes that element and its CSS; it no longer paints above the host header.
 
 Native symbols, hover colors and minimize/maximize/close actions remain owned by Codex and Windows. The fix does not implement replacement native buttons. Browser tests verify that no Prism caption backing is created, synthetic caption targets/text stay unobscured, and dragged toolbars stay out of verified native-titlebar space. Native colors and layouts can vary across Codex versions and Windows themes; include both versions if reporting a remaining issue.
+
+## Native window button contrast (alpha.11)
+
+Removing the old gray backing did not fix dark native symbols over a dark Prism theme when Codex still used light appearance. **Alpha.11 synchronizes the host appearance mode** for explicit Prism palettes, allowing Codex/Electron to draw its own white symbols for dark themes and dark symbols for light themes. It does not replace native buttons or change their actions.
+
+1. Open **Prism Local 外观 → 外观 → 界面配色**.
+2. Leave **窗口按钮随主题适配** enabled (default).
+3. Choose **黑曜石 / 暖炭灰** for light native symbols, or **日光水晶 / 暖雪花石** for dark symbols.
+4. Disable the option, pause visuals, choose **跟随系统**, or disconnect/exit Prism normally to restore the previous Codex appearance mode.
+
+**Scope:** the synchronization changes Codex's persisted `appearanceTheme` setting while active, affecting other windows too. It snapshots the prior configured/effective mode and restores only when the current mode still matches its last write. A subsequent manual Codex appearance selection is preserved; disable and re-enable the option to hand control back to Prism. The automatic Prism palette leaves the host mode in control.
+
+**Compatibility:** verified on Windows x64, Codex package **26.1201.5006.0**, reporting **Codex Desktop/26.1201.41126**, with the exact tested renderer entry. The adapter uses a version-gated internal host service and accesses only `appearanceTheme`. Other builds, changed bundles or unavailable services retain native behavior; no Codex installation files are modified. A later Codex update may need a new adapter.
+
+**Multiple windows and recovery:** a same-origin Web Lock gives one renderer ownership of the global host setting. Other windows do not overwrite that owner's baseline; differing Prism themes in different windows cannot each have different native symbol colors. A bounded local marker stores only the prior and last-written enum, enabling restoration on the next compatible Prism connection after a renderer reload or forced exit. Immediate restoration is not guaranteed after a crash or forced termination. If Prism cannot reconnect compatibly, use Codex **Settings → Appearance → Theme** to choose **System**, **Light**, or **Dark** manually. Do not clear site data to fix this.
+
+Browser regressions validate setting/Prism interactions and lifecycle using a synthetic host. A live Windows check separately verified native symbol contrast; actual native window actions were not invoked.

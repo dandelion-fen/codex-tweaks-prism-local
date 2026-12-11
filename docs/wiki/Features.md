@@ -57,3 +57,5 @@ It does not replace Codex's send, attachment, permission, branch, or model-selec
 - **0.9.0-alpha.10:** remove the gray caption-backing rectangle; add draggable/minimizable toolbar, saved state and accessible reset.
 
 For source-by-source attribution and earlier validation notes, see `PORTING.md`, `NOTICE`, and `LOCAL_NOTICES.md` in the main repository. Historical preview tests are separate from live-client acceptance.
+
+- **0.9.0-alpha.11:** native Windows caption theme synchronization for the verified host, optional control, prior-setting restoration, reload recovery and same-origin multi-window coordination.

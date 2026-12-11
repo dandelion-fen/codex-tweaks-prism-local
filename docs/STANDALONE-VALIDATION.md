@@ -1,12 +1,14 @@
-# Standalone 0.9.0-alpha.10 validation — 2026-12-11
+# Standalone 0.9.0-alpha.11 validation — 2026-12-11
 
-The current publication uses **0.9.0-alpha.10**, removing the gray native-caption backing and adding draggable/minimizable toolbar controls. Companion stacking, seasonal decorations and confirmed updates remain available. Updater/process and companion acceptance use isolated fixtures; they are separate from the alpha.4 historical live-client reference below.
+The current publication uses **0.9.0-alpha.11**, synchronizing native caption contrast on the verified Windows host and retaining the alpha.10 toolbar/backing changes. Companion stacking, seasonal decorations and confirmed updates remain available. Updater/process and companion acceptance use isolated fixtures; they are separate from the alpha.4 historical live-client reference below.
 
 ## Passed checks
 
+- Native appearance tests cover undefined-configured fallback, dark/light switches, automatic mode, pause/dispose, later manual selection, in-flight writes, reload/forced-exit marker recovery, invalid/stale markers, same-origin lease exclusion, unavailable storage and strict host/runtime gates. Browser integration covers actual settings controls, host-theme feedback, pause/resume, automatic mode, reload and awaited cleanup without external requests or page errors. Native window actions remain owned by Codex.
+
 - Toolbar regression covers dedicated-handle drag, saved position, retained button clicks, minimized-entry drag, expansion/reload, edge clamping, keyboard/reset, cancellation, native-titlebar geometry changes, narrow-home manual/default placement, multiple pixel densities and teardown. No extra native caption backing is created; synthetic caption targets/text stay clickable and unobscured.
 
-- **138 shared + 20 standalone unit tests**: companion configuration migration/rail/tower/head-drop geometry and all calendar months plus token/calendar/model summaries, partial prices, genuine zero estimates, cumulative repeats, fork history, restarts/incremental offsets, partial writes, resets, byte budgets, source replacement/deletion, cancellation, junction rejection, private-text exclusion and optional local-price migration.
+- **150 shared + 23 standalone unit tests**: companion configuration migration/rail/tower/head-drop geometry and all calendar months plus token/calendar/model summaries, partial prices, genuine zero estimates, cumulative repeats, fork history, restarts/incremental offsets, partial writes, resets, byte budgets, source replacement/deletion, cancellation, junction rejection, private-text exclusion and optional local-price migration.
 - Companion browser regression covers actual canvas pixels, petting, gaze/typing, verified working/waiting indicators, native input/send/attachment hit targets, independent drag, stationary partner, both stack orders, target feedback, carry/dismount, pointer cancellation, saved drag/keyboard/stack position, automatic/manual/off seasons, settings/reload, thread/home/narrow layouts, decorative mode, reduced motion, blur, idle sleep/wake, visibility, pause, missing composer and cleanup. No external requests or page errors are allowed.
 - Updater tests cover release/SemVer selection, approved origins, bounded streaming, SHA256/checksum mismatch, native update-button states and the CDP busy-state guard. Windows tests use generated dummy executables to exercise real process waiting, exact-path stop, replacement and startup acknowledgement; synthetic startup failures restore the previous directory. ZIP traversal/duplicates/runtime tampering are rejected before replacement. The user's real Codex is not restarted by these tests.
 - Official-price tests cover six exact IDs, priority over outdated local rates, preserved local catalogs, no arbitrary alias matching and historical calculations without a local catalog. Unknown identifiers remain unpriced.
@@ -50,6 +52,7 @@ npm run test:standalone
 npm run build:preview
 npm run test:mascots
 npm run test:dock
+npm run test:native-caption
 node tests/home-integration.cjs
 npm run test:history
 npm run test:usage-history-cost

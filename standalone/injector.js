@@ -24,7 +24,7 @@ export async function attachRenderer({ target, endpoint, javascript, css, usage,
   cdp.on('closed', () => { for (const controller of downloads.values()) controller.abort(); contexts.clear(); closed = true; onClosed(); });
   const expectedLocation = testOrigin ? `u.origin===${JSON.stringify(testOrigin)}&&u.pathname==='/preview/index.html'`
     : "u.protocol==='app:'&&u.hostname==='-'&&u.pathname==='/index.html'";
-  const expression = `(()=>{if(window.top!==window.self)return;const u=new URL(location.href);if(!(${expectedLocation})||u.searchParams.get('initialRoute')==='/avatar-overlay')return;const start=()=>{try{globalThis.__prismStandalone?.dispose?.();const old=globalThis[Symbol.for('codex-tweaks.prism-local.runtime')];if(typeof old==='function')old();if(document.querySelector('[data-codex-tweaks-prism-root]'))return;const s=document.createElement('style');s.id='prism-standalone-style';s.textContent=${JSON.stringify(css)};document.head.append(s);globalThis.__prismStandaloneConfig=${JSON.stringify({binding,callback})};${javascript}\n}catch(error){globalThis.__prismStandaloneBootError=String(error?.message||'startup-error');document.getElementById('prism-standalone-style')?.remove();}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();})()`;
+  const expression = `(()=>{if(window.top!==window.self)return;const u=new URL(location.href);if(!(${expectedLocation})||u.searchParams.get('initialRoute')==='/avatar-overlay')return;const start=async()=>{try{await globalThis.__prismStandalone?.dispose?.();const old=globalThis[Symbol.for('codex-tweaks.prism-local.runtime')];if(typeof old==='function')await old();if(document.querySelector('[data-codex-tweaks-prism-root]'))return;const s=document.createElement('style');s.id='prism-standalone-style';s.textContent=${JSON.stringify(css)};document.head.append(s);globalThis.__prismStandaloneConfig=${JSON.stringify({binding,callback})};${javascript}\n}catch(error){globalThis.__prismStandaloneBootError=String(error?.message||'startup-error');document.getElementById('prism-standalone-style')?.remove();}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else return start();})()`;
   cdp.on('Runtime.executionContextCreated', ({ context }) => {
     if (context.auxData?.isDefault && context.auxData.frameId === frame &&
       (context.origin === (testOrigin || 'app://-'))) contexts.add(context.id);
@@ -60,7 +60,7 @@ export async function attachRenderer({ target, endpoint, javascript, css, usage,
     await cdp.send('Runtime.enable');
     await cdp.send('Runtime.addBinding', { name: binding });
     const registered = await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: expression }); scriptId = registered.identifier;
-    const result = await cdp.send('Runtime.evaluate', { expression, returnByValue: true });
+    const result = await cdp.send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
     if (result.exceptionDetails) throw new Error('Prism injection failed.');
     const check = await cdp.send('Runtime.evaluate', { expression: 'Boolean(globalThis.__prismStandalone)', returnByValue: true });
     if (!check.result?.value) throw new Error('Prism is already active in another host, or the page is still loading.');
@@ -79,7 +79,7 @@ export async function attachRenderer({ target, endpoint, javascript, css, usage,
         for (const controller of downloads.values()) controller.abort();
         try {
           if (scriptId) await cdp.send('Page.removeScriptToEvaluateOnNewDocument', { identifier: scriptId });
-          await cdp.send('Runtime.evaluate', { expression: 'globalThis.__prismStandalone?.dispose?.()' });
+          await cdp.send('Runtime.evaluate', { expression: 'globalThis.__prismStandalone?.dispose?.()', awaitPromise: true });
           await cdp.send('Runtime.removeBinding', { name: binding });
         } finally { cdp.close(); }
       },

@@ -1,13 +1,13 @@
-# Install Prism Standalone 0.9.0-alpha.10
+# Install Prism Standalone 0.9.0-alpha.11
 
 **Windows x64 preview. Codex is the only external application required.** Prism includes its own runtime, loader, tray app and native statistics collector. Open the extracted EXE; the runtime is included.
 
 ## 1. Download and extract
 
-Open the [alpha.10 release](https://github.com/dandelion-fen/prism-for-codex/releases/tag/v0.9.0-alpha.10) and download:
+Open the [alpha.11 release](https://github.com/dandelion-fen/prism-for-codex/releases/tag/v0.9.0-alpha.11) and download:
 
-- **Prism-Standalone-0.9.0-alpha.10-win-x64.zip** — runnable folder, runtime, English/Chinese guides, legal notices and corresponding source.
-- **Prism-Standalone-0.9.0-alpha.10-win-x64.zip.sha256** — checksum for that ZIP.
+- **Prism-Standalone-0.9.0-alpha.11-win-x64.zip** — runnable folder, runtime, English/Chinese guides, legal notices and corresponding source.
+- **Prism-Standalone-0.9.0-alpha.11-win-x64.zip.sha256** — checksum for that ZIP.
 
 Extract the entire ZIP into a permanent folder. Keep **Prism.exe**, **app/** and **runtime/** together. Run it from the extracted folder.
 
@@ -29,7 +29,7 @@ Open the extracted **Prism.exe**.
 
 New launches use **127.0.0.1:9346**. An existing **9335** connection is reused only after checking listener ownership. Routine connection does not force-close your active chat. The separate [update action](Updates.md) restarts Prism/Codex only after native confirmation.
 
-Confirm **0.9.0-alpha.10**, **已连接 Codex**, and working palette/chart/shuffle buttons in Codex.
+Confirm **0.9.0-alpha.11**, **已连接 Codex**, and working palette/chart/shuffle buttons in Codex.
 
 ![Current control center](../images/standalone-control-center.png)
 
@@ -52,7 +52,7 @@ The title bar supports drag, resize, maximize and minimize. X hides the app to i
 
 ![Prism connected window and expanded activity in actual use](../images/windows-live-prism-control-center.png)
 
-*Owner-supplied crop of the alpha.4 window, provided on 2026-12-08. It shows a connected state, Today tokens and expanded activity with an incomplete-history warning. These are real captured values. For this installation, check alpha.10; the synthetic full-window image above demonstrates the dashboard layout.*
+*Owner-supplied crop of the alpha.4 window, provided on 2026-12-08. It shows a connected state, Today tokens and expanded activity with an incomplete-history warning. These are real captured values. For this installation, check alpha.11; the synthetic full-window image above demonstrates the dashboard layout.*
 
 ## Native usage and reference prices
 
@@ -90,7 +90,7 @@ Appearance/settings and pictures use the existing Codex browser storage. Preview
 3. Update **every** desktop, Start-menu and pinned shortcut to that EXE.
 4. Check the control window **and usage dialog** report the new version.
 
-Downloading/extracting a new version cannot replace an already-running Prism instance. For the initial alpha.10 installation, exit the older instance and update every shortcut to the new EXE. Later **检查更新** installations retain that path and manage exit/restart automatically after your confirmation; see [Updates](Updates.md).
+Downloading/extracting a new version cannot replace an already-running Prism instance. For the initial alpha.11 installation, exit the older instance and update every shortcut to the new EXE. Later **检查更新** installations retain that path and manage exit/restart automatically after your confirmation; see [Updates](Updates.md).
 
 To remove Prism, exit it and remove only the extracted program folder. Data/settings are separate.
 

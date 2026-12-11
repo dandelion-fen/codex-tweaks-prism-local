@@ -16,7 +16,7 @@ export const DEFAULT_CONFIG = Object.freeze({
   mascotCatPosition: null, mascotClawdPosition: null, mascotStack: "none", mascotSeason: "auto",
   randomCategory: "pc",
   dockCollapsed: false, dockX: null, dockY: null,
-  facets: true, conversationOpacity: 90, wallpaperEnabled: true, paused: false,
+  facets: true, conversationOpacity: 90, wallpaperEnabled: true, nativeCaptionContrast: true, paused: false,
 });
 
 export const THEMES = Object.freeze({
@@ -94,7 +94,7 @@ export function normalizeConfig(input) {
     }
   }
   for (const key of ["motion", "wallpaperEnabled", "paused", "optics", "facets", "pointerEffects",
-    "continuousAmbient", "rimLight", "composerBeam", "sidebarBeam", "mascots", "mascotInteractive", "dockCollapsed"]) {
+    "continuousAmbient", "rimLight", "composerBeam", "sidebarBeam", "mascots", "mascotInteractive", "dockCollapsed", "nativeCaptionContrast"]) {
     if (typeof source[key] === "boolean") result[key] = source[key];
   }
   result.mascotSize = Math.round(result.mascotSize);

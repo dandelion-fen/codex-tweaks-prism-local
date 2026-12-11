@@ -22,6 +22,10 @@ Confirmed installation uses a bundled local PowerShell worker to verify/extract 
 
 The official Standard reference snapshot is bundled and requires no network price request or account lookup. Optional local rates remain in **pricing.json**. Existing local files are preserved. Unknown model IDs remain separately unpriced; reference estimates are not account balances or provider invoices.
 
+## Native appearance synchronization
+
+On the verified Windows Codex build, **窗口按钮随主题适配** temporarily writes the host `appearanceTheme` setting to match an explicit Prism palette. This affects other Codex windows. Prior/last-written enum values are stored in a bounded local recovery marker; normal pause/disconnect restores the previous mode unless the user has since changed it. An origin-scoped Web Lock prevents competing owners. Forced termination may require a compatible reconnection or manual restoration in Codex Appearance settings. Unknown host builds do not write this setting. [Scope and recovery](Toolbar.md#native-window-button-contrast-alpha11).
+
 ## Settings and wallpapers
 
 Appearance settings use localStorage and images/history use IndexedDB in the Codex origin. Preview profiles are separate. Configuration export contains settings, not picture pixels or the usage index.

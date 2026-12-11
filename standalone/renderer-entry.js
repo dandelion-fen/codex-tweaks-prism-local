@@ -1,4 +1,5 @@
 import { activate } from '../src/index.js';
+import { createHostNativeAppearance } from './native-appearance.js';
 
 const config = globalThis.__prismStandaloneConfig;
 if (!config || !/^[a-zA-Z0-9_]+$/.test(config.binding) || !/^[a-zA-Z0-9_]+$/.test(config.callback)) throw new Error('Missing Prism bridge.');
@@ -21,15 +22,18 @@ const invoke = (method, params) => new Promise((resolve, reject) => {
   try { globalThis[config.binding](JSON.stringify({ id, method, params })); }
   catch { pending.delete(id); clearTimeout(timer); reject(new Error('Prism 后台未连接。')); }
 });
-cleanup = activate({ node: { invoke }, usageSource: { loadSnapshot: () => invoke('usage.snapshot') } });
+const nativeAppearance = createHostNativeAppearance();
+cleanup = activate({ node: { invoke }, usageSource: { loadSnapshot: () => invoke('usage.snapshot') }, nativeAppearance });
 globalThis.__prismStandalone = {
-  version: '0.9.0-alpha.10',
+  version: '0.9.0-alpha.11',
+  get nativeCaptionStatus() { return nativeAppearance.status; },
   dispose() {
     if (stopped) return;
-    stopped = true; cleanup?.();
+    stopped = true; const restored = cleanup?.();
     for (const request of pending.values()) { clearTimeout(request.timer); request.reject(new Error('Prism 已停止。')); }
     pending.clear(); delete globalThis[config.callback];
     document.getElementById('prism-standalone-style')?.remove();
     delete globalThis.__prismStandalone;
+    return restored;
   },
 };

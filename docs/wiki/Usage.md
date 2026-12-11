@@ -121,3 +121,7 @@ In the home overview choose **Today / 今天** in the date buttons. In the detai
 The headline becomes **Today tokens / 今日 Token**. A missing day or model record displays `--`, while an actual recorded zero remains `0`. In standalone mode, refresh triggers Prism's own local scan; it also scans every 30 seconds. Missing historical baselines cannot be reconstructed by refreshing. Account quota refresh is separate from local token collection.
 
 ![Today selected in the detailed dashboard, synthetic data](../images/usage-today.png)
+
+## Native window button contrast (alpha.11)
+
+Open **外观 → 界面配色 → 窗口按钮随主题适配**. This option is on by default for explicit dark/light palettes. It aligns Codex’s appearance setting so Windows draws readable caption symbols; the setting affects all Codex windows. Pause, choose automatic theme, disable the option or disconnect normally to restore the previous mode. A later manual host appearance selection takes precedence. [Compatibility and recovery](Toolbar.md#native-window-button-contrast-alpha11).

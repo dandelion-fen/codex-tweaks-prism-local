@@ -1,7 +1,7 @@
-**Prism for Codex · alpha.10**
+**Prism for Codex · alpha.11**
 
 - [Home](Home)
-- [Install Prism alpha.10](Standalone)
+- [Install Prism alpha.11](Standalone)
 - [Daily Use and Updates](Daily-Use)
 - [Check for Updates](Updates)
 - [Usage and Controls](Usage)

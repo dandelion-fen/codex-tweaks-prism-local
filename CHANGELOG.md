@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.0-alpha.11 — Native window button contrast — 2026-12-11
+
+- Synchronize Codex native appearance with explicit Prism dark/light palettes on the verified Windows host so minimize/maximize/close symbols remain readable.
+- Add **窗口按钮随主题适配** under Appearance, enabled by default; pause, automatic mode, disable and normal disconnect restore the prior host mode.
+- Preserve later manual host choices, serialize rapid switches, coordinate multiple windows and retain a bounded recovery marker across reload/forced termination.
+- Gate the internal appearance service to the tested Codex renderer; unknown builds keep native behavior without installation-file changes.
+- Add native appearance state/compatibility tests and browser lifecycle regression; await restoration before closing the standalone bridge.
+
 ## 0.9.0-alpha.10 — Movable toolbar and native caption fix — 2026-12-11
 
 - Remove the high-z-index gray rectangle behind native window controls reported in issue #1; native controls and hit testing remain host-owned.

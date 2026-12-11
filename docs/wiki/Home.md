@@ -1,18 +1,18 @@
 # Prism for Codex — Start Here
 
-**Current: Prism Standalone 0.9.0-alpha.10 · Windows x64 preview**
+**Current: Prism Standalone 0.9.0-alpha.11 · Windows x64 preview**
 
-**[Download alpha.10](https://github.com/dandelion-fen/prism-for-codex/releases/tag/v0.9.0-alpha.10) · [Install and connect](Standalone.md) · [Daily use](Daily-Use.md)**
+**[Download alpha.11](https://github.com/dandelion-fen/prism-for-codex/releases/tag/v0.9.0-alpha.11) · [Install and connect](Standalone.md) · [Daily use](Daily-Use.md)**
 
 Prism combines themes, glass, wallpapers/history, conversation tools and local usage statistics in one independent application. **The runtime is bundled: extract the folder and open Prism.exe.** Install and sign in to Codex normally, then extract the full Prism portable ZIP and open **Prism.exe**.
 
 [![Prism in the actual Windows Codex workspace](../images/windows-live-prism-overview-preview.webp)](../images/windows-live-prism-overview.png)
 
-*Owner-supplied alpha.4 capture, provided on 2026-12-08. The seven-day overview contains real partial usage and known reference-cost estimates. Current guides/downloads use alpha.10, so some earlier labels differ. Wallpaper rights remain with their owners. See the [live screenshot gallery](Screenshots.md) for all three captures.*
+*Owner-supplied alpha.4 capture, provided on 2026-12-08. The seven-day overview contains real partial usage and known reference-cost estimates. Current guides/downloads use alpha.11, so some earlier labels differ. Wallpaper rights remain with their owners. See the [live screenshot gallery](Screenshots.md) for all three captures.*
 
 ## New user route
 
-1. [Standalone](Standalone.md): download, extract, connect and check **0.9.0-alpha.10**.
+1. [Standalone](Standalone.md): download, extract, connect and check **0.9.0-alpha.11**.
 2. [Daily Use](Daily-Use.md): tray behavior, pause, update and old shortcuts.
 3. [Usage](Usage.md): appearance, wallpaper and conversation controls.
 4. [Usage Statistics](Usage-Statistics.md): native collection, historical daily costs and official reference prices.
@@ -39,9 +39,9 @@ Prism combines themes, glass, wallpapers/history, conversation tools and local u
 
 ## Verify your installation
 
-The control window and detailed usage dialog must show **0.9.0-alpha.10**. Prism should report **已连接 Codex**, and the Codex palette/chart/shuffle controls should respond. A downloaded new ZIP does not replace a running old instance. Exit Prism completely and update desktop, Start-menu and pinned shortcuts to the new EXE.
+The control window and detailed usage dialog must show **0.9.0-alpha.11**. Prism should report **已连接 Codex**, and the Codex palette/chart/shuffle controls should respond. A downloaded new ZIP does not replace a running old instance. Exit Prism completely and update desktop, Start-menu and pinned shortcuts to the new EXE.
 
-The current validation includes **150 unit tests** and companion/browser regressions. Native layouts have checks at 100/125/150/200%. The alpha.4 live-host verification remains an earlier reference; the alpha.10 companion feature is checked in an isolated synthetic Codex workspace. See [validation](https://github.com/dandelion-fen/prism-for-codex/blob/main/docs/STANDALONE-VALIDATION.md).
+The current validation includes **173 unit tests** and companion/browser regressions. Native layouts have checks at 100/125/150/200%. The alpha.4 live-host verification remains an earlier reference; companion gestures are checked in an isolated synthetic Codex workspace. See [validation](https://github.com/dandelion-fen/prism-for-codex/blob/main/docs/STANDALONE-VALIDATION.md).
 
 The build is an unsigned Windows x64 alpha. Other host versions and platforms need separate validation.
 
